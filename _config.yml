@@ -4,6 +4,9 @@ exclude:
   - build.py
   - sites.json
   - docs
+  - changes
+  - tests
+  - STATUS.md
   # Jekyll default excludes, kept explicit: on Jekyll 3 (GitHub Pages) a custom list replaces the defaults.
   - Gemfile
   - Gemfile.lock

@@ -25,7 +25,10 @@ top of the main area marks that file as built from `sites.json`.
 ## Draft and indexing
 
 Every page carries a DRAFT banner, in the same style as the other draft watch
-sites. Search indexing is off until the owner clears it: `robots.txt` is
+sites, and a short E&OE notice with the role contact privacy@grokforum.site.
+A `methodology_url` in `sites.json` is shown on that site's card and in the
+notice; add one only after a live page has been checked, and never invent a
+path. Search indexing is off until the owner clears it: `robots.txt` is
 `Disallow: /` and every page carries `noindex, nofollow`. `sitemap.xml` is kept
 but no longer referenced from `robots.txt`.
 
