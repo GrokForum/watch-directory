@@ -26,6 +26,7 @@
       "id": "publicfunds",
       "name": "PublicFunds SA",
       "url": "https://publicfunds.grokforum.site/",
+      "methodology_url": "https://publicfunds.grokforum.site/method/",
       "description": "Budgets, spending, audit results and tenders for South African municipalities and national departments, from official open data, with the gaps shown.",
       "status": "Draft, not indexed",
       "repos": [
@@ -57,6 +58,7 @@
       "id": "politicianwatch",
       "name": "PoliticianWatch SA",
       "url": "https://politicianwatch.grokforum.site/",
+      "methodology_url": "https://politicianwatch.grokforum.site/method/",
       "description": "Neutral, sourced public profiles of South Africa's elected representatives, starting with City of Johannesburg councillors.",
       "status": "Draft, 269 City of Johannesburg councillor profiles, not indexed",
       "repos": [

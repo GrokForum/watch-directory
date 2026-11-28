@@ -32,7 +32,7 @@ belongs on each watch site, including this portal.
 - `index.html` and `404.html`: rebuilt from `build.py`.
 - `assets/site.css`: modest styles for the notice and the card link.
 - `tests/test_site.py`: every committed HTML page must contain the notice,
-  the three checked methodology hrefs, `noindex, nofollow` and a visible
+  the methodology hrefs declared in `sites.json`, `noindex, nofollow` and a visible
   DRAFT marker; `robots.txt` must still be `Disallow: /`; committed HTML must
   match `build.py`.
 - `_config.yml`: exclude `changes/`, `tests/` and `STATUS.md` from the
@@ -56,14 +56,15 @@ belongs on each watch site, including this portal.
 | CrimeWatch SA | https://crimewatch.grokforum.site/method/ | 200, "Method and sources" |
 | MediaWatch SA | https://mediawatch.grokforum.site/method/ | 200, "Method" |
 | TenderWatch SA | https://tenderwatch.grokforum.site/method/ | 200, "Sources and method" |
-| PublicFunds SA | none | Home, privacy and dashboard have no methodology page. The dashboard has a `#/sources` hash route, which is not a standalone methodology page and was not linked as one. |
-| PoliticianWatch SA | none | Live site publishes home, privacy, 404 and profiles only. |
+| PublicFunds SA | none at first check | See the follow-up: `/method/` is now linked, subject to the merge-order dependency. |
+| PoliticianWatch SA | none at first check | See the follow-up: `/method/` is now linked, subject to the merge-order dependency. |
 | Watch directory | none | This portal has no methodology page of its own. |
 
 ## Success
 
 - `python3 -m unittest discover -s tests -v` passes.
-- Every built `*.html` page contains the notice and the three checked hrefs.
+- Every built `*.html` page contains the notice and the methodology hrefs
+  listed in `sites.json`.
 - A mutation that drops the notice or a methodology href makes the test fail.
 - `robots.txt` and the noindex meta are unchanged.
 
@@ -73,10 +74,28 @@ belongs on each watch site, including this portal.
 merge (or squash) commit and republish the reverted tree. Git is the rollback.
 Rollback base: `0549c45ca214fc7b37c5f71fdd4d4e783f31d90e`.
 
+## Follow-up: PublicFunds and PoliticianWatch methodology links
+
+On 28 November 2026 (Africa/Johannesburg), PublicFunds CHG-2026-084
+(`edc8a2324182a98c51bbc6ed768fe8617f345f87`) and PoliticianWatch
+CHG-PW-021 (`179975d24086ea0da673e6b7cf246f14517700ca`) each added a
+`/method/` page, checked in those site worktrees. This RFC is updated to
+link them the same way as CrimeWatch, MediaWatch and TenderWatch, using
+each site's live domain:
+
+- PublicFunds SA: https://publicfunds.grokforum.site/method/
+- PoliticianWatch SA: https://politicianwatch.grokforum.site/method/
+
+**Merge-order dependency:** those method pages go live only after the
+PublicFunds and PoliticianWatch changes themselves merge (and, where
+needed, publish). This directory must not merge before them, or the two
+new links would 404 on the live sites. The Watch directory itself still
+has no methodology page.
+
+Files in the follow-up: `sites.json`, rebuilt `index.html` and
+`404.html`, `tests/test_site.py`, this RFC and `STATUS.md`.
+
 ## Seen, not touched
 
-- PublicFunds and PoliticianWatch have no live methodology page yet; no URL
-  was invented for them. A later change can add a `methodology_url` once a
-  page exists and has been checked live.
 - Indexing policy, GoatCounter, and the Watch-network back-link on the other
   sites are out of scope.

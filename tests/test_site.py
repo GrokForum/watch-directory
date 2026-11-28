@@ -20,7 +20,9 @@ NOTICE_SNIPPETS = (
 )
 CHECKED_METHOD_URLS = {
     "crimewatch": "https://crimewatch.grokforum.site/method/",
+    "publicfunds": "https://publicfunds.grokforum.site/method/",
     "mediawatch": "https://mediawatch.grokforum.site/method/",
+    "politicianwatch": "https://politicianwatch.grokforum.site/method/",
     "tenderwatch": "https://tenderwatch.grokforum.site/method/",
 }
 
@@ -86,11 +88,9 @@ class SitePages(unittest.TestCase):
             for site_id, url in CHECKED_METHOD_URLS.items():
                 with self.subTest(page=path.name, site=site_id):
                     self.assertIn(f'href="{url}"', raw)
-            # Do not invent paths for sites that have no live methodology page.
-            # Match the full host, so "crimewatch.grokforum.site/method" is not a
+            # This directory has no methodology page of its own. Match the
+            # full host, so "crimewatch.grokforum.site/method" is not a
             # false hit for the directory host.
-            self.assertNotIn("https://publicfunds.grokforum.site/method", raw)
-            self.assertNotIn("https://politicianwatch.grokforum.site/method", raw)
             self.assertNotIn("https://watch.grokforum.site/method", raw)
 
     def test_index_cards_link_only_declared_methodologies(self) -> None:
