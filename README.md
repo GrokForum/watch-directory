@@ -29,10 +29,13 @@ sites, and a short E&OE notice with the role contact privacy@grokforum.site.
 A `methodology_url` in `sites.json` is shown on that site's card and in the
 notice; add one only after a live page has been checked, and never invent a
 path. PublicFunds and PoliticianWatch are a recorded exception: their
-`/method/` pages were linked from a site branch that had not yet merged, so
-this directory must merge after those sites (see RFC-WD-001). Search indexing is off until the owner clears it: `robots.txt` is
-`Disallow: /` and every page carries `noindex, nofollow`. `sitemap.xml` is kept
-but no longer referenced from `robots.txt`.
+`/method/` pages were linked before those URLs were live, so merge or
+publish only after https://publicfunds.grokforum.site/method/ and
+https://politicianwatch.grokforum.site/method/ both return 200 with a
+real method page live (see RFC-WD-001). Search indexing is off until the
+owner clears it: `robots.txt` is `Disallow: /` and every page carries
+`noindex, nofollow`. `sitemap.xml` is kept but no longer referenced from
+`robots.txt`.
 
 ## Custom domain
 

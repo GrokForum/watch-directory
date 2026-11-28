@@ -86,11 +86,12 @@ each site's live domain:
 - PublicFunds SA: https://publicfunds.grokforum.site/method/
 - PoliticianWatch SA: https://politicianwatch.grokforum.site/method/
 
-**Merge-order dependency:** those method pages go live only after the
-PublicFunds and PoliticianWatch changes themselves merge (and, where
-needed, publish). This directory must not merge before them, or the two
-new links would 404 on the live sites. The Watch directory itself still
-has no methodology page.
+**Merge-order dependency:** merge or publish this directory only after
+https://publicfunds.grokforum.site/method/ and
+https://politicianwatch.grokforum.site/method/ both return 200 with a
+real method page live. A site-repo merge alone is not the gate; the live
+URLs must already serve a method page, or the two new links would 404.
+The Watch directory itself still has no methodology page.
 
 Files in the follow-up: `sites.json`, rebuilt `index.html` and
 `404.html`, `tests/test_site.py`, this RFC and `STATUS.md`.
