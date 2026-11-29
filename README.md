@@ -46,11 +46,14 @@ and `/tenderwatch/`. The landing page stays at `/`. Those project folders
 are not built yet. When a project is ready, point it at its reserved path
 rather than only linking out to a separate host.
 
+
 ## Licence
+
+Copyright (c) 2026 grokforum.site
 
 This is a not-for-profit project.
 
-- **Software** (source, scripts, templates, HTML/CSS/JS and other code) is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE). Required notice: Credit: grokforum.site (https://grokforum.site).
-- **Project editorial material** — only this project's editorial text, methodology, scores and commentary, and the arrangement and presentation of the site — is licensed under [CC BY-NC-SA 4.0](LICENSE-DATA). Attribution: Credit: grokforum.site (https://grokforum.site).
+- **Software** (source, scripts, templates, HTML/CSS/JS and other code) is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE). Required notice: Credit: grokforum.site (https://grokforum.site). Paths are listed under “Scope by path” in `LICENSE`.
+- **Project editorial material** — only this project's editorial text, methodology, scores and commentary, and the arrangement and presentation of the site — is licensed under [CC BY-NC-SA 4.0](LICENSE-DATA). Attribution: Credit: grokforum.site (https://grokforum.site). Paths are listed under “Scope by path” in `LICENSE-DATA`.
 - Official and third-party source material remains under its own terms and is not relicensed by this repository. Official-source figures, including derived aggregates and extracts, stay under the source's terms. That includes, where present, government datasets and workbooks (including from SAPS, National Treasury and AGSA), Official Gazette instruments, Electoral Commission (IEC) data, eTenders / OCDS releases, municipal award registers, audit publications, news-outlet quotations and extracts, and public-domain basemaps such as Natural Earth.
-- These licences are **not** Open Source Initiative “open source” licences. They allow free non-commercial use with credit. Commercial use needs a written licence, including a revenue share, from the project. See [COMMERCIAL.md](COMMERCIAL.md). Contact: privacy@grokforum.site.
+- These licences are **not** Open Source Initiative “open source” licences. They allow free non-commercial use with credit. Commercial use needs a written licence from the project, which may include a revenue share. See [COMMERCIAL.md](COMMERCIAL.md). Contact: privacy@grokforum.site.
