@@ -5,6 +5,7 @@
       "id": "crimewatch",
       "name": "CrimeWatch SA",
       "url": "https://crimewatch.grokforum.site/",
+      "methodology_url": "https://crimewatch.grokforum.site/method/",
       "description": "Official SAPS crime statistics for South Africa, with civil-society figures shown separately and labelled.",
       "status": "Draft, live, not indexed",
       "repos": [
@@ -25,6 +26,7 @@
       "id": "publicfunds",
       "name": "PublicFunds SA",
       "url": "https://publicfunds.grokforum.site/",
+      "methodology_url": "https://publicfunds.grokforum.site/method/",
       "description": "Budgets, spending, audit results and tenders for South African municipalities and national departments, from official open data, with the gaps shown.",
       "status": "Draft, not indexed",
       "repos": [
@@ -40,6 +42,7 @@
       "id": "mediawatch",
       "name": "MediaWatch SA",
       "url": "https://mediawatch.grokforum.site/",
+      "methodology_url": "https://mediawatch.grokforum.site/method/",
       "description": "A pilot register of bias for or against named actors in South African media, judged only on free public content.",
       "status": "Draft (pilot), not indexed",
       "repos": [
@@ -55,6 +58,7 @@
       "id": "politicianwatch",
       "name": "PoliticianWatch SA",
       "url": "https://politicianwatch.grokforum.site/",
+      "methodology_url": "https://politicianwatch.grokforum.site/method/",
       "description": "Neutral, sourced public profiles of South Africa's elected representatives, starting with City of Johannesburg councillors.",
       "status": "Draft, 269 City of Johannesburg councillor profiles, not indexed",
       "repos": [
@@ -75,6 +79,7 @@
       "id": "tenderwatch",
       "name": "TenderWatch SA",
       "url": "https://tenderwatch.grokforum.site/",
+      "methodology_url": "https://tenderwatch.grokforum.site/method/",
       "description": "A sourced register of South African government tender awards, in this draft covering the City of Cape Town.",
       "status": "Draft, not indexed",
       "repos": [

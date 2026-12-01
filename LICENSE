@@ -13,6 +13,7 @@ The following paths are software under this licence, except for material
 excluded below:
 
 - `build.py`
+- `tests/`
 - `assets/`
 - `_config.yml`
 - `robots.txt`

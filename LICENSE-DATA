@@ -28,6 +28,8 @@ still stay under the source's terms:
 
 - `README.md`
 - `docs/`
+- `STATUS.md`
+- `changes/`
 - `sites.json`
 - the project's editorial text and the arrangement and presentation in `index.html` and `404.html`
 
