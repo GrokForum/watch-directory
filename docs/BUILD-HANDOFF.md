@@ -15,13 +15,13 @@ the owner (CAB) gives a GO when the CAB approval rule in section 3 requires it; 
 
 ## 1. Repos and status (re-verified against live heads 25 Nov 2026, 17:50 SAST)
 
-All repos below are under github.com/GrokForum and are PUBLIC unless noted. SHAs are 8-hex prefixes of `main`.
+All repos below are under github.com/GrokForum and are PUBLIC unless noted. SHAs are 8-hex prefixes of `main`. PublicFunds data/site rows were updated on 1 Dec 2026 (Africa/Johannesburg) to name publicfunds-data / publicfunds-site; other rows were last re-verified on 25 Nov 2026.
 
 | Repo | Role | main | Open PRs (25 Nov 2026, 17:50 SAST) | Open RFC / work |
 |---|---|---|---|---|
 | publicfunds-site | Live PublicFunds site (publicfunds.grokforum.site), masked seed, DRAFT/noindex | 8346b2de | none | Receives the nightly publish after the cutover (CHG-2026-070/077) |
-| publicfunds-sa | OLD data repo. Being retired: archive + private (owner GO 25 Nov). **Build must not use, fork, clone or cite it.** Its history holds unmasked data. | 6db0ab86 | #11 draft, #23 draft, #24, #25, #26 (all frozen; content moves to publicfunds-data) | Option B scrub RFC (below) |
-| publicfunds-data | FUTURE data repo. Not created on GitHub yet. One parentless masked root that matches publicfunds-site 8346b2de. | n/a | n/a | Option B: local heads under review; then owner GO to create, push, cut the nightly over, then archive old repo |
+| publicfunds-sa | ARCHIVED and private (retired). **Build must not use, fork, clone or cite it.** Its history holds unmasked data. Current PublicFunds work is on publicfunds-data and publicfunds-site. | archived | none (frozen) | Do not use |
+| publicfunds-data | Current PublicFunds data repo (private; created after the 25 Nov 2026 handoff). Masked data that feeds publicfunds-site. Replaces the archived publicfunds-sa repo. | 09587990 (1 Dec 2026) | confirm live before starting | Nightly origin / RAW_URL and data-quality gate work against this repo and publicfunds-site |
 | tenderwatch-sa | TenderWatch pipeline (Cape Town awards, eTenders) | 1f234a24 | none | CHG-TW-015 SA-ID scan gap (audit 845); STATUS/CHG-TW-010 hold count drift; national + provincial awards (needed for BEE matching) |
 | tenderwatch-site | TenderWatch DRAFT register site | 14270cf5 (19 Nov tree) | none | Rebuild from current tenderwatch-sa when the hold count is fixed |
 | mediawatch-sa | MediaWatch pipeline AND live site source (there is no mediawatch-site repo; it is 404) | 14f60a7c | #11 draft (CHG-MW-010 phase-2 trio, head 53508588); #10 draft (RFC-CHG-MW-011 Politicsweb, head b30a8e36) | docs/STATUS.md still describes the privacy work as unreleased, which is stale |
@@ -99,9 +99,9 @@ Build's audit verdicts stay advisory and non-blocking unless the owner says othe
    a static Daily sweeps page with a day drop-down and a handle search, in-browser, no third-party script, publishable
    handles only (official, police, media, public figure), disclaimer on every page, build fails on an item without an https source.
    The project lead will publish the RFC text as the PR description.
-3. **PublicFunds cutover code (option B).** Against the new publicfunds-data repo once it exists: nightly origin and
+3. **PublicFunds cutover code (option B).** Against publicfunds-data and publicfunds-site: nightly origin and
    `RAW_URL` retarget (CHG-2026-070/077), the data-quality gate in check-only Actions (old CHG-2026-073), and tests.
-   Do not touch publicfunds-sa. Until publicfunds-data exists, review-only.
+   Do not use the archived publicfunds-sa repo.
 4. **PoliticianWatch national module and pay build.** MP and councillor pay context from CHG-PW-015/016, Joburg first
    (Gazette 55749), sources limited to the allow-list (dpsa.gov.za is now tier 1). Then the CHG-PW-017 intake schema
    (Design B: schema, counts and sources only; no names in the public repo).
