@@ -135,7 +135,7 @@ The pages are generated. Edit the generator, then regenerate the committed HTML.
 | `404.html` | Regenerated from `build.py`. CSP may be widened with the rest of the shell; **no** pixel and **no** visible badge. |
 | `privacy/index.html` | New generated privacy page. Disclosure only; **no** pixel and **no** visible badge. |
 | `sitemap.xml` | This host is noindex and `robots.txt` no longer references the sitemap, but the file is kept. If `/privacy/` is added, include it in the sitemap the same way other kept URLs are, without changing robots or indexing. `build.py` does not currently write the sitemap; either generate it from the script or update this file in the same change and say so in the commit. |
-| `STATUS.md` | Create this file if still absent on this branch (the unmerged RFC-WD-001 branch already adds one; do not take that id or merge that work here), and add the implementation row (date, RFC-WD-003, DEV, result, rollback SHA) when the code change is made. |
+| `STATUS.md` | Add an implementation row to the existing `STATUS.md` (date, RFC-WD-003, DEV, result, rollback SHA) when the code change is made. |
 | `_config.yml` | Unchanged in this branch. Current `main` already excludes `changes/` and `STATUS.md` (RFC-WD-002 / PR #4), together with `README.md`, `build.py`, `sites.json`, `docs`, `tests`, and the explicit Jekyll 3 defaults. There is no `.nojekyll`. Do not revert those excludes. |
 
 ## What stays
