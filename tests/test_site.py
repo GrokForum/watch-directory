@@ -10,7 +10,7 @@ from pathlib import Path
 import importlib.util
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = (ROOT / "index.html", ROOT / "404.html")
+PAGES = (ROOT / "index.html", ROOT / "404.html", ROOT / "privacy" / "index.html")
 NOTICE_SNIPPETS = (
     "E&OE",
     "Findings on the Watch sites are subject to the source data",
@@ -55,7 +55,7 @@ class SitePages(unittest.TestCase):
         cls.pages = {p: p.read_text(encoding="utf-8") for p in PAGES}
 
     def test_committed_pages_match_builder(self) -> None:
-        """index.html and 404.html must be the output of build.py."""
+        """index.html, 404.html and privacy/index.html must be the output of build.py."""
         with tempfile.TemporaryDirectory() as tmp:
             dest = Path(tmp)
             (dest / "sites.json").write_text(
@@ -67,7 +67,11 @@ class SitePages(unittest.TestCase):
                 build.render_index(data["sites"], data["intro"]), encoding="utf-8"
             )
             (dest / "404.html").write_text(build.render_404(data["sites"]), encoding="utf-8")
-            for name in ("index.html", "404.html"):
+            (dest / "privacy").mkdir()
+            (dest / "privacy" / "index.html").write_text(
+                build.render_privacy(data["sites"]), encoding="utf-8"
+            )
+            for name in ("index.html", "404.html", "privacy/index.html"):
                 self.assertEqual(
                     (dest / name).read_text(encoding="utf-8"),
                     (ROOT / name).read_text(encoding="utf-8"),
@@ -157,6 +161,71 @@ class SitePages(unittest.TestCase):
         robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
         self.assertIn("User-agent: *", robots)
         self.assertIn("Disallow: /", robots)
+
+
+    def test_goatcounter_pixel_and_badge_on_home_only(self) -> None:
+        """RFC-WD-003: no-JS pixel and official SVG badge on the home page only."""
+        index = self.pages[ROOT / "index.html"]
+        privacy = self.pages[ROOT / "privacy" / "index.html"]
+        four = self.pages[ROOT / "404.html"]
+        pixel = "https://grokforum.goatcounter.com/count?p=/watch/"
+        badge = "https://grokforum.goatcounter.com/counter//watch/.svg?no_branding=1"
+        self.assertEqual(index.count(pixel), 1)
+        self.assertEqual(index.count(f'src="{pixel}"'), 1)
+        self.assertEqual(index.count(badge), 1)
+        self.assertIn(f'<img class="gc-views" src="{badge}" alt="Views for this page">', index)
+        self.assertNotIn("count.js", index)
+        self.assertNotIn("gc.zgo.at", index)
+        self.assertNotIn("<script", index.lower())
+        for path, raw in ((ROOT / "privacy" / "index.html", privacy), (ROOT / "404.html", four)):
+            with self.subTest(page=path.name):
+                self.assertNotIn("goatcounter.com/count", raw)
+                self.assertNotIn("goatcounter.com/counter", raw)
+                self.assertNotIn("count.js", raw)
+                self.assertNotIn("gc.zgo.at", raw)
+                self.assertNotIn("<script", raw.lower())
+
+    def test_csp_and_privacy_disclosure(self) -> None:
+        """RFC-WD-003: exact CSP, privacy disclosure, sitemap, noindex, robots."""
+        csp = (
+            "default-src 'none'; style-src 'self'; "
+            "img-src 'self' https://grokforum.goatcounter.com; "
+            "base-uri 'none'; form-action 'none'"
+        )
+        meta = f'<meta http-equiv="Content-Security-Policy" content="{csp}">'
+        for path, raw in self.pages.items():
+            with self.subTest(page=str(path.relative_to(ROOT))):
+                self.assertIn(meta, raw)
+                self.assertIn('<a href="/privacy/">Privacy</a>', raw)
+        vis = visible_text(self.pages[ROOT / "privacy" / "index.html"])
+        for snippet in (
+            "A traffic counter is used on the home page only",
+            'The visible official "Views for this page" badge is fetched from GoatCounter on each home-page view',
+            "no cookies on visitors",
+            "browser",
+            "country-level location",
+            "language",
+            "path counts",
+            "not stored in GoatCounter's database",
+            "8 hours",
+            "Individual pageviews stay off",
+            "Finland and Germany",
+            "Ireland",
+            "public counter setting is used to display the badge",
+            "privacy@grokforum.site",
+        ):
+            with self.subTest(snippet=snippet):
+                self.assertIn(snippet, vis)
+        privacy = self.pages[ROOT / "privacy" / "index.html"]
+        self.assertIn("https://inforegulator.org.za/", privacy)
+        self.assertIn("mailto:privacy@grokforum.site", privacy)
+        sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+        self.assertIn("<loc>https://watch.grokforum.site/privacy/</loc>", sitemap)
+        self.assertIn("<loc>https://watch.grokforum.site/</loc>", sitemap)
+        robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
+        self.assertIn("User-agent: *", robots)
+        self.assertIn("Disallow: /", robots)
+        self.assertNotIn("Allow: /", robots)
 
 
 if __name__ == "__main__":

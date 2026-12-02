@@ -27,3 +27,4 @@ body{color:#e6edf3;background:#0f161d}main{background:#16202a}a{color:#8cc4ff}fo
 .eoe-notice{margin:.55rem 0 0}
 .method{font-size:.9rem;margin:.4rem 0 0}
 @media (prefers-color-scheme:dark){.eoe-notice{color:#9aa7b4}}
+.gc-views{display:block;margin:.75rem 0 0;opacity:.65;max-width:200px;height:auto}
