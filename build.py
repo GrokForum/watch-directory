@@ -12,10 +12,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 SITE = "https://watch.grokforum.site"
 CSP = "default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
+# grokforum.site/ returned HTTP 404 on 1 Dec 2026 (Africa/Johannesburg);
+# keep the attribution as plain text until a live landing URL exists.
 BANNER = (
     '<div class="draft" role="note"><p><strong>DRAFT.</strong> This site is an unfinished draft. '
     "Drafts are labelled. "
-    '<a href="https://grokforum.site/">Part of grokforum.site</a></p></div>'
+    "Part of grokforum.site</p></div>"
 )
 CONTACT_EMAIL = "privacy@grokforum.site"
 
@@ -54,7 +56,7 @@ def footer(sites: list[dict]) -> str:
     return (
         "<footer><p>GrokForum watch directory (draft) · "
         '<a href="/">Home</a> · '
-        '<a href="https://grokforum.site/">Part of grokforum.site</a></p>'
+        "Part of grokforum.site</p>"
         f"{notice}</footer>"
     )
 

@@ -127,6 +127,37 @@ class SitePages(unittest.TestCase):
         self.assertIn("Disallow: /", text)
         self.assertNotIn("Allow: /", text)
 
+    def test_index_syncs_with_sites_json_and_indexing_gates_hold(self) -> None:
+        """index.html stays in sync with sites.json; noindex and robots Disallow: / stay intact."""
+        data = json.loads((ROOT / "sites.json").read_text(encoding="utf-8"))
+        index = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn(htmlmod.escape(data["intro"]), index)
+        for site in data["sites"]:
+            with self.subTest(site=site["id"]):
+                self.assertIn(htmlmod.escape(site["name"]), index)
+                self.assertIn(htmlmod.escape(site["url"]), index)
+                self.assertIn(htmlmod.escape(site["status"]), index)
+                self.assertIn(htmlmod.escape(site["description"], quote=True), index)
+                for repo in site.get("repos") or []:
+                    self.assertIn(htmlmod.escape(repo["url"]), index)
+                    self.assertIn(htmlmod.escape(repo["name"]), index)
+                method = (site.get("methodology_url") or "").strip()
+                if method:
+                    self.assertIn(f'href="{htmlmod.escape(method, quote=True)}"', index)
+        # Landing attribution stays as plain text: https://grokforum.site/ returns 404.
+        self.assertIn("Part of grokforum.site", index)
+        self.assertNotIn('href="https://grokforum.site/"', index)
+        self.assertNotIn('href="https://grokforum.site/"', (ROOT / "404.html").read_text(encoding="utf-8"))
+        for path, raw in self.pages.items():
+            with self.subTest(gate="noindex", page=path.name):
+                content = robots_meta(raw)
+                self.assertIsNotNone(content)
+                self.assertIn("noindex", content.lower())
+                self.assertIn("nofollow", content.lower())
+        robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
+        self.assertIn("User-agent: *", robots)
+        self.assertIn("Disallow: /", robots)
+
 
 if __name__ == "__main__":
     unittest.main()
