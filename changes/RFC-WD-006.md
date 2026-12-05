@@ -48,7 +48,7 @@ are honest, and the same gates run on every repository.
 This RFC specifies, for a later implementation:
 
 1. **A shared site kit**, consumed by all six site builders at a pinned
-   version, holding the t70u notice and footer, a document head with the CSP
+   version, holding the standard notice and footer, a document head with the CSP
    meta tag, a "data as of" banner fed from each site's manifest
    `data_as_of`, the Watch-network backlink, and the canonical licence line
    `Software: AGPL-3.0. Data and text: CC BY-SA 4.0.` (owner choice, 5 Dec
@@ -71,8 +71,9 @@ RFC-WD-007 row). It does not add `site-kit/` or any workflow file.
 ## Current state (checked 5 Dec 2026, Africa/Johannesburg)
 
 Six sites are live on GitHub Pages. Each home page already carries some form
-of the t70u notice (E&OE, a methodology link, `privacy@grokforum.site`, a
-retraction promise), and all six are hidden from search (`Disallow: /` and
+of the standard notice (E&OE, findings subject to the source data, a
+methodology link, `privacy@grokforum.site`, and a retraction promise), and
+all six are hidden from search (`Disallow: /` and
 `noindex`). The chrome is copy-pasted, not shared:
 
 - Notice and footer wording already drifts between builders. MediaWatch SA
@@ -158,7 +159,7 @@ The kit renders, for every HTML page a builder emits (including 404):
    The robots meta stays `noindex, nofollow` until that site's indexing GO
    (see Indexing). A visible DRAFT marker stays in the page body until a
    later, separate GO removes it.
-2. **t70u notice and footer**, one source of text:
+2. **Standard notice and footer**, one source of text:
    - E&OE (marked up with
      `<abbr title="Errors and omissions excepted">`),
    - findings are subject to the source data,
@@ -166,8 +167,8 @@ The kit renders, for every HTML page a builder emits (including 404):
    - report errors to `privacy@grokforum.site` (a `mailto:` link; this is
      the only contact address),
    - confirmed errors will be retracted.
-   Site-specific method wording may be passed in; the four t70u elements
-   are not optional and must appear in visible text, not only in comments
+   Site-specific method wording may be passed in; the five standard-notice
+   elements are not optional and must appear in visible text, not only in comments
    or attributes. How "visible" is decided, and the exact phrases the lint
    matches, are in the implementation acceptance criteria below.
 3. **Watch-network backlink**, visible, pointing at
@@ -422,7 +423,9 @@ tested.
   A candidate must pass a Luhn (checksum) check and a YYMMDD date-sanity
   check on the first six digits. The citizenship / `A` digit is checked
   where the official format requires it. A 13-digit order or reference
-  number that fails those checks is not a hit. Reviewed exceptions use
+  number that fails those checks is not a hit. A 13-digit number that
+  fails the checksum but has a plausible date is flagged for human
+  review, not passed silently. Reviewed exceptions use
   the allowlist in P8, not a blanket skip.
 - **P2. Telephone numbers.** The lint names `+27` and `0xx` forms and
   treats space, dash, dot, NBSP, typographic dashes, parentheses
@@ -464,7 +467,7 @@ tested.
 
 ### Notice lint
 
-- **N1.** The four t70u elements, the canonical licence line, the
+- **N1.** The five standard-notice elements, the canonical licence line, the
   Watch-network backlink (except the hub), the "data as of" banner, the
   CSP meta tag, and the effective robots meta are required. A mutation
   that drops any required element fails a test.
@@ -472,7 +475,13 @@ tested.
   excluding comments, `script` / `style` / `template` / `noscript` /
   `textarea`, `hidden`, `aria-hidden`, inline styles
   `display:none` / `visibility:hidden` / `font-size:0`, and `<title>` /
-  `<meta>`. The retraction promise and E&OE are matched as specific
+  `<meta>`. The lint must also catch hiding through the site's own
+  stylesheet, not only inline styles: `opacity:0`, `visibility:hidden`,
+  `display:none` applied via a class, `height:0` or `max-height:0` with
+  overflow hidden, off-screen positioning or a hiding `text-indent`, and
+  `clip` or `clip-path`. Use computed-style evaluation or an equivalent
+  approach that applies the site stylesheet when deciding whether text
+  is visible. The retraction promise and E&OE are matched as specific
   phrases, not a bare word such as "retract" or "E&OE" alone.
 - **N3. Methodology link.** The href must resolve to a built page or pass
   the link check, must not be `#` or empty, and a 404 fails (the link
