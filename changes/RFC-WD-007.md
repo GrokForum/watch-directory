@@ -1,4 +1,4 @@
-# RFC-WD-006 — Move the licences to AGPL-3.0 (software) and CC BY-SA 4.0 (data and text)
+# RFC-WD-007 — Move the licences to AGPL-3.0 (software) and CC BY-SA 4.0 (data and text)
 
 **Status:** DRAFT. Pull request open for review. Not merged. Merge needs two plain PASS verdicts on the same head and the owner's GO.
 **Environment:** DEV. Licence and documentation files only. Does not point at a production host, database, mailbox or DNS. Merging changes files that GitHub Pages serves at the site root (`/LICENSE`, `/LICENSE-DATA`, `/COMMERCIAL.md`, `/README.md`), so the merge needs the owner's GO on the exact head. No page, host, DNS, `CNAME` or `robots.txt` change.
@@ -6,6 +6,7 @@
 **Date:** 5 Dec 2026 (Africa/Johannesburg)
 **Repo:** https://github.com/GrokForum/watch-directory (publishes at https://watch.grokforum.site/, unchanged by this record).
 **Owner decision:** 5 Dec 2026. The watcher repositories must be forkable. They move to the GNU Affero General Public License v3.0 for software and Creative Commons Attribution-ShareAlike 4.0 International for data and text. This replaces PolyForm Noncommercial License 1.0.0 (`LICENSE`) and CC BY-NC-SA 4.0 (`LICENSE-DATA`). `COMMERCIAL.md` stays and is reworded to offer a separate licence for closed or proprietary use outside the AGPL-3.0 and CC BY-SA terms. Contact: privacy@grokforum.site.
+**Id:** this record was first drafted as RFC-WD-006. That id was already taken by the shared-platform RFC (`changes/RFC-WD-006.md` on branch `rfc/WD-006`). This record is RFC-WD-007.
 
 ## Goal
 
@@ -21,7 +22,7 @@ Files changed:
 - `README.md`
 - `STATUS.md`
 - `changes/RFC-WD-005.md`
-- `changes/RFC-WD-006.md`
+- `changes/RFC-WD-007.md`
 
 - `LICENSE`: the verbatim GNU AGPL-3.0 text from https://www.gnu.org/licenses/agpl-3.0.txt (sha256 `0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0`), with no header, so that GitHub's licence detection matches it.
 - `LICENSE-DATA`: the existing project header (copyright, attribution, "Scope by path", official and third-party exclusions) updated to CC BY-SA 4.0, plus an "Earlier versions" section, followed by the verbatim CC BY-SA 4.0 legalcode from https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt (sha256 `28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5`).
