@@ -120,7 +120,7 @@ Status vocabulary: `Proposed` (checked as far as the card says, nothing wired); 
 | Field | Value |
 |---|---|
 | URL | https://municipalmoney.gov.za/ (HTTP 200); the API is already in the PublicFunds source register as `muni_api` |
-| What it adds | An independent universe for municipalities (the 257 recorded under the 2021 determination, `to reconcile` with the 2026 file) so the hub's municipal key is checked against a second official list, not only the MDB. |
+| What it adds | An independent universe for municipalities (257 is the widely published figure, not read from a primary file in this RFC; `to reconcile` with the MDB 2026 file) so the hub's municipal key is checked against a second official list, not only the MDB. |
 | Licence / terms of reuse | Registered in the PublicFunds register; terms recorded there. This card adds no new terms question. |
 | Access method | Existing JSON API access. The hub reads the list file published by PublicFunds, not the API directly. |
 | robots.txt and terms checked (5 Dec 2026) | `municipalmoney.gov.za/robots.txt` HTTP 200, `User-agent: *`, `Crawl-Delay: 120`. Any direct fetch must wait 120 seconds between requests. |
@@ -136,7 +136,7 @@ Per the 26 Nov 2026 lesson, a source is not done until its output is compared wi
 
 | Source | Expected universe | Expected rows or counts | Check that must fail the build |
 |---|---|---|---|
-| WD-N1 | Every municipality in the reconciled MDB set | One census population per municipality code (257 under the 2021 determination; the 2026 count is set in RFC-WD-004 Phase 0) | Missing code is `null`, never 0; the sum of municipal populations is compared with the national census total and the difference reported |
+| WD-N1 | Every municipality in the reconciled MDB set | One census population per municipality code (257 is the widely published 2021 figure and is not read from a primary file in this RFC; the count is set from the MDB file in RFC-WD-004 Phase 0) | Missing code is `null`, never 0; the sum of municipal populations is compared with the national census total and the difference reported |
 | WD-N2 | 9 provinces plus national | 10 values | Provincial sum equals the national value within the release's stated rounding |
 | WD-N3 | Wards in the MDB 2026 file | The ward total (4,488 per RFC-WD-004) compared with the IEC ward councillor statistics and the MDB file; vacancies counted | Three-way count (MDB, IEC, gazette) printed with dates; any gap listed by ward code |
 | WD-N4 | Every alias used by any portal | One row per alias with an official-release citation | An alias without an official citation is excluded from the key |
