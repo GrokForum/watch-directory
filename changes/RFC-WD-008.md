@@ -88,7 +88,7 @@ Status vocabulary: `Proposed` (reachable by a bot; nothing wired); `Not bot-avai
 | Field | Value |
 |---|---|
 | URL | https://www.statssa.gov.za/publications/P0302/P03022026.pdf (HTTP 200, 3,895,233 bytes; embargoed until 30 Jul 2026) |
-| What it adds | One provincial and national population series for the whole network, so portals stop using different denominators. CrimeWatch proposes the same file (RFC-016, CW-N5); the hub holds it once in the shared data contract. |
+| What it adds | One provincial and national population series for the whole network, so portals stop using different denominators. CrimeWatch proposes the same file (RFC-018, CW-N5; RFC-016 on that repo is the health-line change); the hub holds it once in the shared data contract. |
 | Licence / terms of reuse | T-OFF. Same Stats SA position as WD-N1: the terms page is refused to a bot; cite and link. |
 | Access method | Direct PDF download; HTML pages are refused to a bot. |
 | robots.txt and terms checked (5 Dec 2026) | `www.statssa.gov.za/robots.txt` HTTP 200, `User-agent: *`, no Disallow read. |
