@@ -17,7 +17,7 @@ The hub is where "the same place" and "the same organ of state" are defined once
 
 ## Scope rule: bots only, no manual steps
 
-This is not a manual-intervention exercise. A source is in scope only if a bot can reach it publicly, with verified TLS, inside `robots.txt` and the published terms. This RFC proposes **no** data-sharing request, permission email, clean-copy request, manual export, manual drop, manual lookup or hand-typed value in the published data for any source (the typed expected-value files named below are test gates compared against the bot's extraction; they are not published data). Where a bot cannot reach a source, the RFC does not try to fix that: it records the reason, shows it on the DRAFT site, and re-checks it on every run. Verified TLS is never relaxed, and no refusal, challenge or block is bypassed.
+This is not a manual-intervention exercise. A source is in scope only if a bot can reach it publicly, with verified TLS, inside `robots.txt` and the published terms. This RFC proposes **no** data-sharing request, permission email, clean-copy request, manual export, manual drop, manual lookup or hand-typed value in the published data for any source (typed expected-value files named in this RFC are test fixtures only: the bot extracts the values and the fixture is compared with that extraction; no person types a published value). Where a bot cannot reach a source, the RFC does not try to fix that: it records the reason, shows it on the DRAFT site, and re-checks it on every run. Verified TLS is never relaxed, and no refusal, challenge or block is bypassed.
 
 ## Source order and why
 
@@ -34,11 +34,12 @@ The order is chosen by five tests, applied in this sequence: (1) a bot can reach
 
 ## Bot-access notices on the DRAFT site
 
-Each source gets a `bot_access` record in the portal's source register, rewritten on every scheduled run by the bot itself: `source_id`, `url`, `state`, `http_status` (or `null`), `detail`, `checked_at` (ISO 8601 with the +02:00 offset). `state` is one of `reachable`, `refused` (an HTTP 4xx or a script challenge), `tls_failed` (verified TLS could not be established), `server_error` (an HTTP 5xx), `no_file_links` (page reachable, but it exposes no file link to a script) or `terms_restricted` (terms require permission). The DRAFT site renders a `Source availability` panel from these records. Any state other than `reachable` renders a visible note with the status code or failure, the date checked and the reason, in the wording below, and the data that source would have supplied is shown as `not available to the bot`, never as zero. Failing gate: the build fails if a proposed source has no `bot_access` record dated within 7 days, if a note is missing for a non-reachable state, or if any published figure traces to a source whose state is not `reachable`. A change of state is recorded automatically; going from `refused` to `reachable` does not connect the source, which still needs its own reviewed change.
+Each URL that this RFC uses gets a `bot_access` record in the portal's source register, rewritten on every scheduled run by the bot itself: `source_id`, `url`, `state`, `http_status` (or `null`), `detail`, `checked_at` (ISO 8601 with the +02:00 offset). A source may have more than one URL and more than one state: for Stats SA, the PDF release file is `reachable` and the HTML pages are `refused`, and those are separate records. `state` is one of `reachable`, `refused` (an HTTP 4xx or a script challenge), `tls_failed` (verified TLS could not be established), `server_error` (an HTTP 5xx), `robots_disallowed` (the host's `robots.txt` returns a 5xx, or a redirect that ends in a 5xx, and is treated as a full disallow under RFC 9309), `no_file_links` (page reachable, but it exposes no file link to a script) or `terms_restricted` (terms require permission). The DRAFT site renders a `Source availability` panel from these records. Notice and refusal texts on that panel are written by the bot from the current records on each run; they are not shipped as fixed copy in this RFC. The probe results quoted here were taken from one network on the dates given; a later run, or a run from another network, may differ, and the site shows the latest record. Any state other than `reachable` renders a visible note with the status code or failure, the date checked and the reason, and the data that URL would have supplied is shown as `not available to the bot`, never as zero. Failing gate: the build fails if a URL used by a proposed source has no `bot_access` record dated within 7 days, if a note is missing for a non-reachable URL, or if any published figure traces to a URL whose state is not `reachable`. A refused HTML page on the same host does not fail a figure taken from a reachable file at a different URL. A change of state is recorded automatically; going from `refused` to `reachable` does not connect the source, which still needs its own reviewed change.
 
 | Source | State | Checked | Note shown on the DRAFT site |
 |---|---|---|---|
-| Stats SA web pages (WD-N1, WD-N2) | `refused` | 6 Dec 2026 03:57 (Africa/Johannesburg) | Stats SA's web pages refuse automated requests: the server returned a 212-byte script challenge page (HTTP 200) instead of the page. Files that were reachable are used; the terms page could not be read. |
+| Stats SA PDF release files (WD-N2) | `reachable` | 5 Dec 2026 (Africa/Johannesburg) | The mid-year population PDF returned HTTP 200 and is the source used. A refused HTML page on the same host does not fail a figure taken from this file. |
+| Stats SA HTML pages (WD-N1, WD-N2) | `refused` | 6 Dec 2026 03:57 (Africa/Johannesburg) | Stats SA's web pages refuse automated requests: the server returned a 212-byte script challenge page (HTTP 200) instead of the page. The terms page could not be read. |
 | `data.gov.za` (WD-N5) | `tls_failed` | 6 Dec 2026 03:57 (Africa/Johannesburg) | data.gov.za could not be reached: the secure connection closed during the handshake (OpenSSL: unexpected eof while reading). We do not disable certificate checks. The comparison with the national dataset catalogue is therefore not available to the bot. |
 | Census 2022 files (WD-N1), IEC files (WD-N3) | `no_file_links` where it applies | set per run | `<source>`: the page was reachable but exposes no file link to a script, so no figure from this file is shown. |
 
@@ -50,7 +51,7 @@ Each source gets a `bot_access` record in the portal's source register, rewritte
 
 ## How to read the cards
 
-Probe method for every card: HTTPS with TLS verification on, one request per URL, an identifying User-Agent (project name, site URL, privacy contact), `robots.txt` read for the host before any further request, no login, no paywall bypass, no header spoofing. Checked 5 Dec 2026, Africa/Johannesburg; the bot-access states in the notices table, the UNODC terms and every refusal were re-checked on 6 Dec 2026 (Africa/Johannesburg). Nothing was downloaded into this repository.
+Probe method for every card: HTTPS with TLS verification on, one request per URL, an identifying User-Agent (project name, site URL, privacy contact), `robots.txt` read for the host before any further request, no login, no paywall bypass, no header spoofing. Checked 5 Dec 2026, Africa/Johannesburg; the bot-access states in the notices table and every refusal were re-checked on 6 Dec 2026 (Africa/Johannesburg). All probes in this RFC were made from one network. Nothing was downloaded into this repository.
 
 Status vocabulary: `Proposed` (reachable by a bot; nothing wired); `Not bot-available` (a bot cannot reach it today: the card gives the exact state and the site shows it; the card is kept only so the gap is visible, and no step is proposed to get past it); `Terms-restricted` (reachable, but its terms require permission, so data stays masked). A card never states a licence it did not read: where a terms page was not readable, the card says so and the bot fetches and stores the terms text itself in Phase 1 (URL, date, hash).
 
@@ -128,7 +129,7 @@ Status vocabulary: `Proposed` (reachable by a bot; nothing wired); `Not bot-avai
 | Refresh cadence | Dumps are weekly; use a pinned dump, refreshed quarterly. |
 | POPIA exposure | Only places and organs of state are extracted. People entities are excluded by rule (no human-instance items) so no private person enters the repository. |
 | Effort | M (filter a dump to South African administrative places). |
-| Risk | Medium. Community-edited, so every alias used must be confirmed against an official release before it joins the key; an unconfirmed alias is a candidate only. Dump size is large. |
+| Risk | Medium. Community-edited, so every alias used must be confirmed against an official release before it joins the key; an unconfirmed alias is a candidate only. The Wikimedia dumps directory (https://dumps.wikimedia.org/wikidatawiki/entities/, HTTP 200 on 6 Dec 2026 04:41, Africa/Johannesburg) lists `latest-all.json.bz2` at 104,191,333,713 bytes (2 Dec 2026 11:18 on that directory) and a narrower `latest-truthy.nt.bz2` at 868,053,274 bytes (4 Dec 2026 23:19). The implementing pull request pins one dump by file name, listing date and size. |
 | Status | Proposed (RFC only; not ingested; needs source-reviewer approval and an owner GO per phase) |
 
 #### WD-N5 — data.gov.za open data catalogue (discovery index)
@@ -180,8 +181,8 @@ Across the RFC: the hub's dataset cards (RFC-WD-004) must carry the source id, r
 
 ## POPIA
 
-No private person in any card. WD-N3 names ward councillors only as public office-bearers (role, ward, party); no contact or residence details. WD-N4 excludes people entities by rule. **POPIA verdict for this RFC text: PASS (no personal information in the file).** A POPIA review is required before WD-N3 publishes any councillor-level file.
-
+No private person in any card. WD-N3 names ward councillors only as public office-bearers (role, ward, party); no contact details, home addresses or ID numbers. WD-N4 excludes people entities by rule. The implementing pull request for WD-N3 ships a failing gate that published councillor records contain only role, ward and party, and no contact detail or ID number. **POPIA verdict for this RFC text: PASS (no personal information in the file).** A POPIA review is required before WD-N3 publishes any councillor-level file.
+ New pages built from these sources inherit the existing site-wide POPIA footers (errors and omissions excepted, a link to the method page, the address `privacy@grokforum.site`, and the promise that confirmed errors will be retracted). An unmasking, or a name published in error, is a confirmed error and is retracted through that address. This RFC does not rely on section 7(2) of POPIA. An implementing pull request must state a lawful basis other than section 7(2) and must not rely on section 7(2). Public office-bearers and official aggregate statistics may be processed, with the masking and minimisation in the cards, on the basis that the source itself made the public-role information public.
 ## Considered, not proposed
 
 - **OpenStreetMap extract (ODbL)** for police-station points: not proposed; SAPS boundary spatial data carries a state-copyright notice (RFC-WD-004) and mixing sources would blur provenance.
@@ -206,6 +207,7 @@ No private person in any card. WD-N3 names ward councillors only as public offic
 - The completeness section names a universe and a count for every proposed source.
 - No file other than this RFC and one STATUS row changes.
 - No step in any phase needs a person to send, ask, request, export, drop or type a value.
+- Typed expected-value files are test fixtures only, compared with values the bot extracted; no person types a published value.
 
 ## Decisions applied and what is still open
 
