@@ -11,7 +11,7 @@ The list is driven by a single data file, `sites.json`. The published page is
 plain HTML, generated at build time, so the site has no JavaScript dependency.
 
 1. Edit `sites.json`. Add or change one object in the `sites` array, with
-   `id`, `name`, `url`, `path`, `description` (one neutral line), `status`, and a
+   `id`, `name`, `url`, `path`, `description` (a short, dated, E&OE snapshot of what the live site holds), `status`, and a
    `repos` array of public GitHub links (`name`, `url`, `kind`). Use `kind`
    `code`, `site`, or `new repo`. Never add a private repository.
    The landing intro is the `intro` field at the top of `sites.json`.
