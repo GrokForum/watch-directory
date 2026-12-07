@@ -43,7 +43,7 @@
       "name": "MediaWatch SA",
       "url": "https://mediawatch.grokforum.site/",
       "methodology_url": "https://mediawatch.grokforum.site/method/",
-      "description": "Pilot, data date 20 November 2026 (site last built 6 December 2026): a scored sample of three outlets (News24, Daily Investor, Newsday) covering 1 May to 20 November 2026, with 94 findings shown and 20 paywalled items excluded. Daily Maverick, GroundUp and The Citizen have a locked phase-2 sample; findings are shown, scores are not. No published refresh cadence. E&OE.",
+      "description": "Pilot, data date 20 November 2026 (site last built 6 December 2026): a scored sample of three outlets (News24, Daily Investor, Newsday) covering 1 May to 20 November 2026, with 90 findings shown in the scored sample (20 paywalled excluded); 94 shown on the site in total. Daily Maverick, GroundUp and The Citizen have a locked phase-2 sample; findings are shown, scores are not. No published refresh cadence. E&OE.",
       "status": "Draft (pilot), not indexed",
       "repos": [
         {

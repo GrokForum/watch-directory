@@ -67,8 +67,9 @@ by each site (SAST / Africa/Johannesburg).
   `counts`, `coverage`, `sources`, `known_gaps` KE-003, KE-006, KE-009).
 - **MediaWatch SA.** Pilot; data date 20 November 2026; site last built
   6 December 2026, 11:03 SAST; scored sample of three outlets (News24,
-  Daily Investor, Newsday), 1 May to 20 November 2026; 94 findings shown,
-  20 paywalled items excluded; Daily Maverick, GroundUp and The Citizen have a
+  Daily Investor, Newsday), 1 May to 20 November 2026; 90 findings shown
+  in the scored sample (20 paywalled excluded); 94 shown on the site in
+  total; Daily Maverick, GroundUp and The Citizen have a
   locked phase-2 sample (findings shown, scores not); no published refresh
   cadence.
   Sources: https://mediawatch.grokforum.site/ and
