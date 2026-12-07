@@ -1,12 +1,12 @@
 {
-  "generated_from": "Live pages and repos checked on 27 November 2026 (Africa/Johannesburg). Status reflects each site's own DRAFT banner and robots/noindex settings at that check, and the PoliticianWatch profile count on main after PR #13. Only public GrokForum repositories with working code or site content are listed.",
+  "generated_from": "Live pages and published manifests checked on 7 December 2026 (Africa/Johannesburg). Status reflects each site's own DRAFT banner and robots/noindex settings at that check. Descriptions state what each live site held that day. Only public GrokForum repositories with working code or site content are listed.",
   "sites": [
     {
       "id": "crimewatch",
       "name": "CrimeWatch SA",
       "url": "https://crimewatch.grokforum.site/",
       "methodology_url": "https://crimewatch.grokforum.site/method/",
-      "description": "Official SAPS crime statistics for South Africa, with civil-society figures shown separately and labelled.",
+      "description": "As of 7 December 2026: official SAPS Q2 2026/27 (Jul-Sep 2026) figures, last checked 3 December 2026, with civil-society counts shown separately and labelled. 18 daily editions, 20 November to 7 December 2026 (44 items). Last refreshed 7 December 2026, 06:00 SAST; expected every weekday. E&OE.",
       "status": "Draft, live, not indexed",
       "repos": [
         {
@@ -27,7 +27,7 @@
       "name": "PublicFunds SA",
       "url": "https://publicfunds.grokforum.site/",
       "methodology_url": "https://publicfunds.grokforum.site/method/",
-      "description": "Budgets, spending, audit results and tenders for South African municipalities and national departments, from official open data, with the gaps shown.",
+      "description": "As of 7 December 2026: official open data for 257 current municipalities (plus 35 ceased) and 49 national departments, financial years 2019/20-2025/26 (64.9% of applicable coverage complete; 2024/25 and 2025/26 not yet complete). 9,551 eTenders award records from 488 buyers. The Vulekamali / ENE / EPRE / s32 national-budget feed failed on 7 December 2026 and has had no new data since 19 October 2026. Department payment records and Census 2022 population counts are not loaded; no confirmed flags are published. E&OE.",
       "status": "Draft, not indexed",
       "repos": [
         {
@@ -43,7 +43,7 @@
       "name": "MediaWatch SA",
       "url": "https://mediawatch.grokforum.site/",
       "methodology_url": "https://mediawatch.grokforum.site/method/",
-      "description": "A pilot register of bias for or against named actors in South African media, judged only on free public content.",
+      "description": "Pilot, data date 20 November 2026 (site last built 6 December 2026): a scored sample of three outlets (News24, Daily Investor, Newsday) covering 1 May to 20 November 2026, with 94 findings shown and 20 paywalled items excluded. Daily Maverick, GroundUp and The Citizen have a locked phase-2 sample; findings are shown, scores are not. No published refresh cadence. E&OE.",
       "status": "Draft (pilot), not indexed",
       "repos": [
         {
@@ -59,7 +59,7 @@
       "name": "PoliticianWatch SA",
       "url": "https://politicianwatch.grokforum.site/",
       "methodology_url": "https://politicianwatch.grokforum.site/method/",
-      "description": "Neutral, sourced public profiles of South Africa's elected representatives, starting with City of Johannesburg councillors.",
+      "description": "As of 5 December 2026: 269 draft City of Johannesburg councillor profiles (seats as published in Government Gazette 55741, 13 November 2026). A coalitions and mayoral-teams page covers the eight metros after the 4 November 2026 elections, drafted as of 3 December 2026. Other municipalities and national representatives are not yet profiled. Last refreshed 5 December 2026, 11:19 SAST; expected weekly on Mondays. E&OE.",
       "status": "Draft, 269 City of Johannesburg councillor profiles, not indexed",
       "repos": [
         {
@@ -80,7 +80,7 @@
       "name": "TenderWatch SA",
       "url": "https://tenderwatch.grokforum.site/",
       "methodology_url": "https://tenderwatch.grokforum.site/method/",
-      "description": "A sourced register of South African government tender awards, in this draft covering the City of Cape Town.",
+      "description": "As of 7 December 2026: 291 City of Cape Town award rows from National Treasury eTenders (retrieved 19 October 2026; award dates in the table run from 20 August 2021 to 7 November 2025), 285 shown and 6 withheld pending a name check. City award-register PDFs were also retrieved on 17 November 2026. Data last refreshed 19 October 2026, 00:00 SAST; expected weekly on Fridays. Other buyers are not covered. E&OE.",
       "status": "Draft, not indexed",
       "repos": [
         {
@@ -100,7 +100,7 @@
       "id": "watch-directory",
       "name": "Watch directory",
       "url": "https://watch.grokforum.site/",
-      "description": "This page: a directory of the watch sites and their public repositories.",
+      "description": "This page: a directory of the five watch sites and their public repositories, with a snapshot of what each live site held on 7 December 2026. This directory has no methodology page of its own. E&OE.",
       "status": "Draft, not indexed",
       "repos": [
         {
