@@ -124,6 +124,13 @@ def repo_links(repos: list[dict]) -> str:
     return '<p class="repos">Repos: ' + " · ".join(parts) + "</p>\n"
 
 
+def related_links(pages: list[dict]) -> str:
+    if not pages:
+        return ""
+    parts = [f'<a href="{esc(r["url"])}">{esc(r["name"])}</a>' for r in pages]
+    return '<p class="related">Also: ' + " · ".join(parts) + "</p>\n"
+
+
 def method_link(site: dict) -> str:
     url = (site.get("methodology_url") or "").strip()
     if not url:
@@ -142,6 +149,7 @@ def render_index(sites: list[dict], intro: str) -> str:
             f'    <p class="site-url">{esc(s["url"])}</p>\n'
             f'    <p>{esc(s["description"])}</p>\n'
             f'    {repo_links(s.get("repos") or [])}'
+            + (f'    {related_links(s.get("related_pages") or [])}' if s.get("related_pages") else "")
             + (f"    {method}" if method else "")
             + "  </li>"
         )
