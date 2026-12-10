@@ -228,5 +228,54 @@ class SitePages(unittest.TestCase):
         self.assertNotIn("Allow: /", robots)
 
 
+TRANSIENT_PATTERNS = (
+    # Calendar dates: "7 December 2026", "December 2026", "Dec 2026", "2026-12-07".
+    r"(?i)\b(jan(uary)?|feb(ruary)?|mar(ch)?|apr(il)?|may|june?|july?|aug(ust)?|"
+    r"sep(t|tember)?|oct(ober)?|nov(ember)?|dec(ember)?)\.?\s+(\d{1,2}\s+)?20\d\d\b",
+    r"\b\d{1,2}\s+(?i:jan(uary)?|feb(ruary)?|mar(ch)?|apr(il)?|may|june?|july?|aug(ust)?|"
+    r"sep(t|tember)?|oct(ober)?|nov(ember)?|dec(ember)?)\b",
+    r"\b20\d\d-\d\d-\d\d\b",
+    # Financial-year or quarter stamps: "2025/26", "Q2 2026/27".
+    r"\b20\d\d/\d\d\b",
+    # Snapshot wording.
+    r"(?i)\b(as of|snapshot|data date|last (refreshed|updated|checked|built)|up to)\b",
+    # Record and edition counts: "18 daily editions", "269 ... profiles", "9,551 ... records".
+    r"(?i)\b\d[\d,]*\s+(\w+\s+){0,4}?(editions?|items?|profiles?|rows?|records?|findings?|"
+    r"municipalities|departments|buyers|outlets?|articles?)\b",
+    r"\b\d+(\.\d+)?\s?%",
+)
+
+
+class NoTransientData(unittest.TestCase):
+    """RFC-WD-012: directory blurbs carry no transient data (dates, counts, snapshots)."""
+
+    def test_blurbs_and_badges_have_no_dates_or_counts(self) -> None:
+        data = json.loads((ROOT / "sites.json").read_text(encoding="utf-8"))
+        fields = [("generated_from", data.get("generated_from", "")), ("intro", data.get("intro", ""))]
+        for site in data["sites"]:
+            fields.append((f"{site['id']}.description", site.get("description", "")))
+            fields.append((f"{site['id']}.status", site.get("status", "")))
+        for name, text in fields:
+            for pattern in TRANSIENT_PATTERNS:
+                with self.subTest(field=name, pattern=pattern):
+                    m = re.search(pattern, text)
+                    self.assertIsNone(
+                        m,
+                        f"{name} carries transient data {m.group(0)!r}; describe what the site "
+                        "covers and point to its own last-updated line instead"
+                        if m
+                        else "",
+                    )
+
+    def test_index_cards_have_no_dates_or_counts(self) -> None:
+        raw = (ROOT / "index.html").read_text(encoding="utf-8")
+        cards = re.search(r'<ul class="sites">([\s\S]*?)</ul>', raw)
+        self.assertIsNotNone(cards)
+        vis = visible_text(cards.group(1))
+        for pattern in TRANSIENT_PATTERNS:
+            with self.subTest(pattern=pattern):
+                self.assertIsNone(re.search(pattern, vis))
+
+
 if __name__ == "__main__":
     unittest.main()
