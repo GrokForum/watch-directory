@@ -1,0 +1,26 @@
+# GrokForum Watch Directory
+
+> This is to keep an eye on things affecting all South Africans. Each register is sourced, and drafts are labelled.
+
+- Status: DRAFT (not indexed; robots.txt Disallow: /; meta robots noindex, nofollow)
+- Licence: Software: AGPL-3.0. Data and text: CC BY-SA 4.0. Closed or proprietary use requires a written agreement (see COMMERCIAL.md). Official and third-party source material remains under its own terms.
+- Static HTML with no JavaScript. Drafts are labelled. Findings are subject to the source data (E&OE).
+- Contact: privacy@grokforum.site
+
+## Hub resources
+
+- Directory home: https://watch.grokforum.site/
+- Privacy notice: https://watch.grokforum.site/privacy/
+- Sitemap: https://watch.grokforum.site/sitemap.xml
+- Dataset catalogue: https://watch.grokforum.site/data/index.json
+- Shared SA geography key manifest (v1): https://watch.grokforum.site/data/v1/geo/manifest.json
+- Shared SA geography key municipalities (CSV): https://watch.grokforum.site/data/v1/geo/sa_geo_municipalities.csv
+- Shared SA geography key municipalities (JSON): https://watch.grokforum.site/data/v1/geo/sa_geo_municipalities.json
+
+## Watch sites
+
+- CrimeWatch SA (Draft, live, not indexed): https://crimewatch.grokforum.site/ — Daily crime-news editions and official SAPS crime statistics for South Africa, with civil-society counts shown separately and labelled. See the last-updated line on the site for freshness. E&OE. | Methodology: https://crimewatch.grokforum.site/method/
+- PublicFunds SA (Draft, not indexed): https://publicfunds.grokforum.site/ — Official open data on South African public money: municipal and national department finances, Auditor-General findings and eTenders award records. See the last-updated line on the site for freshness. E&OE. | Methodology: https://publicfunds.grokforum.site/method/
+- MediaWatch SA (Draft (pilot), not indexed): https://mediawatch.grokforum.site/ — Pilot register of media bias for or against named public actors in South African publications, with the exact quoted line, the source link and strongest case on both sides for every finding. See the last-updated line on the site for freshness. E&OE. | Methodology: https://mediawatch.grokforum.site/method/
+- PoliticianWatch SA (Draft, not indexed): https://politicianwatch.grokforum.site/ — Profiles of elected municipal councillors, starting with the City of Johannesburg, and CoalitionWatch, a page on the coalitions and mayoral teams of the eight metropolitan municipalities. See the last-updated line on the site for freshness. E&OE. | Methodology: https://politicianwatch.grokforum.site/method/
+- TenderWatch SA (Draft, not indexed): https://tenderwatch.grokforum.site/ — Public tender awards published by National Treasury eTenders and municipal award registers, starting with the City of Cape Town. See the last-updated line on the site for freshness. E&OE. | Methodology: https://tenderwatch.grokforum.site/method/

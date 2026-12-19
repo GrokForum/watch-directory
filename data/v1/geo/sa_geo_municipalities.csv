@@ -1,0 +1,258 @@
+mdb_code,mdb_vintage,category,province_code,cat_a_code,cat_b_code,cat_c_code,name_official,name_short,successor_code,change_note,boundary_date,area_km2,source_id
+BUF,2021,A,EC,BUF,,,"Buffalo City, Eastern Cape",Buffalo City,,,,,nt_municipal_money_municipalities_2021
+CPT,2021,A,WC,CPT,,,"Cape Town, Western Cape",Cape Town,,,,,nt_municipal_money_municipalities_2021
+DC1,2021,C,WC,,,DC1,"West Coast, Western Cape",West Coast,,,,,nt_municipal_money_municipalities_2021
+DC10,2021,C,EC,,,DC10,"Sarah Baartman, Eastern Cape",Sarah Baartman,,,,,nt_municipal_money_municipalities_2021
+DC12,2021,C,EC,,,DC12,"Amathole, Eastern Cape",Amathole,,,,,nt_municipal_money_municipalities_2021
+DC13,2021,C,EC,,,DC13,"Chris Hani, Eastern Cape",Chris Hani,,,,,nt_municipal_money_municipalities_2021
+DC14,2021,C,EC,,,DC14,"Joe Gqabi, Eastern Cape",Joe Gqabi,,,,,nt_municipal_money_municipalities_2021
+DC15,2021,C,EC,,,DC15,"O R Tambo, Eastern Cape",O R Tambo,,,,,nt_municipal_money_municipalities_2021
+DC16,2021,C,FS,,,DC16,"Xhariep, Free State",Xhariep,,,,,nt_municipal_money_municipalities_2021
+DC18,2021,C,FS,,,DC18,"Lejweleputswa, Free State",Lejweleputswa,,,,,nt_municipal_money_municipalities_2021
+DC19,2021,C,FS,,,DC19,"Thabo Mofutsanyana, Free State",Thabo Mofutsanyana,,,,,nt_municipal_money_municipalities_2021
+DC2,2021,C,WC,,,DC2,"Cape Winelands DM, Western Cape",Cape Winelands DM,,,,,nt_municipal_money_municipalities_2021
+DC20,2021,C,FS,,,DC20,"Fezile Dabi, Free State",Fezile Dabi,,,,,nt_municipal_money_municipalities_2021
+DC21,2021,C,KZN,,,DC21,"Ugu, Kwazulu-Natal",Ugu,,,,,nt_municipal_money_municipalities_2021
+DC22,2021,C,KZN,,,DC22,"uMgungundlovu, Kwazulu-Natal",uMgungundlovu,,,,,nt_municipal_money_municipalities_2021
+DC23,2021,C,KZN,,,DC23,"Uthukela, Kwazulu-Natal",Uthukela,,,,,nt_municipal_money_municipalities_2021
+DC24,2021,C,KZN,,,DC24,"Umzinyathi, Kwazulu-Natal",Umzinyathi,,,,,nt_municipal_money_municipalities_2021
+DC25,2021,C,KZN,,,DC25,"Amajuba, Kwazulu-Natal",Amajuba,,,,,nt_municipal_money_municipalities_2021
+DC26,2021,C,KZN,,,DC26,"Zululand, Kwazulu-Natal",Zululand,,,,,nt_municipal_money_municipalities_2021
+DC27,2021,C,KZN,,,DC27,"Umkhanyakude, Kwazulu-Natal",Umkhanyakude,,,,,nt_municipal_money_municipalities_2021
+DC28,2021,C,KZN,,,DC28,"King Cetshwayo, Kwazulu-Natal",King Cetshwayo,,,,,nt_municipal_money_municipalities_2021
+DC29,2021,C,KZN,,,DC29,"iLembe, Kwazulu-Natal",iLembe,,,,,nt_municipal_money_municipalities_2021
+DC3,2021,C,WC,,,DC3,"Overberg, Western Cape",Overberg,,,,,nt_municipal_money_municipalities_2021
+DC30,2021,C,MP,,,DC30,"Gert Sibande, Mpumalanga",Gert Sibande,,,,,nt_municipal_money_municipalities_2021
+DC31,2021,C,MP,,,DC31,"Nkangala, Mpumalanga",Nkangala,,,,,nt_municipal_money_municipalities_2021
+DC32,2021,C,MP,,,DC32,"Ehlanzeni, Mpumalanga",Ehlanzeni,,,,,nt_municipal_money_municipalities_2021
+DC33,2021,C,LP,,,DC33,"Mopani, Limpopo",Mopani,,,,,nt_municipal_money_municipalities_2021
+DC34,2021,C,LP,,,DC34,"Vhembe, Limpopo",Vhembe,,,,,nt_municipal_money_municipalities_2021
+DC35,2021,C,LP,,,DC35,"Capricorn, Limpopo",Capricorn,,,,,nt_municipal_money_municipalities_2021
+DC36,2021,C,LP,,,DC36,"Waterberg, Limpopo",Waterberg,,,,,nt_municipal_money_municipalities_2021
+DC37,2021,C,NW,,,DC37,"Bojanala Platinum, North West",Bojanala Platinum,,,,,nt_municipal_money_municipalities_2021
+DC38,2021,C,NW,,,DC38,"Ngaka Modiri Molema, North West",Ngaka Modiri Molema,,,,,nt_municipal_money_municipalities_2021
+DC39,2021,C,NW,,,DC39,"Dr Ruth Segomotsi Mompati, North West",Dr Ruth Segomotsi Mompati,,,,,nt_municipal_money_municipalities_2021
+DC4,2021,C,WC,,,DC4,"Garden Route, Western Cape",Garden Route,,,,,nt_municipal_money_municipalities_2021
+DC40,2021,C,NW,,,DC40,"Dr Kenneth Kaunda, North West",Dr Kenneth Kaunda,,,,,nt_municipal_money_municipalities_2021
+DC42,2021,C,GP,,,DC42,"Sedibeng, Gauteng",Sedibeng,,,,,nt_municipal_money_municipalities_2021
+DC43,2021,C,KZN,,,DC43,"Harry Gwala, Kwazulu-Natal",Harry Gwala,,,,,nt_municipal_money_municipalities_2021
+DC44,2021,C,EC,,,DC44,"Alfred Nzo, Eastern Cape",Alfred Nzo,,,,,nt_municipal_money_municipalities_2021
+DC45,2021,C,NC,,,DC45,"John Taolo Gaetsewe, Northern Cape",John Taolo Gaetsewe,,,,,nt_municipal_money_municipalities_2021
+DC47,2021,C,LP,,,DC47,"Sekhukhune, Limpopo",Sekhukhune,,,,,nt_municipal_money_municipalities_2021
+DC48,2021,C,GP,,,DC48,"West Rand, Gauteng",West Rand,,,,,nt_municipal_money_municipalities_2021
+DC5,2021,C,WC,,,DC5,"Central Karoo, Western Cape",Central Karoo,,,,,nt_municipal_money_municipalities_2021
+DC6,2021,C,NC,,,DC6,"Namakwa, Northern Cape",Namakwa,,,,,nt_municipal_money_municipalities_2021
+DC7,2021,C,NC,,,DC7,"Pixley Ka Seme (NC), Northern Cape",Pixley Ka Seme (NC),,,,,nt_municipal_money_municipalities_2021
+DC8,2021,C,NC,,,DC8,"Z F Mgcawu, Northern Cape",Z F Mgcawu,,,,,nt_municipal_money_municipalities_2021
+DC9,2021,C,NC,,,DC9,"Frances Baard, Northern Cape",Frances Baard,,,,,nt_municipal_money_municipalities_2021
+EC101,2021,B,EC,,EC101,DC10,"Dr Beyers Naude, Eastern Cape",Dr Beyers Naude,,,,,nt_municipal_money_municipalities_2021
+EC102,2021,B,EC,,EC102,DC10,"Blue Crane Route, Eastern Cape",Blue Crane Route,,,,,nt_municipal_money_municipalities_2021
+EC104,2021,B,EC,,EC104,DC10,"Makana, Eastern Cape",Makana,,,,,nt_municipal_money_municipalities_2021
+EC105,2021,B,EC,,EC105,DC10,"Ndlambe, Eastern Cape",Ndlambe,,,,,nt_municipal_money_municipalities_2021
+EC106,2021,B,EC,,EC106,DC10,"Sundays River Valley, Eastern Cape",Sundays River Valley,,,,,nt_municipal_money_municipalities_2021
+EC108,2021,B,EC,,EC108,DC10,"Kouga, Eastern Cape",Kouga,,,,,nt_municipal_money_municipalities_2021
+EC109,2021,B,EC,,EC109,DC10,"Kou-Kamma, Eastern Cape",Kou-Kamma,,,,,nt_municipal_money_municipalities_2021
+EC121,2021,B,EC,,EC121,DC12,"Mbhashe, Eastern Cape",Mbhashe,,,,,nt_municipal_money_municipalities_2021
+EC122,2021,B,EC,,EC122,DC12,"Mnquma, Eastern Cape",Mnquma,,,,,nt_municipal_money_municipalities_2021
+EC123,2021,B,EC,,EC123,DC12,"Great Kei, Eastern Cape",Great Kei,,,,,nt_municipal_money_municipalities_2021
+EC124,2021,B,EC,,EC124,DC12,"Amahlathi, Eastern Cape",Amahlathi,,,,,nt_municipal_money_municipalities_2021
+EC126,2021,B,EC,,EC126,DC12,"Ngqushwa, Eastern Cape",Ngqushwa,,,,,nt_municipal_money_municipalities_2021
+EC129,2021,B,EC,,EC129,DC12,"Raymond Mhlaba, Eastern Cape",Raymond Mhlaba,,,,,nt_municipal_money_municipalities_2021
+EC131,2021,B,EC,,EC131,DC13,"Inxuba Yethemba, Eastern Cape",Inxuba Yethemba,,,,,nt_municipal_money_municipalities_2021
+EC135,2021,B,EC,,EC135,DC13,"Vuyisile Mini, Eastern Cape",Vuyisile Mini,,,,,nt_municipal_money_municipalities_2021
+EC136,2021,B,EC,,EC136,DC13,"Emalahleni (EC), Eastern Cape",Emalahleni (EC),,,,,nt_municipal_money_municipalities_2021
+EC137,2021,B,EC,,EC137,DC13,"Dr. A.B. Xuma, Eastern Cape",Dr. A.B. Xuma,,,,,nt_municipal_money_municipalities_2021
+EC138,2021,B,EC,,EC138,DC13,"Sakhisizwe, Eastern Cape",Sakhisizwe,,,,,nt_municipal_money_municipalities_2021
+EC139,2021,B,EC,,EC139,DC13,"Enoch Mgijima, Eastern Cape",Enoch Mgijima,,,,,nt_municipal_money_municipalities_2021
+EC141,2021,B,EC,,EC141,DC14,"Elundini, Eastern Cape",Elundini,,,,,nt_municipal_money_municipalities_2021
+EC142,2021,B,EC,,EC142,DC14,"Senqu, Eastern Cape",Senqu,,,,,nt_municipal_money_municipalities_2021
+EC145,2021,B,EC,,EC145,DC14,"Walter Sisulu, Eastern Cape",Walter Sisulu,,,,,nt_municipal_money_municipalities_2021
+EC153,2021,B,EC,,EC153,DC15,"Ngquza Hills, Eastern Cape",Ngquza Hills,,,,,nt_municipal_money_municipalities_2021
+EC154,2021,B,EC,,EC154,DC15,"Port St Johns, Eastern Cape",Port St Johns,,,,,nt_municipal_money_municipalities_2021
+EC155,2021,B,EC,,EC155,DC15,"Nyandeni, Eastern Cape",Nyandeni,,,,,nt_municipal_money_municipalities_2021
+EC156,2021,B,EC,,EC156,DC15,"Kumkani Mhlontlo, Eastern Cape",Kumkani Mhlontlo,,,,,nt_municipal_money_municipalities_2021
+EC157,2021,B,EC,,EC157,DC15,"King Sabata Dalindyebo, Eastern Cape",King Sabata Dalindyebo,,,,,nt_municipal_money_municipalities_2021
+EC441,2021,B,EC,,EC441,DC44,"Matatiele, Eastern Cape",Matatiele,,,,,nt_municipal_money_municipalities_2021
+EC442,2021,B,EC,,EC442,DC44,"Umzimvubu, Eastern Cape",Umzimvubu,,,,,nt_municipal_money_municipalities_2021
+EC443,2021,B,EC,,EC443,DC44,"Winnie Madikizela-Mandela, Eastern Cape",Winnie Madikizela-Mandela,,,,,nt_municipal_money_municipalities_2021
+EC444,2021,B,EC,,EC444,DC44,"Ntabankulu, Eastern Cape",Ntabankulu,,,,,nt_municipal_money_municipalities_2021
+EKU,2021,A,GP,EKU,,,"City of Ekurhuleni, Gauteng",City of Ekurhuleni,,,,,nt_municipal_money_municipalities_2021
+ETH,2021,A,KZN,ETH,,,"eThekwini, Kwazulu-Natal",eThekwini,,,,,nt_municipal_money_municipalities_2021
+FS161,2021,B,FS,,FS161,DC16,"Letsemeng, Free State",Letsemeng,,,,,nt_municipal_money_municipalities_2021
+FS162,2021,B,FS,,FS162,DC16,"Kopanong, Free State",Kopanong,,,,,nt_municipal_money_municipalities_2021
+FS163,2021,B,FS,,FS163,DC16,"Mohokare, Free State",Mohokare,,,,,nt_municipal_money_municipalities_2021
+FS181,2021,B,FS,,FS181,DC18,"Masilonyana, Free State",Masilonyana,,,,,nt_municipal_money_municipalities_2021
+FS182,2021,B,FS,,FS182,DC18,"Tokologo, Free State",Tokologo,,,,,nt_municipal_money_municipalities_2021
+FS183,2021,B,FS,,FS183,DC18,"Tswelopele, Free State",Tswelopele,,,,,nt_municipal_money_municipalities_2021
+FS184,2021,B,FS,,FS184,DC18,"Matjhabeng, Free State",Matjhabeng,,,,,nt_municipal_money_municipalities_2021
+FS185,2021,B,FS,,FS185,DC18,"Nala, Free State",Nala,,,,,nt_municipal_money_municipalities_2021
+FS191,2021,B,FS,,FS191,DC19,"Setsoto, Free State",Setsoto,,,,,nt_municipal_money_municipalities_2021
+FS192,2021,B,FS,,FS192,DC19,"Dihlabeng, Free State",Dihlabeng,,,,,nt_municipal_money_municipalities_2021
+FS193,2021,B,FS,,FS193,DC19,"Nketoana, Free State",Nketoana,,,,,nt_municipal_money_municipalities_2021
+FS194,2021,B,FS,,FS194,DC19,"Maluti-a-Phofung, Free State",Maluti-a-Phofung,,,,,nt_municipal_money_municipalities_2021
+FS195,2021,B,FS,,FS195,DC19,"Phumelela, Free State",Phumelela,,,,,nt_municipal_money_municipalities_2021
+FS196,2021,B,FS,,FS196,DC19,"Mantsopa, Free State",Mantsopa,,,,,nt_municipal_money_municipalities_2021
+FS201,2021,B,FS,,FS201,DC20,"Moqhaka, Free State",Moqhaka,,,,,nt_municipal_money_municipalities_2021
+FS203,2021,B,FS,,FS203,DC20,"Ngwathe, Free State",Ngwathe,,,,,nt_municipal_money_municipalities_2021
+FS204,2021,B,FS,,FS204,DC20,"Metsimaholo, Free State",Metsimaholo,,,,,nt_municipal_money_municipalities_2021
+FS205,2021,B,FS,,FS205,DC20,"Mafube, Free State",Mafube,,,,,nt_municipal_money_municipalities_2021
+GT421,2021,B,GP,,GT421,DC42,"Emfuleni, Gauteng",Emfuleni,,,,,nt_municipal_money_municipalities_2021
+GT422,2021,B,GP,,GT422,DC42,"Midvaal, Gauteng",Midvaal,,,,,nt_municipal_money_municipalities_2021
+GT423,2021,B,GP,,GT423,DC42,"Lesedi, Gauteng",Lesedi,,,,,nt_municipal_money_municipalities_2021
+GT481,2021,B,GP,,GT481,DC48,"Mogale City, Gauteng",Mogale City,,,,,nt_municipal_money_municipalities_2021
+GT484,2021,B,GP,,GT484,DC48,"Merafong City, Gauteng",Merafong City,,,,,nt_municipal_money_municipalities_2021
+GT485,2021,B,GP,,GT485,DC48,"Rand West City, Gauteng",Rand West City,,,,,nt_municipal_money_municipalities_2021
+JHB,2021,A,GP,JHB,,,"City of Johannesburg, Gauteng",City of Johannesburg,,,,,nt_municipal_money_municipalities_2021
+KZN212,2021,B,KZN,,KZN212,DC21,"Umdoni, Kwazulu-Natal",Umdoni,,,,,nt_municipal_money_municipalities_2021
+KZN213,2021,B,KZN,,KZN213,DC21,"Umzumbe, Kwazulu-Natal",Umzumbe,,,,,nt_municipal_money_municipalities_2021
+KZN214,2021,B,KZN,,KZN214,DC21,"uMuziwabantu, Kwazulu-Natal",uMuziwabantu,,,,,nt_municipal_money_municipalities_2021
+KZN216,2021,B,KZN,,KZN216,DC21,"Ray Nkonyeni, Kwazulu-Natal",Ray Nkonyeni,,,,,nt_municipal_money_municipalities_2021
+KZN221,2021,B,KZN,,KZN221,DC22,"uMshwathi, Kwazulu-Natal",uMshwathi,,,,,nt_municipal_money_municipalities_2021
+KZN222,2021,B,KZN,,KZN222,DC22,"uMngeni, Kwazulu-Natal",uMngeni,,,,,nt_municipal_money_municipalities_2021
+KZN223,2021,B,KZN,,KZN223,DC22,"Mpofana, Kwazulu-Natal",Mpofana,,,,,nt_municipal_money_municipalities_2021
+KZN224,2021,B,KZN,,KZN224,DC22,"Impendle, Kwazulu-Natal",Impendle,,,,,nt_municipal_money_municipalities_2021
+KZN225,2021,B,KZN,,KZN225,DC22,"Msunduzi, Kwazulu-Natal",Msunduzi,,,,,nt_municipal_money_municipalities_2021
+KZN226,2021,B,KZN,,KZN226,DC22,"Mkhambathini, Kwazulu-Natal",Mkhambathini,,,,,nt_municipal_money_municipalities_2021
+KZN227,2021,B,KZN,,KZN227,DC22,"Richmond, Kwazulu-Natal",Richmond,,,,,nt_municipal_money_municipalities_2021
+KZN235,2021,B,KZN,,KZN235,DC23,"Okhahlamba, Kwazulu-Natal",Okhahlamba,,,,,nt_municipal_money_municipalities_2021
+KZN237,2021,B,KZN,,KZN237,DC23,"Inkosi Langalibalele, Kwazulu-Natal",Inkosi Langalibalele,,,,,nt_municipal_money_municipalities_2021
+KZN238,2021,B,KZN,,KZN238,DC23,"Alfred Duma, Kwazulu-Natal",Alfred Duma,,,,,nt_municipal_money_municipalities_2021
+KZN241,2021,B,KZN,,KZN241,DC24,"Endumeni, Kwazulu-Natal",Endumeni,,,,,nt_municipal_money_municipalities_2021
+KZN242,2021,B,KZN,,KZN242,DC24,"Nquthu, Kwazulu-Natal",Nquthu,,,,,nt_municipal_money_municipalities_2021
+KZN244,2021,B,KZN,,KZN244,DC24,"Msinga, Kwazulu-Natal",Msinga,,,,,nt_municipal_money_municipalities_2021
+KZN245,2021,B,KZN,,KZN245,DC24,"Umvoti, Kwazulu-Natal",Umvoti,,,,,nt_municipal_money_municipalities_2021
+KZN252,2021,B,KZN,,KZN252,DC25,"Newcastle, Kwazulu-Natal",Newcastle,,,,,nt_municipal_money_municipalities_2021
+KZN253,2021,B,KZN,,KZN253,DC25,"Emadlangeni, Kwazulu-Natal",Emadlangeni,,,,,nt_municipal_money_municipalities_2021
+KZN254,2021,B,KZN,,KZN254,DC25,"Dannhauser, Kwazulu-Natal",Dannhauser,,,,,nt_municipal_money_municipalities_2021
+KZN261,2021,B,KZN,,KZN261,DC26,"eDumbe, Kwazulu-Natal",eDumbe,,,,,nt_municipal_money_municipalities_2021
+KZN262,2021,B,KZN,,KZN262,DC26,"uPhongolo, Kwazulu-Natal",uPhongolo,,,,,nt_municipal_money_municipalities_2021
+KZN263,2021,B,KZN,,KZN263,DC26,"Abaqulusi, Kwazulu-Natal",Abaqulusi,,,,,nt_municipal_money_municipalities_2021
+KZN265,2021,B,KZN,,KZN265,DC26,"Nongoma, Kwazulu-Natal",Nongoma,,,,,nt_municipal_money_municipalities_2021
+KZN266,2021,B,KZN,,KZN266,DC26,"Ulundi, Kwazulu-Natal",Ulundi,,,,,nt_municipal_money_municipalities_2021
+KZN271,2021,B,KZN,,KZN271,DC27,"Umhlabuyalingana, Kwazulu-Natal",Umhlabuyalingana,,,,,nt_municipal_money_municipalities_2021
+KZN272,2021,B,KZN,,KZN272,DC27,"Jozini, Kwazulu-Natal",Jozini,,,,,nt_municipal_money_municipalities_2021
+KZN275,2021,B,KZN,,KZN275,DC27,"Mtubatuba, Kwazulu-Natal",Mtubatuba,,,,,nt_municipal_money_municipalities_2021
+KZN276,2021,B,KZN,,KZN276,DC27,"Hlabisa Big Five, Kwazulu-Natal",Hlabisa Big Five,,,,,nt_municipal_money_municipalities_2021
+KZN281,2021,B,KZN,,KZN281,DC28,"Mfolozi, Kwazulu-Natal",Mfolozi,,,,,nt_municipal_money_municipalities_2021
+KZN282,2021,B,KZN,,KZN282,DC28,"uMhlathuze, Kwazulu-Natal",uMhlathuze,,,,,nt_municipal_money_municipalities_2021
+KZN284,2021,B,KZN,,KZN284,DC28,"uMlalazi, Kwazulu-Natal",uMlalazi,,,,,nt_municipal_money_municipalities_2021
+KZN285,2021,B,KZN,,KZN285,DC28,"Mthonjaneni, Kwazulu-Natal",Mthonjaneni,,,,,nt_municipal_money_municipalities_2021
+KZN286,2021,B,KZN,,KZN286,DC28,"Nkandla, Kwazulu-Natal",Nkandla,,,,,nt_municipal_money_municipalities_2021
+KZN291,2021,B,KZN,,KZN291,DC29,"Mandeni, Kwazulu-Natal",Mandeni,,,,,nt_municipal_money_municipalities_2021
+KZN292,2021,B,KZN,,KZN292,DC29,"KwaDukuza, Kwazulu-Natal",KwaDukuza,,,,,nt_municipal_money_municipalities_2021
+KZN293,2021,B,KZN,,KZN293,DC29,"Ndwedwe, Kwazulu-Natal",Ndwedwe,,,,,nt_municipal_money_municipalities_2021
+KZN294,2021,B,KZN,,KZN294,DC29,"Maphumulo, Kwazulu-Natal",Maphumulo,,,,,nt_municipal_money_municipalities_2021
+KZN433,2021,B,KZN,,KZN433,DC43,"Greater Kokstad, Kwazulu-Natal",Greater Kokstad,,,,,nt_municipal_money_municipalities_2021
+KZN434,2021,B,KZN,,KZN434,DC43,"Johannes Phumani Phungula, Kwazulu-Natal",Johannes Phumani Phungula,,,,,nt_municipal_money_municipalities_2021
+KZN435,2021,B,KZN,,KZN435,DC43,"Umzimkhulu, Kwazulu-Natal",Umzimkhulu,,,,,nt_municipal_money_municipalities_2021
+KZN436,2021,B,KZN,,KZN436,DC43,"Dr Nkosazana Dlamini Zuma, Kwazulu-Natal",Dr Nkosazana Dlamini Zuma,,,,,nt_municipal_money_municipalities_2021
+LIM331,2021,B,LP,,LIM331,DC33,"Greater Giyani, Limpopo",Greater Giyani,,,,,nt_municipal_money_municipalities_2021
+LIM332,2021,B,LP,,LIM332,DC33,"Greater Letaba, Limpopo",Greater Letaba,,,,,nt_municipal_money_municipalities_2021
+LIM333,2021,B,LP,,LIM333,DC33,"Greater Tzaneen, Limpopo",Greater Tzaneen,,,,,nt_municipal_money_municipalities_2021
+LIM334,2021,B,LP,,LIM334,DC33,"Ba-Phalaborwa, Limpopo",Ba-Phalaborwa,,,,,nt_municipal_money_municipalities_2021
+LIM335,2021,B,LP,,LIM335,DC33,"Maruleng, Limpopo",Maruleng,,,,,nt_municipal_money_municipalities_2021
+LIM341,2021,B,LP,,LIM341,DC34,"Musina, Limpopo",Musina,,,,,nt_municipal_money_municipalities_2021
+LIM343,2021,B,LP,,LIM343,DC34,"Thulamela, Limpopo",Thulamela,,,,,nt_municipal_money_municipalities_2021
+LIM344,2021,B,LP,,LIM344,DC34,"Makhado, Limpopo",Makhado,,,,,nt_municipal_money_municipalities_2021
+LIM345,2021,B,LP,,LIM345,DC34,"Collins Chabane, Limpopo",Collins Chabane,,,,,nt_municipal_money_municipalities_2021
+LIM351,2021,B,LP,,LIM351,DC35,"Blouberg, Limpopo",Blouberg,,,,,nt_municipal_money_municipalities_2021
+LIM353,2021,B,LP,,LIM353,DC35,"Molemole, Limpopo",Molemole,,,,,nt_municipal_money_municipalities_2021
+LIM354,2021,B,LP,,LIM354,DC35,"Polokwane, Limpopo",Polokwane,,,,,nt_municipal_money_municipalities_2021
+LIM355,2021,B,LP,,LIM355,DC35,"Lepelle-Nkumpi, Limpopo",Lepelle-Nkumpi,,,,,nt_municipal_money_municipalities_2021
+LIM361,2021,B,LP,,LIM361,DC36,"Thabazimbi, Limpopo",Thabazimbi,,,,,nt_municipal_money_municipalities_2021
+LIM362,2021,B,LP,,LIM362,DC36,"Lephalale, Limpopo",Lephalale,,,,,nt_municipal_money_municipalities_2021
+LIM366,2021,B,LP,,LIM366,DC36,"Bela Bela, Limpopo",Bela Bela,,,,,nt_municipal_money_municipalities_2021
+LIM367,2021,B,LP,,LIM367,DC36,"Mogalakwena, Limpopo",Mogalakwena,,,,,nt_municipal_money_municipalities_2021
+LIM368,2021,B,LP,,LIM368,DC36,"Modimolle-Mookgopong, Limpopo",Modimolle-Mookgopong,,,,,nt_municipal_money_municipalities_2021
+LIM471,2021,B,LP,,LIM471,DC47,"Ephraim Mogale, Limpopo",Ephraim Mogale,,,,,nt_municipal_money_municipalities_2021
+LIM472,2021,B,LP,,LIM472,DC47,"Elias Motsoaledi, Limpopo",Elias Motsoaledi,,,,,nt_municipal_money_municipalities_2021
+LIM473,2021,B,LP,,LIM473,DC47,"Makhuduthamaga, Limpopo",Makhuduthamaga,,,,,nt_municipal_money_municipalities_2021
+LIM476,2021,B,LP,,LIM476,DC47,"Tubatse Fetakgomo, Limpopo",Tubatse Fetakgomo,,,,,nt_municipal_money_municipalities_2021
+MAN,2021,A,FS,MAN,,,"Mangaung, Free State",Mangaung,,,,,nt_municipal_money_municipalities_2021
+MP301,2021,B,MP,,MP301,DC30,"Albert Luthuli, Mpumalanga",Albert Luthuli,,,,,nt_municipal_money_municipalities_2021
+MP302,2021,B,MP,,MP302,DC30,"Msukaligwa, Mpumalanga",Msukaligwa,,,,,nt_municipal_money_municipalities_2021
+MP303,2021,B,MP,,MP303,DC30,"Mkhondo, Mpumalanga",Mkhondo,,,,,nt_municipal_money_municipalities_2021
+MP304,2021,B,MP,,MP304,DC30,"Pixley Ka Seme (MP), Mpumalanga",Pixley Ka Seme (MP),,,,,nt_municipal_money_municipalities_2021
+MP305,2021,B,MP,,MP305,DC30,"Lekwa, Mpumalanga",Lekwa,,,,,nt_municipal_money_municipalities_2021
+MP306,2021,B,MP,,MP306,DC30,"Dipaleseng, Mpumalanga",Dipaleseng,,,,,nt_municipal_money_municipalities_2021
+MP307,2021,B,MP,,MP307,DC30,"Govan Mbeki, Mpumalanga",Govan Mbeki,,,,,nt_municipal_money_municipalities_2021
+MP311,2021,B,MP,,MP311,DC31,"Victor Khanye, Mpumalanga",Victor Khanye,,,,,nt_municipal_money_municipalities_2021
+MP312,2021,B,MP,,MP312,DC31,"Emalahleni (MP), Mpumalanga",Emalahleni (MP),,,,,nt_municipal_money_municipalities_2021
+MP313,2021,B,MP,,MP313,DC31,"Steve Tshwete, Mpumalanga",Steve Tshwete,,,,,nt_municipal_money_municipalities_2021
+MP314,2021,B,MP,,MP314,DC31,"Emakhazeni, Mpumalanga",Emakhazeni,,,,,nt_municipal_money_municipalities_2021
+MP315,2021,B,MP,,MP315,DC31,"Thembisile Hani, Mpumalanga",Thembisile Hani,,,,,nt_municipal_money_municipalities_2021
+MP316,2021,B,MP,,MP316,DC31,"Dr J.S. Moroka, Mpumalanga",Dr J.S. Moroka,,,,,nt_municipal_money_municipalities_2021
+MP321,2021,B,MP,,MP321,DC32,"Thaba Chweu, Mpumalanga",Thaba Chweu,,,,,nt_municipal_money_municipalities_2021
+MP324,2021,B,MP,,MP324,DC32,"Nkomazi, Mpumalanga",Nkomazi,,,,,nt_municipal_money_municipalities_2021
+MP325,2021,B,MP,,MP325,DC32,"Bushbuckridge, Mpumalanga",Bushbuckridge,,,,,nt_municipal_money_municipalities_2021
+MP326,2021,B,MP,,MP326,DC32,"City of Mbombela, Mpumalanga",City of Mbombela,,,,,nt_municipal_money_municipalities_2021
+NC061,2021,B,NC,,NC061,DC6,"Richtersveld, Northern Cape",Richtersveld,,,,,nt_municipal_money_municipalities_2021
+NC062,2021,B,NC,,NC062,DC6,"Nama Khoi, Northern Cape",Nama Khoi,,,,,nt_municipal_money_municipalities_2021
+NC064,2021,B,NC,,NC064,DC6,"Kamiesberg, Northern Cape",Kamiesberg,,,,,nt_municipal_money_municipalities_2021
+NC065,2021,B,NC,,NC065,DC6,"Hantam, Northern Cape",Hantam,,,,,nt_municipal_money_municipalities_2021
+NC066,2021,B,NC,,NC066,DC6,"Karoo Hoogland, Northern Cape",Karoo Hoogland,,,,,nt_municipal_money_municipalities_2021
+NC067,2021,B,NC,,NC067,DC6,"Khai-Ma, Northern Cape",Khai-Ma,,,,,nt_municipal_money_municipalities_2021
+NC071,2021,B,NC,,NC071,DC7,"Ubuntu, Northern Cape",Ubuntu,,,,,nt_municipal_money_municipalities_2021
+NC072,2021,B,NC,,NC072,DC7,"Umsobomvu, Northern Cape",Umsobomvu,,,,,nt_municipal_money_municipalities_2021
+NC073,2021,B,NC,,NC073,DC7,"Emthanjeni, Northern Cape",Emthanjeni,,,,,nt_municipal_money_municipalities_2021
+NC074,2021,B,NC,,NC074,DC7,"Kareeberg, Northern Cape",Kareeberg,,,,,nt_municipal_money_municipalities_2021
+NC075,2021,B,NC,,NC075,DC7,"Renosterberg, Northern Cape",Renosterberg,,,,,nt_municipal_money_municipalities_2021
+NC076,2021,B,NC,,NC076,DC7,"Thembelihle, Northern Cape",Thembelihle,,,,,nt_municipal_money_municipalities_2021
+NC077,2021,B,NC,,NC077,DC7,"Siyathemba, Northern Cape",Siyathemba,,,,,nt_municipal_money_municipalities_2021
+NC078,2021,B,NC,,NC078,DC7,"Siyancuma, Northern Cape",Siyancuma,,,,,nt_municipal_money_municipalities_2021
+NC082,2021,B,NC,,NC082,DC8,"!Kai! Garib, Northern Cape",!Kai! Garib,,,,,nt_municipal_money_municipalities_2021
+NC084,2021,B,NC,,NC084,DC8,"!Kheis, Northern Cape",!Kheis,,,,,nt_municipal_money_municipalities_2021
+NC085,2021,B,NC,,NC085,DC8,"Tsantsabane, Northern Cape",Tsantsabane,,,,,nt_municipal_money_municipalities_2021
+NC086,2021,B,NC,,NC086,DC8,"Kgatelopele, Northern Cape",Kgatelopele,,,,,nt_municipal_money_municipalities_2021
+NC087,2021,B,NC,,NC087,DC8,"Dawid Kruiper, Northern Cape",Dawid Kruiper,,,,,nt_municipal_money_municipalities_2021
+NC091,2021,B,NC,,NC091,DC9,"Sol Plaatje, Northern Cape",Sol Plaatje,,,,,nt_municipal_money_municipalities_2021
+NC092,2021,B,NC,,NC092,DC9,"Dikgatlong, Northern Cape",Dikgatlong,,,,,nt_municipal_money_municipalities_2021
+NC093,2021,B,NC,,NC093,DC9,"Magareng, Northern Cape",Magareng,,,,,nt_municipal_money_municipalities_2021
+NC094,2021,B,NC,,NC094,DC9,"Phokwane, Northern Cape",Phokwane,,,,,nt_municipal_money_municipalities_2021
+NC451,2021,B,NC,,NC451,DC45,"Joe Morolong, Northern Cape",Joe Morolong,,,,,nt_municipal_money_municipalities_2021
+NC452,2021,B,NC,,NC452,DC45,"Ga-Segonyana, Northern Cape",Ga-Segonyana,,,,,nt_municipal_money_municipalities_2021
+NC453,2021,B,NC,,NC453,DC45,"Gamagara, Northern Cape",Gamagara,,,,,nt_municipal_money_municipalities_2021
+NMA,2021,A,EC,NMA,,,"Nelson Mandela Bay, Eastern Cape",Nelson Mandela Bay,,,,,nt_municipal_money_municipalities_2021
+NW371,2021,B,NW,,NW371,DC37,"Moretele, North West",Moretele,,,,,nt_municipal_money_municipalities_2021
+NW372,2021,B,NW,,NW372,DC37,"Madibeng, North West",Madibeng,,,,,nt_municipal_money_municipalities_2021
+NW373,2021,B,NW,,NW373,DC37,"Rustenburg, North West",Rustenburg,,,,,nt_municipal_money_municipalities_2021
+NW374,2021,B,NW,,NW374,DC37,"Kgetlengrivier, North West",Kgetlengrivier,,,,,nt_municipal_money_municipalities_2021
+NW375,2021,B,NW,,NW375,DC37,"Moses Kotane, North West",Moses Kotane,,,,,nt_municipal_money_municipalities_2021
+NW381,2021,B,NW,,NW381,DC38,"Ratlou, North West",Ratlou,,,,,nt_municipal_money_municipalities_2021
+NW382,2021,B,NW,,NW382,DC38,"Tswaing, North West",Tswaing,,,,,nt_municipal_money_municipalities_2021
+NW383,2021,B,NW,,NW383,DC38,"Mafikeng, North West",Mafikeng,,,,,nt_municipal_money_municipalities_2021
+NW384,2021,B,NW,,NW384,DC38,"Ditsobotla, North West",Ditsobotla,,,,,nt_municipal_money_municipalities_2021
+NW385,2021,B,NW,,NW385,DC38,"Ramotshere Moiloa, North West",Ramotshere Moiloa,,,,,nt_municipal_money_municipalities_2021
+NW392,2021,B,NW,,NW392,DC39,"Naledi (NW), North West",Naledi (NW),,,,,nt_municipal_money_municipalities_2021
+NW393,2021,B,NW,,NW393,DC39,"Mamusa, North West",Mamusa,,,,,nt_municipal_money_municipalities_2021
+NW394,2021,B,NW,,NW394,DC39,"Greater Taung, North West",Greater Taung,,,,,nt_municipal_money_municipalities_2021
+NW396,2021,B,NW,,NW396,DC39,"Lekwa-Teemane, North West",Lekwa-Teemane,,,,,nt_municipal_money_municipalities_2021
+NW397,2021,B,NW,,NW397,DC39,"Kagisano-Molopo, North West",Kagisano-Molopo,,,,,nt_municipal_money_municipalities_2021
+NW403,2021,B,NW,,NW403,DC40,"City of Matlosana, North West",City of Matlosana,,,,,nt_municipal_money_municipalities_2021
+NW404,2021,B,NW,,NW404,DC40,"Maquassi Hills, North West",Maquassi Hills,,,,,nt_municipal_money_municipalities_2021
+NW405,2021,B,NW,,NW405,DC40,"J B Marks, North West",J B Marks,,,,,nt_municipal_money_municipalities_2021
+TSH,2021,A,GP,TSH,,,"City of Tshwane, Gauteng",City of Tshwane,,,,,nt_municipal_money_municipalities_2021
+WC011,2021,B,WC,,WC011,DC1,"Matzikama, Western Cape",Matzikama,,,,,nt_municipal_money_municipalities_2021
+WC012,2021,B,WC,,WC012,DC1,"Cederberg, Western Cape",Cederberg,,,,,nt_municipal_money_municipalities_2021
+WC013,2021,B,WC,,WC013,DC1,"Bergrivier, Western Cape",Bergrivier,,,,,nt_municipal_money_municipalities_2021
+WC014,2021,B,WC,,WC014,DC1,"Saldanha Bay, Western Cape",Saldanha Bay,,,,,nt_municipal_money_municipalities_2021
+WC015,2021,B,WC,,WC015,DC1,"Swartland, Western Cape",Swartland,,,,,nt_municipal_money_municipalities_2021
+WC022,2021,B,WC,,WC022,DC2,"Witzenberg, Western Cape",Witzenberg,,,,,nt_municipal_money_municipalities_2021
+WC023,2021,B,WC,,WC023,DC2,"Drakenstein, Western Cape",Drakenstein,,,,,nt_municipal_money_municipalities_2021
+WC024,2021,B,WC,,WC024,DC2,"Stellenbosch, Western Cape",Stellenbosch,,,,,nt_municipal_money_municipalities_2021
+WC025,2021,B,WC,,WC025,DC2,"Breede Valley, Western Cape",Breede Valley,,,,,nt_municipal_money_municipalities_2021
+WC026,2021,B,WC,,WC026,DC2,"Langeberg, Western Cape",Langeberg,,,,,nt_municipal_money_municipalities_2021
+WC031,2021,B,WC,,WC031,DC3,"Theewaterskloof, Western Cape",Theewaterskloof,,,,,nt_municipal_money_municipalities_2021
+WC032,2021,B,WC,,WC032,DC3,"Overstrand, Western Cape",Overstrand,,,,,nt_municipal_money_municipalities_2021
+WC033,2021,B,WC,,WC033,DC3,"Cape Agulhas, Western Cape",Cape Agulhas,,,,,nt_municipal_money_municipalities_2021
+WC034,2021,B,WC,,WC034,DC3,"Swellendam, Western Cape",Swellendam,,,,,nt_municipal_money_municipalities_2021
+WC041,2021,B,WC,,WC041,DC4,"Kannaland, Western Cape",Kannaland,,,,,nt_municipal_money_municipalities_2021
+WC042,2021,B,WC,,WC042,DC4,"Hessequa, Western Cape",Hessequa,,,,,nt_municipal_money_municipalities_2021
+WC043,2021,B,WC,,WC043,DC4,"Mossel Bay, Western Cape",Mossel Bay,,,,,nt_municipal_money_municipalities_2021
+WC044,2021,B,WC,,WC044,DC4,"George, Western Cape",George,,,,,nt_municipal_money_municipalities_2021
+WC045,2021,B,WC,,WC045,DC4,"Oudtshoorn, Western Cape",Oudtshoorn,,,,,nt_municipal_money_municipalities_2021
+WC047,2021,B,WC,,WC047,DC4,"Bitou, Western Cape",Bitou,,,,,nt_municipal_money_municipalities_2021
+WC048,2021,B,WC,,WC048,DC4,"Knysna, Western Cape",Knysna,,,,,nt_municipal_money_municipalities_2021
+WC051,2021,B,WC,,WC051,DC5,"Laingsburg, Western Cape",Laingsburg,,,,,nt_municipal_money_municipalities_2021
+WC052,2021,B,WC,,WC052,DC5,"Prince Albert, Western Cape",Prince Albert,,,,,nt_municipal_money_municipalities_2021
+WC053,2021,B,WC,,WC053,DC5,"Beaufort West, Western Cape",Beaufort West,,,,,nt_municipal_money_municipalities_2021

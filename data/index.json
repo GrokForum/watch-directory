@@ -1,0 +1,204 @@
+{
+  "schema": "watch.dataset-catalogue/v1",
+  "schema_url": "https://watch.grokforum.site/data/index.schema.json",
+  "version": "1.0.0",
+  "status": "DRAFT",
+  "indexable": false,
+  "licence_code": "AGPL-3.0",
+  "licence_data": "CC BY-SA 4.0",
+  "commercial_terms": "COMMERCIAL.md",
+  "contact": "privacy@grokforum.site",
+  "geo_key_anchor": {
+    "manifest_url": "https://watch.grokforum.site/data/v1/geo/manifest.json",
+    "municipalities_json": "https://watch.grokforum.site/data/v1/geo/sa_geo_municipalities.json",
+    "municipalities_csv": "https://watch.grokforum.site/data/v1/geo/sa_geo_municipalities.csv",
+    "saps_crosswalk_schema": "https://watch.grokforum.site/data/v1/geo/sa_geo_saps_crosswalk.schema.json"
+  },
+  "sites": [
+    {
+      "site_id": "crimewatch",
+      "name": "CrimeWatch SA",
+      "url": "https://crimewatch.grokforum.site/",
+      "status": "Draft, live, not indexed",
+      "indexable": false,
+      "methodology_url": "https://crimewatch.grokforum.site/method/",
+      "manifest_url": null,
+      "geo_key_status": "planned",
+      "licence_code": "AGPL-3.0",
+      "licence_data": "CC BY-SA 4.0",
+      "commercial_terms": "COMMERCIAL.md",
+      "repos": [
+        {
+          "name": "crimewatch-sa",
+          "url": "https://github.com/GrokForum/crimewatch-sa",
+          "kind": "code"
+        },
+        {
+          "name": "crimewatch-site",
+          "url": "https://github.com/GrokForum/crimewatch-site",
+          "kind": "site"
+        }
+      ],
+      "datasets": []
+    },
+    {
+      "site_id": "publicfunds",
+      "name": "PublicFunds SA",
+      "url": "https://publicfunds.grokforum.site/",
+      "status": "Draft, not indexed",
+      "indexable": false,
+      "methodology_url": "https://publicfunds.grokforum.site/method/",
+      "manifest_url": "https://publicfunds.grokforum.site/public-data/v1/manifest.json",
+      "geo_key_status": "planned",
+      "licence_code": "AGPL-3.0",
+      "licence_data": "CC BY-SA 4.0",
+      "commercial_terms": "COMMERCIAL.md",
+      "repos": [
+        {
+          "name": "publicfunds-site",
+          "url": "https://github.com/GrokForum/publicfunds-site",
+          "kind": "site"
+        }
+      ],
+      "datasets": [
+        {
+          "id": "publicfunds_public_data_v1",
+          "title": "PublicFunds SA Public Data Export (v1)",
+          "json_url": "https://publicfunds.grokforum.site/public-data/v1/manifest.json",
+          "csv_url": null,
+          "schema_url": null,
+          "datapackage_url": null
+        }
+      ]
+    },
+    {
+      "site_id": "mediawatch",
+      "name": "MediaWatch SA",
+      "url": "https://mediawatch.grokforum.site/",
+      "status": "Draft (pilot), not indexed",
+      "indexable": false,
+      "methodology_url": "https://mediawatch.grokforum.site/method/",
+      "manifest_url": "https://mediawatch.grokforum.site/manifest.json",
+      "geo_key_status": "exempt_optional",
+      "licence_code": "AGPL-3.0",
+      "licence_data": "CC BY-SA 4.0",
+      "commercial_terms": "COMMERCIAL.md",
+      "repos": [
+        {
+          "name": "mediawatch-sa",
+          "url": "https://github.com/GrokForum/mediawatch-sa",
+          "kind": "code"
+        }
+      ],
+      "datasets": [
+        {
+          "id": "mediawatch_manifest_v1",
+          "title": "MediaWatch SA Pilot Manifest (v1)",
+          "json_url": "https://mediawatch.grokforum.site/manifest.json",
+          "csv_url": null,
+          "schema_url": null,
+          "datapackage_url": null
+        }
+      ]
+    },
+    {
+      "site_id": "politicianwatch",
+      "name": "PoliticianWatch SA",
+      "url": "https://politicianwatch.grokforum.site/",
+      "status": "Draft, not indexed",
+      "indexable": false,
+      "methodology_url": "https://politicianwatch.grokforum.site/method/",
+      "manifest_url": null,
+      "geo_key_status": "planned",
+      "licence_code": "AGPL-3.0",
+      "licence_data": "CC BY-SA 4.0",
+      "commercial_terms": "COMMERCIAL.md",
+      "repos": [
+        {
+          "name": "politicianwatch-sa",
+          "url": "https://github.com/GrokForum/politicianwatch-sa",
+          "kind": "code"
+        },
+        {
+          "name": "politicianwatch-site",
+          "url": "https://github.com/GrokForum/politicianwatch-site",
+          "kind": "site"
+        }
+      ],
+      "datasets": []
+    },
+    {
+      "site_id": "tenderwatch",
+      "name": "TenderWatch SA",
+      "url": "https://tenderwatch.grokforum.site/",
+      "status": "Draft, not indexed",
+      "indexable": false,
+      "methodology_url": "https://tenderwatch.grokforum.site/method/",
+      "manifest_url": null,
+      "geo_key_status": "planned",
+      "licence_code": "AGPL-3.0",
+      "licence_data": "CC BY-SA 4.0",
+      "commercial_terms": "COMMERCIAL.md",
+      "repos": [
+        {
+          "name": "tenderwatch-sa",
+          "url": "https://github.com/GrokForum/tenderwatch-sa",
+          "kind": "code"
+        },
+        {
+          "name": "tenderwatch-site",
+          "url": "https://github.com/GrokForum/tenderwatch-site",
+          "kind": "site"
+        }
+      ],
+      "datasets": [
+        {
+          "id": "tenderwatch_register_csv",
+          "title": "TenderWatch SA Award Register (CSV)",
+          "json_url": null,
+          "csv_url": "https://tenderwatch.grokforum.site/register.csv",
+          "schema_url": null,
+          "datapackage_url": null
+        }
+      ]
+    },
+    {
+      "site_id": "watch-directory",
+      "name": "Watch directory",
+      "url": "https://watch.grokforum.site/",
+      "status": "Draft, not indexed",
+      "indexable": false,
+      "methodology_url": null,
+      "manifest_url": "https://watch.grokforum.site/data/v1/geo/manifest.json",
+      "geo_key_status": "anchor",
+      "licence_code": "AGPL-3.0",
+      "licence_data": "CC BY-SA 4.0",
+      "commercial_terms": "COMMERCIAL.md",
+      "repos": [
+        {
+          "name": "watch-directory",
+          "url": "https://github.com/GrokForum/watch-directory",
+          "kind": "site"
+        }
+      ],
+      "datasets": [
+        {
+          "id": "sa_geo_municipalities",
+          "title": "South Africa Municipalities Reference Table (MDB 2021 slice)",
+          "json_url": "https://watch.grokforum.site/data/v1/geo/sa_geo_municipalities.json",
+          "csv_url": "https://watch.grokforum.site/data/v1/geo/sa_geo_municipalities.csv",
+          "schema_url": "https://watch.grokforum.site/data/v1/geo/sa_geo_municipalities.schema.json",
+          "datapackage_url": "https://watch.grokforum.site/data/v1/geo/datapackage.json"
+        },
+        {
+          "id": "sa_geo_saps_crosswalk_schema",
+          "title": "SAPS Police Station to MDB Municipality Crosswalk Schema",
+          "json_url": null,
+          "csv_url": null,
+          "schema_url": "https://watch.grokforum.site/data/v1/geo/sa_geo_saps_crosswalk.schema.json",
+          "datapackage_url": null
+        }
+      ]
+    }
+  ]
+}

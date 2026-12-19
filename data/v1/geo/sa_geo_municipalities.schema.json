@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://watch.grokforum.site/data/v1/geo/sa_geo_municipalities.schema.json",
+  "title": "South Africa Municipalities Reference Table (RFC-WD-004)",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "mdb_code",
+      "mdb_vintage",
+      "category",
+      "province_code",
+      "cat_a_code",
+      "cat_b_code",
+      "cat_c_code",
+      "name_official",
+      "name_short",
+      "successor_code",
+      "change_note",
+      "boundary_date",
+      "area_km2",
+      "source_id"
+    ],
+    "properties": {
+      "mdb_code": {
+        "type": "string",
+        "minLength": 2,
+        "pattern": "^[A-Z0-9]+$"
+      },
+      "mdb_vintage": {
+        "type": "string",
+        "enum": [
+          "2021",
+          "2026"
+        ]
+      },
+      "category": {
+        "type": "string",
+        "enum": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "province_code": {
+        "type": "string",
+        "enum": [
+          "EC",
+          "FS",
+          "GP",
+          "KZN",
+          "LP",
+          "MP",
+          "NC",
+          "NW",
+          "WC"
+        ]
+      },
+      "cat_a_code": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "minLength": 2
+      },
+      "cat_b_code": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "minLength": 2
+      },
+      "cat_c_code": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "minLength": 2
+      },
+      "name_official": {
+        "type": "string",
+        "minLength": 1
+      },
+      "name_short": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "minLength": 1
+      },
+      "successor_code": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "minLength": 2
+      },
+      "change_note": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "minLength": 1
+      },
+      "boundary_date": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date"
+      },
+      "area_km2": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "exclusiveMinimum": 0
+      },
+      "source_id": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}
