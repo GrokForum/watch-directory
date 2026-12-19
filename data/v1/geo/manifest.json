@@ -1,0 +1,57 @@
+{
+  "schema": "watch.geo-manifest/v1",
+  "version": "1.0.0",
+  "mdb_vintages_present": [
+    "2021"
+  ],
+  "mdb_vintages_planned": [
+    "2026"
+  ],
+  "data_as_of": "2026-12-19",
+  "licence_code": "AGPL-3.0",
+  "licence_data": "CC BY-SA 4.0",
+  "commercial_terms": "COMMERCIAL.md",
+  "contact": "privacy@grokforum.site",
+  "counts": {
+    "municipalities_total": 257,
+    "category_a_metros": 8,
+    "category_b_locals": 205,
+    "category_c_districts": 44
+  },
+  "sources": [
+    {
+      "id": "nt_municipal_money_municipalities_2021",
+      "name": "National Treasury Municipal Money API \u2014 municipalities cube",
+      "url": "https://municipaldata.treasury.gov.za/api/cubes/municipalities/facts?pagesize=500",
+      "retrieved_date": "2026-12-19",
+      "terms": "Official government open data (National Treasury Municipal Money); cite and link, not relicensed."
+    }
+  ],
+  "files": [
+    {
+      "name": "sa_geo_municipalities.json",
+      "bytes": 109784,
+      "sha256": "894b02c625438898dac9c7cf544f0425cd8fd76c7ae383a7c9ad88269cd12a7b"
+    },
+    {
+      "name": "sa_geo_municipalities.csv",
+      "bytes": 28113,
+      "sha256": "27998ed73ecc58f6aca243cb10cfc24e84405823b9948ddeed21e5dbfcfbe128"
+    },
+    {
+      "name": "sa_geo_municipalities.schema.json",
+      "bytes": 2399,
+      "sha256": "d953fa73e294db4835eff70d429668dec53f3616c6d78e848465e391c0a1d371"
+    },
+    {
+      "name": "sa_geo_saps_crosswalk.schema.json",
+      "bytes": 2092,
+      "sha256": "07c178b3326c789c1f9777d8af094fea67b6975077fe369018a419ccaf3628e4"
+    },
+    {
+      "name": "datapackage.json",
+      "bytes": 2935,
+      "sha256": "6ba95c10d2a027b2ab161b2cd45ff95b821fef59a4115addb1f2da9d06683416"
+    }
+  ]
+}

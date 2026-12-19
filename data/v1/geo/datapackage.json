@@ -1,0 +1,127 @@
+{
+  "profile": "tabular-data-package",
+  "name": "sa-geo-reference-v1",
+  "title": "South Africa Shared Geography Key (v1)",
+  "version": "1.0.0",
+  "licenses": [
+    {
+      "name": "CC-BY-SA-4.0",
+      "path": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "title": "Creative Commons Attribution-ShareAlike 4.0 International (project arrangement and schemas; official source data stays under its own terms)"
+    }
+  ],
+  "resources": [
+    {
+      "name": "sa_geo_municipalities",
+      "path": "sa_geo_municipalities.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "missingValues": [
+          ""
+        ],
+        "primaryKey": [
+          "mdb_code",
+          "mdb_vintage"
+        ],
+        "fields": [
+          {
+            "name": "mdb_code",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "mdb_vintage",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "2021",
+                "2026"
+              ]
+            }
+          },
+          {
+            "name": "category",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "A",
+                "B",
+                "C"
+              ]
+            }
+          },
+          {
+            "name": "province_code",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "EC",
+                "FS",
+                "GP",
+                "KZN",
+                "LP",
+                "MP",
+                "NC",
+                "NW",
+                "WC"
+              ]
+            }
+          },
+          {
+            "name": "cat_a_code",
+            "type": "string"
+          },
+          {
+            "name": "cat_b_code",
+            "type": "string"
+          },
+          {
+            "name": "cat_c_code",
+            "type": "string"
+          },
+          {
+            "name": "name_official",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "name_short",
+            "type": "string"
+          },
+          {
+            "name": "successor_code",
+            "type": "string"
+          },
+          {
+            "name": "change_note",
+            "type": "string"
+          },
+          {
+            "name": "boundary_date",
+            "type": "date"
+          },
+          {
+            "name": "area_km2",
+            "type": "number"
+          },
+          {
+            "name": "source_id",
+            "type": "string",
+            "constraints": {
+              "required": true
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
