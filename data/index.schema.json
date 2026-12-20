@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://watch.grokforum.site/data/index.schema.json",
+  "title": "GrokForum Watch Dataset Catalogue (v1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "schema_url",
+    "version",
+    "status",
+    "indexable",
+    "licence_code",
+    "licence_data",
+    "commercial_terms",
+    "contact",
+    "geo_key_anchor",
+    "sites"
+  ],
+  "properties": {
+    "schema": {
+      "const": "watch.dataset-catalogue/v1"
+    },
+    "schema_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "version": {
+      "type": "string"
+    },
+    "status": {
+      "const": "DRAFT"
+    },
+    "indexable": {
+      "type": "boolean"
+    },
+    "licence_code": {
+      "const": "AGPL-3.0"
+    },
+    "licence_data": {
+      "const": "CC BY-SA 4.0"
+    },
+    "commercial_terms": {
+      "const": "COMMERCIAL.md"
+    },
+    "contact": {
+      "const": "privacy@grokforum.site"
+    },
+    "geo_key_anchor": {
+      "type": "object"
+    },
+    "sites": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "site_id",
+          "name",
+          "url",
+          "status",
+          "indexable",
+          "methodology_url",
+          "manifest_url",
+          "geo_key_status",
+          "licence_code",
+          "licence_data",
+          "commercial_terms",
+          "repos",
+          "datasets"
+        ],
+        "properties": {
+          "site_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "indexable": {
+            "type": "boolean"
+          },
+          "methodology_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "manifest_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "geo_key_status": {
+            "type": "string",
+            "enum": [
+              "anchor",
+              "adopted",
+              "planned",
+              "exempt_optional"
+            ]
+          },
+          "licence_code": {
+            "const": "AGPL-3.0"
+          },
+          "licence_data": {
+            "const": "CC BY-SA 4.0"
+          },
+          "commercial_terms": {
+            "const": "COMMERCIAL.md"
+          },
+          "repos": {
+            "type": "array"
+          },
+          "datasets": {
+            "type": "array"
+          }
+        }
+      }
+    }
+  }
+}

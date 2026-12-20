@@ -7,6 +7,7 @@ exclude:
   - changes
   - tests
   - STATUS.md
+  - geo-src
   # Jekyll default excludes, kept explicit: on Jekyll 3 (GitHub Pages) a custom list replaces the defaults.
   - Gemfile
   - Gemfile.lock

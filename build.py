@@ -212,6 +212,263 @@ def render_privacy(sites: list[dict]) -> str:
     )
 
 
+
+LICENCE_LINE = "Software: AGPL-3.0. Data and text: CC BY-SA 4.0."
+SITEMAP_PAGES = (
+    ("/", "2026-12-19"),
+    ("/privacy/", "2026-12-02"),
+)
+
+# Verified dataset / manifest endpoints per site (no transient counts or dates).
+SITE_DATASETS = {
+    "watch-directory": {
+        "manifest_url": "https://watch.grokforum.site/data/v1/geo/manifest.json",
+        "geo_key_status": "anchor",
+        "datasets": [
+            {
+                "id": "sa_geo_municipalities",
+                "title": "South Africa Municipalities Reference Table (MDB 2021 slice)",
+                "json_url": "https://watch.grokforum.site/data/v1/geo/sa_geo_municipalities.json",
+                "csv_url": "https://watch.grokforum.site/data/v1/geo/sa_geo_municipalities.csv",
+                "schema_url": "https://watch.grokforum.site/data/v1/geo/sa_geo_municipalities.schema.json",
+                "datapackage_url": "https://watch.grokforum.site/data/v1/geo/datapackage.json",
+            },
+            {
+                "id": "sa_geo_saps_crosswalk_schema",
+                "title": "SAPS Police Station to MDB Municipality Crosswalk Schema",
+                "json_url": None,
+                "csv_url": None,
+                "schema_url": "https://watch.grokforum.site/data/v1/geo/sa_geo_saps_crosswalk.schema.json",
+                "datapackage_url": None,
+            },
+        ],
+    },
+    "crimewatch": {
+        "manifest_url": None,
+        "geo_key_status": "planned",
+        "datasets": [],
+    },
+    "publicfunds": {
+        "manifest_url": "https://publicfunds.grokforum.site/public-data/v1/manifest.json",
+        "geo_key_status": "planned",
+        "datasets": [
+            {
+                "id": "publicfunds_public_data_v1",
+                "title": "PublicFunds SA Public Data Export (v1)",
+                "json_url": "https://publicfunds.grokforum.site/public-data/v1/manifest.json",
+                "csv_url": None,
+                "schema_url": None,
+                "datapackage_url": None,
+            }
+        ],
+    },
+    "mediawatch": {
+        "manifest_url": "https://mediawatch.grokforum.site/manifest.json",
+        "geo_key_status": "exempt_optional",
+        "datasets": [
+            {
+                "id": "mediawatch_manifest_v1",
+                "title": "MediaWatch SA Pilot Manifest (v1)",
+                "json_url": "https://mediawatch.grokforum.site/manifest.json",
+                "csv_url": None,
+                "schema_url": None,
+                "datapackage_url": None,
+            }
+        ],
+    },
+    "politicianwatch": {
+        "manifest_url": None,
+        "geo_key_status": "planned",
+        "datasets": [],
+    },
+    "tenderwatch": {
+        "manifest_url": None,
+        "geo_key_status": "planned",
+        "datasets": [
+            {
+                "id": "tenderwatch_register_csv",
+                "title": "TenderWatch SA Award Register (CSV)",
+                "json_url": None,
+                "csv_url": "https://tenderwatch.grokforum.site/register.csv",
+                "schema_url": None,
+                "datapackage_url": None,
+            }
+        ],
+    },
+}
+
+
+def render_sitemap() -> str:
+    entries = []
+    for path, lastmod in SITEMAP_PAGES:
+        entries.append(
+            "  <url>\n"
+            f"    <loc>{SITE}{path}</loc>\n"
+            f"    <lastmod>{lastmod}</lastmod>\n"
+            "  </url>"
+        )
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "\n".join(entries)
+        + "\n</urlset>\n"
+    )
+
+
+def render_llms(sites: list[dict], intro: str) -> str:
+    lines = [
+        "# GrokForum Watch Directory",
+        "",
+        f"> {intro}",
+        "",
+        "- Status: DRAFT (not indexed; robots.txt Disallow: /; meta robots noindex, nofollow)",
+        f"- Licence: {LICENCE_LINE} Closed or proprietary use requires a written agreement (see COMMERCIAL.md). Official and third-party source material remains under its own terms.",
+        "- Static HTML with no JavaScript. Drafts are labelled. Findings are subject to the source data (E&OE).",
+        f"- Contact: {CONTACT_EMAIL}",
+        "",
+        "## Hub resources",
+        "",
+        f"- Directory home: {SITE}/",
+        f"- Privacy notice: {SITE}/privacy/",
+        f"- Sitemap: {SITE}/sitemap.xml",
+        f"- Dataset catalogue: {SITE}/data/index.json",
+        f"- Shared SA geography key manifest (v1): {SITE}/data/v1/geo/manifest.json",
+        f"- Shared SA geography key municipalities (CSV): {SITE}/data/v1/geo/sa_geo_municipalities.csv",
+        f"- Shared SA geography key municipalities (JSON): {SITE}/data/v1/geo/sa_geo_municipalities.json",
+        "",
+        "## Watch sites",
+        "",
+    ]
+    for s in sites:
+        if s["id"] == "watch-directory":
+            continue
+        method = (s.get("methodology_url") or "").strip()
+        method_part = f" | Methodology: {method}" if method else ""
+        lines.append(
+            f"- {s['name']} ({s['status']}): {s['url']} — {s['description']}{method_part}"
+        )
+    lines.append("")
+    return "\n".join(lines)
+
+
+def render_catalogue(sites: list[dict]) -> dict:
+    entries = []
+    for s in sites:
+        meta = SITE_DATASETS.get(s["id"], {"manifest_url": None, "geo_key_status": "planned", "datasets": []})
+        method = (s.get("methodology_url") or "").strip() or None
+        entries.append(
+            {
+                "site_id": s["id"],
+                "name": s["name"],
+                "url": s["url"],
+                "status": s["status"],
+                "indexable": False,
+                "methodology_url": method,
+                "manifest_url": meta["manifest_url"],
+                "geo_key_status": meta["geo_key_status"],
+                "licence_code": "AGPL-3.0",
+                "licence_data": "CC BY-SA 4.0",
+                "commercial_terms": "COMMERCIAL.md",
+                "repos": s.get("repos") or [],
+                "datasets": meta["datasets"],
+            }
+        )
+    return {
+        "schema": "watch.dataset-catalogue/v1",
+        "schema_url": f"{SITE}/data/index.schema.json",
+        "version": "1.0.0",
+        "status": "DRAFT",
+        "indexable": False,
+        "licence_code": "AGPL-3.0",
+        "licence_data": "CC BY-SA 4.0",
+        "commercial_terms": "COMMERCIAL.md",
+        "contact": CONTACT_EMAIL,
+        "geo_key_anchor": {
+            "manifest_url": f"{SITE}/data/v1/geo/manifest.json",
+            "municipalities_json": f"{SITE}/data/v1/geo/sa_geo_municipalities.json",
+            "municipalities_csv": f"{SITE}/data/v1/geo/sa_geo_municipalities.csv",
+            "saps_crosswalk_schema": f"{SITE}/data/v1/geo/sa_geo_saps_crosswalk.schema.json",
+        },
+        "sites": entries,
+    }
+
+
+def render_catalogue_schema() -> dict:
+    return {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": f"{SITE}/data/index.schema.json",
+        "title": "GrokForum Watch Dataset Catalogue (v1)",
+        "type": "object",
+        "additionalProperties": False,
+        "required": [
+            "schema",
+            "schema_url",
+            "version",
+            "status",
+            "indexable",
+            "licence_code",
+            "licence_data",
+            "commercial_terms",
+            "contact",
+            "geo_key_anchor",
+            "sites",
+        ],
+        "properties": {
+            "schema": {"const": "watch.dataset-catalogue/v1"},
+            "schema_url": {"type": "string", "format": "uri"},
+            "version": {"type": "string"},
+            "status": {"const": "DRAFT"},
+            "indexable": {"type": "boolean"},
+            "licence_code": {"const": "AGPL-3.0"},
+            "licence_data": {"const": "CC BY-SA 4.0"},
+            "commercial_terms": {"const": "COMMERCIAL.md"},
+            "contact": {"const": CONTACT_EMAIL},
+            "geo_key_anchor": {"type": "object"},
+            "sites": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                    "type": "object",
+                    "additionalProperties": False,
+                    "required": [
+                        "site_id",
+                        "name",
+                        "url",
+                        "status",
+                        "indexable",
+                        "methodology_url",
+                        "manifest_url",
+                        "geo_key_status",
+                        "licence_code",
+                        "licence_data",
+                        "commercial_terms",
+                        "repos",
+                        "datasets",
+                    ],
+                    "properties": {
+                        "site_id": {"type": "string", "minLength": 1},
+                        "name": {"type": "string", "minLength": 1},
+                        "url": {"type": "string", "format": "uri"},
+                        "status": {"type": "string", "minLength": 1},
+                        "indexable": {"type": "boolean"},
+                        "methodology_url": {"type": ["string", "null"], "format": "uri"},
+                        "manifest_url": {"type": ["string", "null"], "format": "uri"},
+                        "geo_key_status": {
+                            "type": "string",
+                            "enum": ["anchor", "adopted", "planned", "exempt_optional"],
+                        },
+                        "licence_code": {"const": "AGPL-3.0"},
+                        "licence_data": {"const": "CC BY-SA 4.0"},
+                        "commercial_terms": {"const": "COMMERCIAL.md"},
+                        "repos": {"type": "array"},
+                        "datasets": {"type": "array"},
+                    },
+                },
+            },
+        },
+    }
+
+
 def main() -> None:
     data = json.loads((ROOT / "sites.json").read_text(encoding="utf-8"))
     sites = data["sites"]
@@ -221,7 +478,17 @@ def main() -> None:
     privacy_dir = ROOT / "privacy"
     privacy_dir.mkdir(exist_ok=True)
     (privacy_dir / "index.html").write_text(render_privacy(sites), encoding="utf-8")
-    print(f"wrote index.html, 404.html, and privacy/index.html ({len(sites)} sites)")
+    (ROOT / "sitemap.xml").write_text(render_sitemap(), encoding="utf-8")
+    (ROOT / "llms.txt").write_text(render_llms(sites, intro), encoding="utf-8")
+    data_dir = ROOT / "data"
+    data_dir.mkdir(exist_ok=True)
+    (data_dir / "index.json").write_text(
+        json.dumps(render_catalogue(sites), indent=2) + "\n", encoding="utf-8"
+    )
+    (data_dir / "index.schema.json").write_text(
+        json.dumps(render_catalogue_schema(), indent=2) + "\n", encoding="utf-8"
+    )
+    print(f"wrote index.html, 404.html, privacy/index.html, sitemap.xml, llms.txt, and data/index.json ({len(sites)} sites)")
 
 
 if __name__ == "__main__":
