@@ -49,7 +49,7 @@ This site is currently a directory of links. The planned end state is that
 public repositories, once each project has passed its gate.
 
 The reserved path for each project is the `path` field in `sites.json`, for
-example `/crimewatch/`, `/publicfunds/`, `/mediawatch/`, `/politicianwatch/`
+example `/crimewatch/`, `/policewatch/`, `/publicfunds/`, `/mediawatch/`, `/politicianwatch/`
 and `/tenderwatch/`. The landing page stays at `/`. Those project folders
 are not built yet. When a project is ready, point it at its reserved path
 rather than only linking out to a separate host.

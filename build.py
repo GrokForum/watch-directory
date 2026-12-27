@@ -215,7 +215,7 @@ def render_privacy(sites: list[dict]) -> str:
 
 LICENCE_LINE = "Software: AGPL-3.0. Data and text: CC BY-SA 4.0."
 SITEMAP_PAGES = (
-    ("/", "2026-12-19"),
+    ("/", "2026-12-20"),
     ("/privacy/", "2026-12-02"),
 )
 
@@ -244,8 +244,8 @@ SITE_DATASETS = {
         ],
     },
     "crimewatch": {
-        "manifest_url": None,
-        "geo_key_status": "planned",
+        "manifest_url": "https://crimewatch.grokforum.site/manifest.json",
+        "geo_key_status": "adopted",
         "datasets": [],
     },
     "publicfunds": {
@@ -277,13 +277,18 @@ SITE_DATASETS = {
         ],
     },
     "politicianwatch": {
-        "manifest_url": None,
-        "geo_key_status": "planned",
+        "manifest_url": "https://politicianwatch.grokforum.site/manifest.json",
+        "geo_key_status": "adopted",
+        "datasets": [],
+    },
+    "policewatch": {
+        "manifest_url": "https://policewatch.grokforum.site/manifest.json",
+        "geo_key_status": "adopted",
         "datasets": [],
     },
     "tenderwatch": {
-        "manifest_url": None,
-        "geo_key_status": "planned",
+        "manifest_url": "https://tenderwatch.grokforum.site/manifest.json",
+        "geo_key_status": "adopted",
         "datasets": [
             {
                 "id": "tenderwatch_register_csv",

@@ -119,5 +119,57 @@ class GroundworkArtifacts(unittest.TestCase):
         self.assertEqual(actual, self.build.render_catalogue_schema())
 
 
+class DirectoryListsEveryLiveWatchSite(unittest.TestCase):
+    """RFC-WD-014: PoliceWatch SA is listed, and catalogue endpoints match the live sites."""
+
+    WATCH_SITES = (
+        "crimewatch",
+        "policewatch",
+        "publicfunds",
+        "mediawatch",
+        "politicianwatch",
+        "tenderwatch",
+    )
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.data = json.loads((ROOT / "sites.json").read_text(encoding="utf-8"))
+        cls.catalogue = json.loads((ROOT / "data" / "index.json").read_text(encoding="utf-8"))
+
+    def test_policewatch_sits_beside_crimewatch(self) -> None:
+        ids = [s["id"] for s in self.data["sites"]]
+        self.assertEqual(ids.index("policewatch"), ids.index("crimewatch") + 1)
+
+    def test_every_watch_site_is_on_index_llms_and_catalogue(self) -> None:
+        index = (ROOT / "index.html").read_text(encoding="utf-8")
+        llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
+        cat_ids = [e["site_id"] for e in self.catalogue["sites"]]
+        for site_id in self.WATCH_SITES:
+            with self.subTest(site=site_id):
+                url = f"https://{site_id}.grokforum.site/"
+                self.assertIn(f'href="{url}"', index)
+                self.assertIn(url, llms)
+                self.assertIn(site_id, cat_ids)
+
+    def test_catalogue_manifest_urls_and_geo_status(self) -> None:
+        expected = {
+            "crimewatch": ("https://crimewatch.grokforum.site/manifest.json", "adopted"),
+            "policewatch": ("https://policewatch.grokforum.site/manifest.json", "adopted"),
+            "publicfunds": ("https://publicfunds.grokforum.site/public-data/v1/manifest.json", "planned"),
+            "mediawatch": ("https://mediawatch.grokforum.site/manifest.json", "exempt_optional"),
+            "politicianwatch": ("https://politicianwatch.grokforum.site/manifest.json", "adopted"),
+            "tenderwatch": ("https://tenderwatch.grokforum.site/manifest.json", "adopted"),
+        }
+        by_id = {e["site_id"]: e for e in self.catalogue["sites"]}
+        for site_id, (manifest, geo) in expected.items():
+            with self.subTest(site=site_id):
+                self.assertEqual(by_id[site_id]["manifest_url"], manifest)
+                self.assertEqual(by_id[site_id]["geo_key_status"], geo)
+
+    def test_directory_card_does_not_say_five_watch_sites(self) -> None:
+        for s in self.data["sites"]:
+            self.assertNotIn("five watch sites", s["description"])
+
+
 if __name__ == "__main__":
     unittest.main()

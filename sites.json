@@ -23,6 +23,27 @@
       "path": "/crimewatch/"
     },
     {
+      "id": "policewatch",
+      "name": "PoliceWatch SA",
+      "url": "https://policewatch.grokforum.site/",
+      "methodology_url": "https://policewatch.grokforum.site/method/",
+      "description": "A fact-first record of the South African Police Service as an institution: leadership and oversight, stations and satellite stations, official firearms stolen or lost, the vehicle fleet by province, and crime and detection performance. See the last-updated line on the site for freshness. E&OE.",
+      "status": "Draft, not indexed",
+      "repos": [
+        {
+          "name": "policewatch-sa",
+          "url": "https://github.com/GrokForum/policewatch-sa",
+          "kind": "code"
+        },
+        {
+          "name": "policewatch-site",
+          "url": "https://github.com/GrokForum/policewatch-site",
+          "kind": "site"
+        }
+      ],
+      "path": "/policewatch/"
+    },
+    {
       "id": "publicfunds",
       "name": "PublicFunds SA",
       "url": "https://publicfunds.grokforum.site/",
@@ -59,7 +80,7 @@
       "name": "PoliticianWatch SA",
       "url": "https://politicianwatch.grokforum.site/",
       "methodology_url": "https://politicianwatch.grokforum.site/method/",
-      "description": "Profiles of elected municipal councillors, starting with the City of Johannesburg, and CoalitionWatch, a page on the coalitions and mayoral teams of the eight metropolitan municipalities. See the last-updated line on the site for freshness. E&OE.",
+      "description": "Profiles of elected municipal councillors in the City of Johannesburg and the City of Cape Town, and CoalitionWatch, a page on the coalitions and mayoral teams of the eight metropolitan municipalities. See the last-updated line on the site for freshness. E&OE.",
       "status": "Draft, not indexed",
       "repos": [
         {
@@ -106,7 +127,7 @@
       "id": "watch-directory",
       "name": "Watch directory",
       "url": "https://watch.grokforum.site/",
-      "description": "This page: a directory of the five watch sites and their public repositories. This directory has no methodology page of its own. E&OE.",
+      "description": "This page: a directory of the six watch sites and their public repositories. This directory has no methodology page of its own. E&OE.",
       "status": "Draft, not indexed",
       "repos": [
         {

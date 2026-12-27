@@ -22,8 +22,8 @@
       "status": "Draft, live, not indexed",
       "indexable": false,
       "methodology_url": "https://crimewatch.grokforum.site/method/",
-      "manifest_url": null,
-      "geo_key_status": "planned",
+      "manifest_url": "https://crimewatch.grokforum.site/manifest.json",
+      "geo_key_status": "adopted",
       "licence_code": "AGPL-3.0",
       "licence_data": "CC BY-SA 4.0",
       "commercial_terms": "COMMERCIAL.md",
@@ -36,6 +36,32 @@
         {
           "name": "crimewatch-site",
           "url": "https://github.com/GrokForum/crimewatch-site",
+          "kind": "site"
+        }
+      ],
+      "datasets": []
+    },
+    {
+      "site_id": "policewatch",
+      "name": "PoliceWatch SA",
+      "url": "https://policewatch.grokforum.site/",
+      "status": "Draft, not indexed",
+      "indexable": false,
+      "methodology_url": "https://policewatch.grokforum.site/method/",
+      "manifest_url": "https://policewatch.grokforum.site/manifest.json",
+      "geo_key_status": "adopted",
+      "licence_code": "AGPL-3.0",
+      "licence_data": "CC BY-SA 4.0",
+      "commercial_terms": "COMMERCIAL.md",
+      "repos": [
+        {
+          "name": "policewatch-sa",
+          "url": "https://github.com/GrokForum/policewatch-sa",
+          "kind": "code"
+        },
+        {
+          "name": "policewatch-site",
+          "url": "https://github.com/GrokForum/policewatch-site",
           "kind": "site"
         }
       ],
@@ -108,8 +134,8 @@
       "status": "Draft, not indexed",
       "indexable": false,
       "methodology_url": "https://politicianwatch.grokforum.site/method/",
-      "manifest_url": null,
-      "geo_key_status": "planned",
+      "manifest_url": "https://politicianwatch.grokforum.site/manifest.json",
+      "geo_key_status": "adopted",
       "licence_code": "AGPL-3.0",
       "licence_data": "CC BY-SA 4.0",
       "commercial_terms": "COMMERCIAL.md",
@@ -134,8 +160,8 @@
       "status": "Draft, not indexed",
       "indexable": false,
       "methodology_url": "https://tenderwatch.grokforum.site/method/",
-      "manifest_url": null,
-      "geo_key_status": "planned",
+      "manifest_url": "https://tenderwatch.grokforum.site/manifest.json",
+      "geo_key_status": "adopted",
       "licence_code": "AGPL-3.0",
       "licence_data": "CC BY-SA 4.0",
       "commercial_terms": "COMMERCIAL.md",
