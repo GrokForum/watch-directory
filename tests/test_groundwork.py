@@ -125,6 +125,7 @@ class DirectoryListsEveryLiveWatchSite(unittest.TestCase):
     WATCH_SITES = (
         "crimewatch",
         "dircowatch",
+        "lawwatch",
         "publicfunds",
         "mediawatch",
         "politicianwatch",
@@ -171,6 +172,7 @@ class DirectoryListsEveryLiveWatchSite(unittest.TestCase):
         expected = {
             "crimewatch": ("https://crimewatch.grokforum.site/manifest.json", "adopted"),
             "dircowatch": ("https://dircowatch.grokforum.site/manifest.json", "exempt_optional"),
+            "lawwatch": ("https://lawwatch.grokforum.site/manifest.json", "exempt_optional"),
             "publicfunds": ("https://publicfunds.grokforum.site/public-data/v1/manifest.json", "planned"),
             "mediawatch": ("https://mediawatch.grokforum.site/manifest.json", "exempt_optional"),
             "politicianwatch": ("https://politicianwatch.grokforum.site/manifest.json", "adopted"),
@@ -182,19 +184,27 @@ class DirectoryListsEveryLiveWatchSite(unittest.TestCase):
                 self.assertEqual(by_id[site_id]["manifest_url"], manifest)
                 self.assertEqual(by_id[site_id]["geo_key_status"], geo)
 
-    def test_directory_card_says_six_watch_sites(self) -> None:
+    def test_directory_card_says_seven_watch_sites(self) -> None:
         card = next(s for s in self.data["sites"] if s["id"] == "watch-directory")
-        self.assertIn("six watch sites", card["description"])
+        self.assertIn("seven watch sites", card["description"])
         self.assertNotIn("five watch sites", card["description"])
-        self.assertNotIn("seven watch sites", card["description"])
-        self.assertIn("six watch sites", (ROOT / "index.html").read_text(encoding="utf-8"))
+        self.assertNotIn("six watch sites", card["description"])
+        self.assertIn("seven watch sites", (ROOT / "index.html").read_text(encoding="utf-8"))
 
-    def test_dircowatch_is_listed_and_card_says_six_watch_sites(self) -> None:
+    def test_dircowatch_is_listed_and_card_says_seven_watch_sites(self) -> None:
         ids = [s["id"] for s in self.data["sites"]]
         self.assertIn("dircowatch", ids)
         card = next(s for s in self.data["sites"] if s["id"] == "watch-directory")
-        self.assertIn("six watch sites", card["description"])
-        self.assertNotIn("seven watch sites", card["description"])
+        self.assertIn("seven watch sites", card["description"])
+        self.assertNotIn("six watch sites", card["description"])
+
+    def test_lawwatch_is_listed_with_optional_geography_key(self) -> None:
+        ids = [s["id"] for s in self.data["sites"]]
+        self.assertIn("lawwatch", ids)
+        entry = next(e for e in self.catalogue["sites"] if e["site_id"] == "lawwatch")
+        self.assertEqual(entry["url"], "https://lawwatch.grokforum.site/")
+        self.assertEqual(entry["geo_key_status"], "exempt_optional")
+        self.assertIs(entry["indexable"], False)
 
 
 if __name__ == "__main__":

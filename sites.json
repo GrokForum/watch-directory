@@ -44,6 +44,27 @@
       "path": "/dircowatch/"
     },
     {
+      "id": "lawwatch",
+      "name": "LawWatch SA",
+      "url": "https://lawwatch.grokforum.site/",
+      "methodology_url": "https://lawwatch.grokforum.site/method/",
+      "description": "A fact-first record of South African statutes and the state powers they grant: the gazetted clause beside the official explanation, and the power granted beside commencement, enforcement observed and court orders. See the last-updated line on the site for freshness. E&OE.",
+      "status": "Draft, not indexed",
+      "repos": [
+        {
+          "name": "lawwatch-sa",
+          "url": "https://github.com/GrokForum/lawwatch-sa",
+          "kind": "code"
+        },
+        {
+          "name": "lawwatch-site",
+          "url": "https://github.com/GrokForum/lawwatch-site",
+          "kind": "site"
+        }
+      ],
+      "path": "/lawwatch/"
+    },
+    {
       "id": "publicfunds",
       "name": "PublicFunds SA",
       "url": "https://publicfunds.grokforum.site/",
@@ -127,7 +148,7 @@
       "id": "watch-directory",
       "name": "Watch directory",
       "url": "https://watch.grokforum.site/",
-      "description": "This page: a directory of the six watch sites and their public repositories. This directory has no methodology page of its own. E&OE.",
+      "description": "This page: a directory of the seven watch sites and their public repositories. This directory has no methodology page of its own. E&OE.",
       "status": "Draft, not indexed",
       "repos": [
         {
