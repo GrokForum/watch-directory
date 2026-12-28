@@ -24,7 +24,6 @@ CHECKED_METHOD_URLS = {
     "mediawatch": "https://mediawatch.grokforum.site/method/",
     "politicianwatch": "https://politicianwatch.grokforum.site/method/",
     "tenderwatch": "https://tenderwatch.grokforum.site/method/",
-    "policewatch": "https://policewatch.grokforum.site/method/",
     "dircowatch": "https://dircowatch.grokforum.site/method/",
 }
 

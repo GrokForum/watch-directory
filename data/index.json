@@ -42,32 +42,6 @@
       "datasets": []
     },
     {
-      "site_id": "policewatch",
-      "name": "PoliceWatch SA",
-      "url": "https://policewatch.grokforum.site/",
-      "status": "Draft, not indexed",
-      "indexable": false,
-      "methodology_url": "https://policewatch.grokforum.site/method/",
-      "manifest_url": "https://policewatch.grokforum.site/manifest.json",
-      "geo_key_status": "adopted",
-      "licence_code": "AGPL-3.0",
-      "licence_data": "CC BY-SA 4.0",
-      "commercial_terms": "COMMERCIAL.md",
-      "repos": [
-        {
-          "name": "policewatch-sa",
-          "url": "https://github.com/GrokForum/policewatch-sa",
-          "kind": "code"
-        },
-        {
-          "name": "policewatch-site",
-          "url": "https://github.com/GrokForum/policewatch-site",
-          "kind": "site"
-        }
-      ],
-      "datasets": []
-    },
-    {
       "site_id": "dircowatch",
       "name": "DIRCO Watch SA",
       "url": "https://dircowatch.grokforum.site/",

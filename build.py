@@ -281,11 +281,6 @@ SITE_DATASETS = {
         "geo_key_status": "adopted",
         "datasets": [],
     },
-    "policewatch": {
-        "manifest_url": "https://policewatch.grokforum.site/manifest.json",
-        "geo_key_status": "adopted",
-        "datasets": [],
-    },
     "dircowatch": {
         "manifest_url": "https://dircowatch.grokforum.site/manifest.json",
         "geo_key_status": "planned",
