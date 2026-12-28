@@ -42,6 +42,32 @@
       "datasets": []
     },
     {
+      "site_id": "dircowatch",
+      "name": "DIRCO Watch SA",
+      "url": "https://dircowatch.grokforum.site/",
+      "status": "Draft, not indexed",
+      "indexable": false,
+      "methodology_url": "https://dircowatch.grokforum.site/method/",
+      "manifest_url": "https://dircowatch.grokforum.site/manifest.json",
+      "geo_key_status": "exempt_optional",
+      "licence_code": "AGPL-3.0",
+      "licence_data": "CC BY-SA 4.0",
+      "commercial_terms": "COMMERCIAL.md",
+      "repos": [
+        {
+          "name": "dircowatch-sa",
+          "url": "https://github.com/GrokForum/dircowatch-sa",
+          "kind": "code"
+        },
+        {
+          "name": "dircowatch-site",
+          "url": "https://github.com/GrokForum/dircowatch-site",
+          "kind": "site"
+        }
+      ],
+      "datasets": []
+    },
+    {
       "site_id": "lawwatch",
       "name": "LawWatch SA",
       "url": "https://lawwatch.grokforum.site/",

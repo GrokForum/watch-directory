@@ -286,6 +286,11 @@ SITE_DATASETS = {
         "geo_key_status": "adopted",
         "datasets": [],
     },
+    "dircowatch": {
+        "manifest_url": "https://dircowatch.grokforum.site/manifest.json",
+        "geo_key_status": "exempt_optional",
+        "datasets": [],
+    },
     "tenderwatch": {
         "manifest_url": "https://tenderwatch.grokforum.site/manifest.json",
         "geo_key_status": "adopted",
