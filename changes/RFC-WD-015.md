@@ -13,19 +13,25 @@ DIRCO Watch SA Wave 1 is published as a DRAFT on GitHub Pages from `GrokForum/di
 
 ## What changes
 
-- `sites.json`: adds DIRCO Watch SA directly after PoliceWatch SA. The entry names the two public repositories `dircowatch-sa` (code) and `dircowatch-site` (site), links the methodology page https://dircowatch.grokforum.site/method/, uses the status badge "Draft, not indexed", and reserves the path `/dircowatch/`. The description is a stable coverage line taken from the site's own summary and ends with the standard freshness pointer and E&OE. The directory card says "seven watch sites".
-- `build.py`: catalogue registry gains a DIRCO Watch SA entry (`manifest_url` https://dircowatch.grokforum.site/manifest.json, `geo_key_status` "planned", because the DIRCO Watch manifest does not pin the shared geography key). The sitemap `lastmod` for `/` moves to 2026-12-28.
+- `sites.json`: adds DIRCO Watch SA directly after CrimeWatch SA. The entry names the two public repositories `dircowatch-sa` (code) and `dircowatch-site` (site), links the methodology page https://dircowatch.grokforum.site/method/, uses the status badge "Draft, not indexed", and reserves the path `/dircowatch/`. The description is a stable coverage line taken from the site's own summary and ends with the standard freshness pointer and E&OE. The directory card says "six watch sites" (PoliceWatch SA is no longer listed, RFC-WD-016).
+- `build.py`: catalogue registry gains a DIRCO Watch SA entry (`manifest_url` https://dircowatch.grokforum.site/manifest.json, `geo_key_status` "exempt_optional", because DIRCO Watch SA holds national and foreign-affairs records with no South African province or municipality keys, as for MediaWatch SA). The sitemap `lastmod` for `/` moves to 2026-12-28.
 - `index.html`, `404.html`, `privacy/index.html`, `llms.txt`, `sitemap.xml`, `data/index.json`: regenerated with `python3 build.py`. The footer methodology list on every page now includes DIRCO Watch SA.
 - `tests/test_site.py`: DIRCO Watch SA added to the checked methodology URLs.
-- `tests/test_groundwork.py`: DIRCO Watch SA added to the list of sites that must appear on the front page, in `llms.txt` and in the catalogue, and to the expected catalogue manifest URLs and geography-key statuses; a new check fails if DIRCO Watch SA is missing or the directory card does not say "seven watch sites".
+- `tests/test_groundwork.py`: DIRCO Watch SA added to the list of sites that must appear on the front page, in `llms.txt` and in the catalogue, and to the expected catalogue manifest URLs and geography-key statuses; a new check fails if DIRCO Watch SA is missing or the directory card does not say "six watch sites".
 - `README.md`: the reserved-path example list includes `/dircowatch/`.
 - `STATUS.md` and this record.
 
 ## Custom domain dependency
 
-On 28 Dec 2026 public DNS for `dircowatch.grokforum.site` is a CNAME to `grokforum.site` (the domain's default wildcard record, address 169.239.218.69), which serves the registrar's default page, not GitHub Pages. The other watch subdomains, for example `policewatch.grokforum.site`, are CNAMEs to `grokforum.github.io`. Requested directly from the GitHub Pages servers, the DIRCO Watch SA pages return HTTP 200 with the DRAFT guards.
+The first version of this record noted that public DNS for `dircowatch.grokforum.site` still resolved through the domain's default wildcard record to the registrar's default page. That is no longer the case. On 28 Dec 2026 `dircowatch.grokforum.site` is a CNAME to `grokforum.github.io`, like the other watch subdomains. Later on 28 Dec 2026 the GitHub Pages certificate for the custom domain was issued and HTTPS was enforced (`GrokForum/dircowatch-site` `6824ec37`).
 
-**Merge-order dependency:** merge or publish this change only after `dircowatch.grokforum.site` has its own DNS record pointing to `grokforum.github.io`, and https://dircowatch.grokforum.site/, https://dircowatch.grokforum.site/method/ and https://dircowatch.grokforum.site/manifest.json return 200 from GitHub Pages over HTTPS. The DNS record is outside this repository.
+Re-checked on 28 Dec 2026: https://dircowatch.grokforum.site/, https://dircowatch.grokforum.site/method/ and https://dircowatch.grokforum.site/manifest.json return 200 over HTTPS with a valid Let's Encrypt certificate for `dircowatch.grokforum.site` (through 2027-03-28), and `http://dircowatch.grokforum.site/` returns 301 to HTTPS. The DRAFT guards stay on: `robots.txt` `Disallow: /`, `noindex, nofollow` and the DRAFT banner.
+
+**Merge-order dependency:** the DNS and HTTPS conditions above are met. Merge or publish still needs review and the owner's explicit GO. The pre-directory tidy-up of DIRCO Watch SA (RFC-003 in `GrokForum/dircowatch-sa` and `GrokForum/dircowatch-site`) is in separate draft pull requests.
+
+## Refresh after RFC-WD-016
+
+`main` removed PoliceWatch SA from the directory (RFC-WD-016) and was merged into this branch. The branch content lists six watch sites. This refresh updates the stale wording in this record and in the RFC-WD-015 row of `STATUS.md` ("directly after PoliceWatch SA", "seven watch sites", the old DNS text), and sets the DIRCO Watch SA catalogue `geo_key_status` to `exempt_optional`.
 
 ## What stays
 

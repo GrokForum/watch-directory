@@ -49,7 +49,7 @@
       "indexable": false,
       "methodology_url": "https://dircowatch.grokforum.site/method/",
       "manifest_url": "https://dircowatch.grokforum.site/manifest.json",
-      "geo_key_status": "planned",
+      "geo_key_status": "exempt_optional",
       "licence_code": "AGPL-3.0",
       "licence_data": "CC BY-SA 4.0",
       "commercial_terms": "COMMERCIAL.md",

@@ -170,7 +170,7 @@ class DirectoryListsEveryLiveWatchSite(unittest.TestCase):
     def test_catalogue_manifest_urls_and_geo_status(self) -> None:
         expected = {
             "crimewatch": ("https://crimewatch.grokforum.site/manifest.json", "adopted"),
-            "dircowatch": ("https://dircowatch.grokforum.site/manifest.json", "planned"),
+            "dircowatch": ("https://dircowatch.grokforum.site/manifest.json", "exempt_optional"),
             "publicfunds": ("https://publicfunds.grokforum.site/public-data/v1/manifest.json", "planned"),
             "mediawatch": ("https://mediawatch.grokforum.site/manifest.json", "exempt_optional"),
             "politicianwatch": ("https://politicianwatch.grokforum.site/manifest.json", "adopted"),

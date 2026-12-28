@@ -283,7 +283,7 @@ SITE_DATASETS = {
     },
     "dircowatch": {
         "manifest_url": "https://dircowatch.grokforum.site/manifest.json",
-        "geo_key_status": "planned",
+        "geo_key_status": "exempt_optional",
         "datasets": [],
     },
     "tenderwatch": {
