@@ -44,6 +44,27 @@
       "path": "/policewatch/"
     },
     {
+      "id": "dircowatch",
+      "name": "DIRCO Watch SA",
+      "url": "https://dircowatch.grokforum.site/",
+      "methodology_url": "https://dircowatch.grokforum.site/method/",
+      "description": "A fact-first record of South Africa's Department of International Relations and Cooperation (DIRCO) as an institution: leadership, missions abroad, audits, budget, property, vacancies, performance against the department's own targets, and parliamentary oversight. See the last-updated line on the site for freshness. E&OE.",
+      "status": "Draft, not indexed",
+      "repos": [
+        {
+          "name": "dircowatch-sa",
+          "url": "https://github.com/GrokForum/dircowatch-sa",
+          "kind": "code"
+        },
+        {
+          "name": "dircowatch-site",
+          "url": "https://github.com/GrokForum/dircowatch-site",
+          "kind": "site"
+        }
+      ],
+      "path": "/dircowatch/"
+    },
+    {
       "id": "publicfunds",
       "name": "PublicFunds SA",
       "url": "https://publicfunds.grokforum.site/",
@@ -127,7 +148,7 @@
       "id": "watch-directory",
       "name": "Watch directory",
       "url": "https://watch.grokforum.site/",
-      "description": "This page: a directory of the six watch sites and their public repositories. This directory has no methodology page of its own. E&OE.",
+      "description": "This page: a directory of the seven watch sites and their public repositories. This directory has no methodology page of its own. E&OE.",
       "status": "Draft, not indexed",
       "repos": [
         {

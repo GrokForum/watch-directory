@@ -125,6 +125,7 @@ class DirectoryListsEveryLiveWatchSite(unittest.TestCase):
     WATCH_SITES = (
         "crimewatch",
         "policewatch",
+        "dircowatch",
         "publicfunds",
         "mediawatch",
         "politicianwatch",
@@ -155,6 +156,7 @@ class DirectoryListsEveryLiveWatchSite(unittest.TestCase):
         expected = {
             "crimewatch": ("https://crimewatch.grokforum.site/manifest.json", "adopted"),
             "policewatch": ("https://policewatch.grokforum.site/manifest.json", "adopted"),
+            "dircowatch": ("https://dircowatch.grokforum.site/manifest.json", "planned"),
             "publicfunds": ("https://publicfunds.grokforum.site/public-data/v1/manifest.json", "planned"),
             "mediawatch": ("https://mediawatch.grokforum.site/manifest.json", "exempt_optional"),
             "politicianwatch": ("https://politicianwatch.grokforum.site/manifest.json", "adopted"),
@@ -169,6 +171,13 @@ class DirectoryListsEveryLiveWatchSite(unittest.TestCase):
     def test_directory_card_does_not_say_five_watch_sites(self) -> None:
         for s in self.data["sites"]:
             self.assertNotIn("five watch sites", s["description"])
+
+    def test_dircowatch_is_listed_and_card_says_seven_watch_sites(self) -> None:
+        ids = [s["id"] for s in self.data["sites"]]
+        self.assertIn("dircowatch", ids)
+        card = next(s for s in self.data["sites"] if s["id"] == "watch-directory")
+        self.assertIn("seven watch sites", card["description"])
+        self.assertNotIn("six watch sites", card["description"])
 
 
 if __name__ == "__main__":
