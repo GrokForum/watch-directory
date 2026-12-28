@@ -248,6 +248,11 @@ SITE_DATASETS = {
         "geo_key_status": "adopted",
         "datasets": [],
     },
+    "lawwatch": {
+        "manifest_url": "https://lawwatch.grokforum.site/manifest.json",
+        "geo_key_status": "exempt_optional",
+        "datasets": [],
+    },
     "publicfunds": {
         "manifest_url": "https://publicfunds.grokforum.site/public-data/v1/manifest.json",
         "geo_key_status": "planned",
