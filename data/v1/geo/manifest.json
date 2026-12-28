@@ -45,8 +45,8 @@
     },
     {
       "name": "sa_geo_saps_crosswalk.schema.json",
-      "bytes": 2092,
-      "sha256": "07c178b3326c789c1f9777d8af094fea67b6975077fe369018a419ccaf3628e4"
+      "bytes": 2049,
+      "sha256": "10fdc2b6c708bfc0b8d2add74124cefe0700852b0e4776edeffda5e06742f78c"
     },
     {
       "name": "datapackage.json",

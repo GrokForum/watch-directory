@@ -187,7 +187,7 @@ def build_saps_crosswalk_schema() -> dict:
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "$id": "https://watch.grokforum.site/data/v1/geo/sa_geo_saps_crosswalk.schema.json",
         "title": "SAPS Police Station to MDB Municipality Crosswalk Schema (RFC-WD-004)",
-        "description": "Canonical schema contract shared by CrimeWatch SA and PoliceWatch SA for mapping SAPS police stations to (mdb_code, mdb_vintage). Unmapped stations stay in the table with primary_mdb_code = null.",
+        "description": "Canonical schema contract for mapping SAPS police stations to (mdb_code, mdb_vintage). Unmapped stations stay in the table with primary_mdb_code = null.",
         "type": "array",
         "items": {
             "type": "object",
