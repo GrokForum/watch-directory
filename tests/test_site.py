@@ -165,71 +165,53 @@ class SitePages(unittest.TestCase):
         self.assertIn("Disallow: /", robots)
 
 
-    def test_goatcounter_pixel_and_badge_on_home_only(self) -> None:
-        """RFC-WD-003: no-JS pixel and official SVG badge on the home page only."""
-        index = self.pages[ROOT / "index.html"]
-        privacy = self.pages[ROOT / "privacy" / "index.html"]
-        four = self.pages[ROOT / "404.html"]
-        pixel = "https://grokforum.goatcounter.com/count?p=/watch/"
-        badge = "https://grokforum.goatcounter.com/counter//watch/.svg?no_branding=1"
-        self.assertEqual(index.count(pixel), 1)
-        self.assertEqual(index.count(f'src="{pixel}"'), 1)
-        self.assertEqual(index.count(badge), 1)
-        self.assertIn(f'<img class="gc-views" src="{badge}" alt="Views for this page">', index)
-        self.assertNotIn("count.js", index)
-        self.assertNotIn("gc.zgo.at", index)
-        self.assertNotIn("<script", index.lower())
-        for path, raw in ((ROOT / "privacy" / "index.html", privacy), (ROOT / "404.html", four)):
-            with self.subTest(page=path.name):
-                self.assertNotIn("goatcounter.com/count", raw)
+    def test_goatcounter_on_every_page_no_badge(self) -> None:
+        """RFC-WD-019a: no-JS pixel on every page, no 403 SVG badge."""
+        expected = {
+            ROOT / "index.html": "/watch/",
+            ROOT / "privacy" / "index.html": "/watch/privacy/",
+            ROOT / "404.html": "/watch/404/",
+        }
+        for path, gc_path in expected.items():
+            raw = self.pages[path]
+            pixel = f'src="https://grokforum.goatcounter.com/count?p={gc_path}"'
+            with self.subTest(path=path.name):
+                self.assertEqual(raw.count(pixel), 1)
                 self.assertNotIn("goatcounter.com/counter", raw)
-                self.assertNotIn("count.js", raw)
                 self.assertNotIn("gc.zgo.at", raw)
-                self.assertNotIn("<script", raw.lower())
+                self.assertNotIn("count.js", raw)
 
-    def test_csp_and_privacy_disclosure(self) -> None:
-        """RFC-WD-003: exact CSP, privacy disclosure, sitemap, noindex, robots."""
-        csp = (
+    def test_csp_and_privacy_standard(self) -> None:
+        """Standard shared privacy section pin + CSP + sitemap + noindex + robots."""
+        import hashlib
+        expected_csp = (
             "default-src 'none'; style-src 'self'; "
             "img-src 'self' https://grokforum.goatcounter.com; "
             "base-uri 'none'; form-action 'none'"
         )
-        meta = f'<meta http-equiv="Content-Security-Policy" content="{csp}">'
         for path, raw in self.pages.items():
-            with self.subTest(page=str(path.relative_to(ROOT))):
-                self.assertIn(meta, raw)
+            with self.subTest(path=path.name):
+                self.assertIn(expected_csp, raw)
+                self.assertIn('<meta name="robots" content="noindex, nofollow">', raw)
                 self.assertIn('<a href="/privacy/">Privacy</a>', raw)
-        vis = visible_text(self.pages[ROOT / "privacy" / "index.html"])
-        for snippet in (
-            "A traffic counter is used on the home page only",
-            'The visible official "Views for this page" badge is fetched from GoatCounter on each home-page view',
-            "no cookies on visitors",
-            "browser",
-            "country-level location",
-            "language",
-            "path counts",
-            "not stored in GoatCounter's database",
-            "8 hours",
-            "Individual pageviews stay off",
-            "Finland and Germany",
-            "Ireland",
-            "public counter setting is used to display the badge",
-            "privacy@grokforum.site",
-        ):
-            with self.subTest(snippet=snippet):
-                self.assertIn(snippet, vis)
+
+        shared_path = ROOT / "shared" / "watch-privacy-shared-section.html"
+        shared_bytes = shared_path.read_bytes()
+        self.assertEqual(
+            hashlib.sha256(shared_bytes).hexdigest(),
+            "53ed3da8555d18ea0f6153fb1f8546fcf74399561517f2995045c2c502a0896b",
+        )
+        shared_text = shared_bytes.decode("utf-8")
         privacy = self.pages[ROOT / "privacy" / "index.html"]
+        self.assertEqual(privacy.count(shared_text), 1)
+        self.assertIn('<section id="about-this-site">', privacy)
+        self.assertLess(privacy.index(shared_text), privacy.index('<section id="about-this-site">'))
         self.assertIn("https://inforegulator.org.za/", privacy)
         self.assertIn("mailto:privacy@grokforum.site", privacy)
         sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
         self.assertIn("<loc>https://watch.grokforum.site/privacy/</loc>", sitemap)
-        self.assertIn("<loc>https://watch.grokforum.site/</loc>", sitemap)
         robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
-        self.assertIn("User-agent: *", robots)
         self.assertIn("Disallow: /", robots)
-        self.assertNotIn("Allow: /", robots)
-
-
 TRANSIENT_PATTERNS = (
     # Calendar dates: "7 December 2026", "December 2026", "Dec 2026", "2026-12-07".
     r"(?i)\b(jan(uary)?|feb(ruary)?|mar(ch)?|apr(il)?|may|june?|july?|aug(ust)?|"

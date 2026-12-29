@@ -21,14 +21,19 @@ BANNER = (
 )
 CONTACT_EMAIL = "privacy@grokforum.site"
 INFO_REGULATOR_URL = "https://inforegulator.org.za/"
-GC_PIXEL = (
-    '<img src="https://grokforum.goatcounter.com/count?p=/watch/" alt="">'
-)
-GC_BADGE = (
-    '<img class="gc-views" '
-    'src="https://grokforum.goatcounter.com/counter//watch/.svg?no_branding=1" '
-    'alt="Views for this page">'
-)
+SHARED_PRIVACY_PATH = ROOT / "shared" / "watch-privacy-shared-section.html"
+
+
+def gc_pixel(path: str) -> str:
+    norm = "/404/" if path == "/404.html" else path
+    if not norm.startswith("/"):
+        norm = "/" + norm
+    if not norm.endswith("/"):
+        norm = norm + "/"
+    return (
+        f'<img src="https://grokforum.goatcounter.com/count?p=/watch{norm}" '
+        'alt="" width="1" height="1">'
+    )
 
 
 def esc(s: str) -> str:
@@ -45,7 +50,7 @@ def methodology_entries(sites: list[dict]) -> list[tuple[str, str]]:
     return out
 
 
-def footer(sites: list[dict], *, counter: bool = False) -> str:
+def footer(sites: list[dict], path: str = "/") -> str:
     methods = methodology_entries(sites)
     method_html = ""
     if methods:
@@ -62,7 +67,7 @@ def footer(sites: list[dict], *, counter: bool = False) -> str:
         "; confirmed errors will be retracted."
         f"{method_html}</p>"
     )
-    counter_html = f"{GC_PIXEL}\n{GC_BADGE}\n" if counter else ""
+    counter_html = f"{gc_pixel(path)}\n"
     return (
         "<footer><p>GrokForum watch directory (draft) · "
         '<a href="/">Home</a> · '
@@ -102,13 +107,11 @@ def page(
     description: str,
     body: str,
     sites: list[dict],
-    *,
-    counter: bool = False,
 ) -> str:
     return (
         head(title, path, description)
         + f'<main id="main">\n{body}\n</main>\n'
-        + footer(sites, counter=counter)
+        + footer(sites, path=path)
         + "\n</body>\n</html>\n"
     )
 
@@ -167,7 +170,6 @@ def render_index(sites: list[dict], intro: str) -> str:
         "This is to keep an eye on things affecting all South Africans.",
         body,
         sites,
-        counter=True,
     )
 
 
@@ -188,30 +190,48 @@ def render_404(sites: list[dict]) -> str:
 
 
 def render_privacy(sites: list[dict]) -> str:
-    contact = f'<a href="mailto:{esc(CONTACT_EMAIL)}">{esc(CONTACT_EMAIL)}</a>'
-    regulator = (
-        f'<a href="{esc(INFO_REGULATOR_URL)}">Information Regulator '
-        "(South Africa)</a>"
-    )
-    body = f"""<h1>Privacy</h1>
-<p>This page says how the Watch directory treats visitors and how to contact us.</p>
-<h2>Traffic counter</h2>
-<p>A traffic counter is used on the home page only. The site uses GoatCounter's cookie-free, JavaScript-free image pixel, together with GoatCounter's official &quot;Views for this page&quot; badge.</p>
-<p>The visible official &quot;Views for this page&quot; badge is fetched from GoatCounter on each home-page view.</p>
-<p>There are no cookies on visitors. GoatCounter stores aggregates only: browser, operating system, country-level location, language, and path counts. IP addresses and User-Agent strings are not stored in GoatCounter's database. GoatCounter keeps an in-memory session hash for up to 8 hours. Individual pageviews stay off. Hosted data is in Finland and Germany; the operator is in Ireland. The public counter setting is used to display the badge.</p>
-<p>No JavaScript is used on the site.</p>
-<h2>Contact</h2>
-<p>Contact {contact}.</p>
-<p>You can also complain to the {regulator}.</p>
+    shared_html = SHARED_PRIVACY_PATH.read_text(encoding="utf-8")
+    per_site_html = """<section id="about-this-site">
+<h2>About this site</h2>
+
+<h3>What this site is</h3>
+<p>This is the directory of the Watch network. It lists each Watch site with a short description, its status and a link to its methodology. Each register is sourced, and drafts are labelled.</p>
+
+<h3>Methodology links</h3>
+<p>The directory does not have a methodology page of its own. Each site publishes its methodology: <a href="https://crimewatch.grokforum.site/method/">CrimeWatch SA</a>, <a href="https://dircowatch.grokforum.site/method/">DIRCO Watch SA</a>, <a href="https://lawwatch.grokforum.site/method/">LawWatch SA</a>, <a href="https://publicfunds.grokforum.site/method/">PublicFunds SA</a>, <a href="https://mediawatch.grokforum.site/method/">MediaWatch SA</a>, <a href="https://politicianwatch.grokforum.site/method/">PoliticianWatch SA</a>, and <a href="https://tenderwatch.grokforum.site/method/">TenderWatch SA</a>.</p>
+
+<h3>Sources</h3>
+<p>The directory describes the Watch sites and links to them. It does not publish records of its own.</p>
+
+<h3>What this site publishes and holds</h3>
+<p>A list of the Watch sites, with links to each site, its public repositories and its methodology page.</p>
+
+<h3>Names and masking on this site</h3>
+<p>The shared privacy rules above apply. The directory lists sites, not people.</p>
+
+<h3>Scores, ratings and replies</h3>
+<p>This site does not publish scores or ratings.</p>
+
+<h3>Visitor counter on this site</h3>
+<p>This site uses the GoatCounter visitor counter on every page. No view count is shown on the pages.</p>
+
+<h3>How long information stays</h3>
+<p>Each build replaces the published pages. Earlier versions stay in the site's public repository history. E-mail sent to <a href="mailto:privacy@grokforum.site">privacy@grokforum.site</a> is kept in that mailbox while the request is handled.</p>
+
+<h3>Corrections on this site</h3>
+<p>To ask us to correct or remove an entry on the directory or on any Watch site, write to <a href="mailto:privacy@grokforum.site">privacy@grokforum.site</a>.</p>
+</section>
 """
+    body = f"""<h1>Privacy notice</h1>
+{shared_html}
+{per_site_html}"""
     return page(
-        "Privacy",
+        "Privacy notice",
         "/privacy/",
-        "How the Watch directory treats visitors, and how to contact us.",
+        "Privacy notice for the Watch directory.",
         body,
         sites,
     )
-
 
 
 LICENCE_LINE = "Software: AGPL-3.0. Data and text: CC BY-SA 4.0."
