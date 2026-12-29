@@ -68,6 +68,7 @@ def footer(sites: list[dict], *, counter: bool = False) -> str:
         '<a href="/">Home</a> · '
         '<a href="/privacy/">Privacy</a> · '
         "Part of grokforum.site</p>"
+        "<p>Software: AGPL-3.0. Data and text: CC BY-SA 4.0.</p>"
         f"{notice}"
         f"{counter_html}</footer>"
     )

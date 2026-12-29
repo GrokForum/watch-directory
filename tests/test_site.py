@@ -281,3 +281,8 @@ class NoTransientData(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+def test_footer_licence_line():
+    for rel in ("index.html", "privacy/index.html", "404.html"):
+        text = (ROOT / rel).read_text(encoding="utf-8")
+        assert "Software: AGPL-3.0. Data and text: CC BY-SA 4.0." in text
