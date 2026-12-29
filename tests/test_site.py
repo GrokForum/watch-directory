@@ -166,7 +166,7 @@ class SitePages(unittest.TestCase):
 
 
     def test_goatcounter_on_every_page_no_badge(self) -> None:
-        """RFC-WD-019a: no-JS pixel on every page, no 403 SVG badge."""
+        """No-JavaScript visitor counter pixel on every page, no view-count SVG badge."""
         expected = {
             ROOT / "index.html": "/watch/",
             ROOT / "privacy" / "index.html": "/watch/privacy/",
