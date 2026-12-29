@@ -34,12 +34,15 @@ Settings to apply:
 
 ## Apply settings
 
-Run only after approval for these repository settings, and after `pr-check / build-and-test` has passed on this change. Run in a separate shell.
+Run only after merge, and after `pr-check / build-and-test` has passed on this change. Run in a separate shell.
 
 ```bash
 set -euo pipefail
-gh api repos/GrokForum/watch-directory/rulesets --paginate --jq '.[].name' > /tmp/wd-rulesets.txt
-if grep -Fxq 'main: required pull-request check' /tmp/wd-rulesets.txt; then
+# Save the existing ruleset names in a temporary file.
+rulesets_file=$(mktemp)
+trap 'rm -f "$rulesets_file"' EXIT
+gh api repos/GrokForum/watch-directory/rulesets --paginate --jq '.[].name' > "$rulesets_file"
+if grep -Fxq 'main: required pull-request check' "$rulesets_file"; then
   echo "Ruleset already exists; not creating a duplicate." >&2
   exit 1
 fi
@@ -127,6 +130,24 @@ gh api repos/GrokForum/watch-directory/pulls/"$PULL_NUMBER" --jq '{merged,merged
 Expected: the check completed with `success`, and `merged` is `true`. Do not merge by using administrator bypass during this verification.
 
 If any setting differs, correct it before relying on it. Record the applied settings and verification results in a follow-up entry in `changes/`.
+
+## Repository settings applied after merge
+
+Applied on 29 December 2026 at 15:10 SAST, after pull request #20 was squash-merged as `4eb84bbe799ef52d0584332a3fd02df73b4b2e01`. The settings below were read back through the API.
+
+The active ruleset `main: required pull-request check` (id 30795745) applies to `main`:
+
+- It requires the status check `pr-check / build-and-test` from GitHub Actions. The strict policy is off, so a branch does not have to be up to date with `main` before merging.
+- It blocks force pushes and deletion.
+- The repository administrator role can bypass only this ruleset, and only through a pull request.
+
+The ruleset has no pull-request review rule and does not require a code-owner review.
+
+The existing ruleset `main: no force-push or deletion` (id 28832718) remains active on `main` and has no bypass actors, so force pushes and deletion are blocked for everyone, including administrators.
+
+Approval is required before workflows run for all pull requests from forks by external contributors (`all_external_contributors`; previously only first-time contributors, `first_time_contributors`).
+
+`.github/CODEOWNERS` on `main` has no errors. Pull request #20 was merged normally after `pr-check / build-and-test` succeeded, before these settings were applied. The GitHub Pages deployment for the merge commit succeeded.
 
 ## Rollback
 
