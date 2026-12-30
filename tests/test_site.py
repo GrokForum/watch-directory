@@ -263,6 +263,30 @@ class TopicPickerAndCounterNote(unittest.TestCase):
         sites = json.loads((ROOT / "sites.json").read_text(encoding="utf-8"))["sites"]
         listed = {s["id"] for s in sites} - {"watch-directory"}
         self.assertEqual(set(build.SITE_TOPICS), listed)
+        # Pinned mapping, taken from each listed site's description.
+        self.assertEqual(
+            {k: tuple(v) for k, v in build.SITE_TOPICS.items()},
+            {
+                "crimewatch": ("crime",),
+                "dircowatch": ("foreign",),
+                "lawwatch": ("law",),
+                "publicfunds": ("money",),
+                "mediawatch": ("media",),
+                "politicianwatch": ("politics",),
+                "tenderwatch": ("money",),
+            },
+        )
+        self.assertEqual(
+            tuple(build.TOPICS),
+            (
+                ("money", "Money and tenders"),
+                ("crime", "Crime and police"),
+                ("politics", "Politics and government"),
+                ("media", "Media"),
+                ("foreign", "Foreign affairs"),
+                ("law", "Law"),
+            ),
+        )
         cards = re.findall(
             r'^  <li([^>]*)>\n    <h2><a href="([^"]+)"', self.index, flags=re.M
         )
