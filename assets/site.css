@@ -44,3 +44,32 @@ body{color:#e6edf3;background:#0f161d}main{background:#16202a}a{color:#8cc4ff}fo
 .topics label:hover{border-color:#8cc4ff}
 .topics input:checked+label{background:#8cc4ff;border-color:#8cc4ff;color:#0f161d}
 }
+
+/* Tiles: a responsive grid of short site tiles. Details sit in a native "More" disclosure. */
+.sites.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:1rem;margin:1.2rem 0 0}
+.sites.tiles>li{display:flex;flex-direction:column;padding:1rem 1.05rem .8rem;border:1px solid #d9e1e9;border-radius:.7rem;background:#f8fafc}
+.sites.tiles>li:first-child{border-top:1px solid #d9e1e9}
+.sites.tiles h2{font-size:1.08rem;margin:0 0 .4rem}
+.tile-status{margin:0 0 .45rem}
+.sites.tiles .badge{margin-left:0}
+.tile-summary{margin:0 0 .6rem;color:#2b3a49}
+.more{margin-top:auto;border-top:1px solid #e3e8ee;padding-top:.45rem;font-size:.9rem}
+.more summary{cursor:pointer;color:#0b4f8a;font-weight:600;width:fit-content;border-radius:.3rem}
+.more summary:focus-visible{outline:3px solid #1b5fd1;outline-offset:2px}
+.more[open]{padding-bottom:.2rem}
+.more p{margin:.4rem 0 0}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+fieldset.picker{border:0;padding:0;min-inline-size:0}
+legend.picker-label{padding:0;float:left;width:100%}
+legend.picker-label+.topics{clear:both}
+@media (prefers-color-scheme:dark){
+.sites.tiles>li{background:#1b2733;border-color:#2f3f4f}
+.sites.tiles>li:first-child{border-top-color:#2f3f4f}
+.tile-summary{color:#d5dee7}
+.more{border-top-color:#2f3f4f}
+.more summary{color:#8cc4ff}
+a:focus-visible,.more summary:focus-visible,.topics input:focus-visible+label{outline-color:#ffd166}
+}
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}

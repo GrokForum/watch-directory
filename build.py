@@ -58,14 +58,36 @@ def esc(s: str) -> str:
     return html.escape(s, quote=True)
 
 
+def methodology_entries(sites: list[dict]) -> list[tuple[str, str]]:
+    """Return (name, url) for sites that have a checked methodology page."""
+    out: list[tuple[str, str]] = []
+    for site in sites:
+        url = (site.get("methodology_url") or "").strip()
+        if url:
+            out.append((site["name"], url))
+    return out
+
+
 def footer(sites: list[dict], *, counter: bool = False) -> str:
-    # Shared Watch network footer. The directory has no /method/ page,
-    # so only the references to that page are omitted.
+    # Directory footer: the shared Watch network footer, with the directory's
+    # own first line (Home, Privacy, "Part of grokforum.site"). The directory
+    # has no /method/ page, so only the references to that page are omitted;
+    # each listed site's methodology is linked from the notice instead.
+    methods = methodology_entries(sites)
+    method_html = ""
+    if methods:
+        links = " · ".join(
+            f'<a href="{esc(url)}">{esc(name)}</a>' for name, url in methods
+        )
+        method_html = f" Published methodology: {links}."
     notice = (
-        '<p><abbr title="Errors and omissions excepted">E&amp;OE</abbr>. '
-        "Findings are subject to the source data. Report errors to "
+        '<p class="eoe-notice">'
+        '<abbr title="Errors and omissions excepted">E&amp;OE</abbr>. '
+        "Findings on the Watch sites are subject to the source data, "
+        "and each site publishes its methodology. Report errors to "
         f'<a href="mailto:{esc(CONTACT_EMAIL)}">{esc(CONTACT_EMAIL)}</a>'
-        "; confirmed errors will be retracted.</p>"
+        "; confirmed errors will be retracted."
+        f"{method_html}</p>"
     )
     counter_html = f"{GC_PIXEL}\n{GC_BADGE}\n" if counter else ""
     # The note goes only on pages that load the counter image.
@@ -77,10 +99,10 @@ def footer(sites: list[dict], *, counter: bool = False) -> str:
     )
     return (
         "<footer>\n"
-        '<p>GrokForum watch directory: a list of the Watch sites. '
-        '<a href="/privacy/">Privacy notice</a>.</p>\n'
-        f'<p><a href="{SITE}/" rel="noopener noreferrer">'
-        "Part of the Watch network — watch.grokforum.site</a></p>\n"
+        '<p>GrokForum watch directory (draft) · '
+        '<a href="/">Home</a> · '
+        '<a href="/privacy/">Privacy</a> · '
+        "Part of grokforum.site</p>\n"
         "<p>Software: AGPL-3.0. Data and text: CC BY-SA 4.0.</p>\n"
         f"{notice}\n"
         f"{gc_note}"
@@ -105,7 +127,7 @@ def link_external_new_tab(document: str) -> str:
         if not (scheme in ("http", "https") or (not scheme and url.strip().startswith("//"))):
             return tag
         if (parts.hostname or "").lower() == "watch.grokforum.site":
-            return tag
+            return re.sub(r"""\s(?:target|rel)\s*=\s*(?:"[^"]*"|'[^']*')""", "", tag, flags=re.I)
         tag = re.sub(r"""\s(?:target|rel)\s*=\s*(?:"[^"]*"|'[^']*')""", "", tag, flags=re.I)
         return tag[:-1] + ' target="_blank" rel="noopener noreferrer">'
 
@@ -177,6 +199,30 @@ def method_link(site: dict) -> str:
     return f'<p class="method"><a href="{esc(url)}">Methodology</a></p>\n'
 
 
+# One short line per tile, taken from each site's description. At most
+# SUMMARY_MAX_WORDS words. The full description stays inside the tile's "More".
+SUMMARY_MAX_WORDS = 12
+SITE_SUMMARIES = {
+    "crimewatch": "Daily crime-news editions and official SAPS crime statistics for South Africa.",
+    "dircowatch": "South Africa's Department of International Relations and Cooperation (DIRCO) as an institution.",
+    "lawwatch": "South African statutes and the state powers they grant.",
+    "publicfunds": "Official open data on South African public money.",
+    "mediawatch": "Media bias for or against named public actors in South African publications.",
+    "politicianwatch": "Elected municipal councillors in Johannesburg and Cape Town, and metropolitan coalitions.",
+    "tenderwatch": "Public tender awards from National Treasury eTenders and municipal registers.",
+    "watch-directory": "A directory of the seven watch sites and their public repositories.",
+}
+
+
+def tile_summary(site: dict) -> str:
+    summary = SITE_SUMMARIES.get(site["id"], "").strip()
+    if not summary:
+        raise ValueError(f"no tile summary for {site['id']}")
+    if len(summary.split()) > SUMMARY_MAX_WORDS:
+        raise ValueError(f"tile summary for {site['id']} is longer than {SUMMARY_MAX_WORDS} words")
+    return summary
+
+
 def render_picker(sites: list[dict]) -> str:
     """Topic picker built from radio buttons and CSS only (no JavaScript).
 
@@ -191,8 +237,8 @@ def render_picker(sites: list[dict]) -> str:
     if not offered:
         return ""
     lines = [
-        '<div class="picker" role="group" aria-labelledby="picker-label">',
-        '<p class="picker-label" id="picker-label">What do you want to watch?</p>',
+        '<fieldset class="picker">',
+        '<legend class="picker-label">What do you want to watch?</legend>',
         '<div class="topics">',
         '<input type="radio" name="topic" id="topic-all" checked>',
         '<label for="topic-all">All sites</label>',
@@ -200,7 +246,7 @@ def render_picker(sites: list[dict]) -> str:
     for key, label in offered:
         lines.append(f'<input type="radio" name="topic" id="topic-{key}">')
         lines.append(f'<label for="topic-{key}">{esc(label)}</label>')
-    lines += ["</div>", "</div>"]
+    lines += ["</div>", "</fieldset>"]
     return "\n".join(lines) + "\n"
 
 
@@ -210,23 +256,30 @@ def render_index(sites: list[dict], intro: str) -> str:
         method = method_link(s)
         topics = SITE_TOPICS.get(s["id"], ())
         li_attr = f' class="{" ".join("t-" + t for t in topics)}"' if topics else ""
-        items.append(
-            f"  <li{li_attr}>\n"
-            f'    <h2><a href="{esc(s["url"])}">{esc(s["name"])}</a> '
-            f'<span class="badge">{esc(s["status"])}</span></h2>\n'
+        more = (
             f'    <p class="site-url">{esc(s["url"])}</p>\n'
             f'    <p>{esc(s["description"])}</p>\n'
             f'    {repo_links(s.get("repos") or [])}'
             + (f'    {related_links(s.get("related_pages") or [])}' if s.get("related_pages") else "")
             + (f"    {method}" if method else "")
-            + "  </li>"
+        )
+        items.append(
+            f"  <li{li_attr}>\n"
+            f'    <h2><a href="{esc(s["url"])}">{esc(s["name"])}</a></h2>\n'
+            f'    <p class="tile-status"><span class="badge">{esc(s["status"])}</span></p>\n'
+            f'    <p class="tile-summary">{esc(tile_summary(s))}</p>\n'
+            '    <details class="more">\n'
+            f'    <summary>More<span class="vh"> about {esc(s["name"])}</span></summary>\n'
+            f"{more}"
+            "    </details>\n"
+            "  </li>"
         )
     picker = render_picker(sites)
     body = f"""<!-- generated by build.py from sites.json; do not edit the list by hand -->
 <h1>GrokForum watch directory</h1>
 <p class="lede">{esc(intro)}</p>
 {picker}
-<ul class="sites">
+<ul class="sites tiles">
 {chr(10).join(items)}
 </ul>
 """
@@ -267,10 +320,10 @@ def render_privacy(sites: list[dict]) -> str:
 <h2 id="visitor-counter">Traffic counter</h2>
 <p>A traffic counter is used on the home page only. The site uses GoatCounter's cookie-free, JavaScript-free image pixel, together with GoatCounter's official &quot;Views for this page&quot; badge.</p>
 <p>The visible official &quot;Views for this page&quot; badge is fetched from GoatCounter on each home-page view.</p>
-<p>There are no cookies on visitors. GoatCounter stores aggregates only: browser, operating system, country-level location, language, and path counts. IP addresses and User-Agent strings are not stored in GoatCounter's database. GoatCounter keeps an in-memory session hash for up to 8 hours. Individual pageviews stay off. Hosted data is in Finland and Germany; the operator is in Ireland. The public counter setting is used to display the badge.</p>
+<p>There are no cookies on visitors. GoatCounter stores aggregates only: browser, operating system, country-level location, language, and path counts. IP addresses and User-Agent strings are not stored in GoatCounter's database. GoatCounter keeps an in-memory random code for up to 8 hours. Recording each page view separately is an option that is off by default. Hosted data is in Finland and Germany; the operator is in Ireland. The public counter setting is used to display the badge.</p>
 <p>No JavaScript is used on the site.</p>
 <h3>In plain words</h3>
-<p>This site doesn't use cookies, but it uses GoatCounter to count visits. When you open the home page, your browser loads a tiny image from GoatCounter, and GoatCounter counts that visit. To tell a new visit from a repeat visit, GoatCounter keeps your IP address and browser details in memory for up to 8 hours and links them to a random code. Your IP address and full browser details are not saved. What is kept are daily or hourly totals: which pages were visited, which sites visitors came from, and which browsers, systems, countries, languages and screen widths were used. These totals are stored separately, so they can't be joined to follow one person. The image used on this site doesn't record the site you came from or your screen size. GoatCounter says it shares no information with third parties, and its data is stored on servers in Finland and Germany.</p>
+<p>This site doesn't use cookies, but it uses GoatCounter to count visits. When you open the home page, your browser loads a tiny image from GoatCounter, and GoatCounter counts that visit. To tell a new visit from a repeat visit, GoatCounter keeps your IP address and browser details in memory for up to 8 hours and links them to a random code. Your IP address and full browser details are not saved. What is kept are daily or hourly totals: which pages were visited, which sites visitors came from, and which browsers, systems, countries, languages and screen widths were used. These totals are stored separately, so they can't be joined to follow one person, unless individual pageview collection is switched on, which is off by default. The image used on this site doesn't record the site you came from or your screen size. GoatCounter says it shares no information with third parties, and its data is stored on servers in Finland and Germany.</p>
 <p>Showing a page's view count on the page itself needs a setting in the GoatCounter account, which is off unless it is turned on.</p>
 <h2>Contact</h2>
 <p>Contact {contact}.</p>

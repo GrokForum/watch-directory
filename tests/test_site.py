@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGES = (ROOT / "index.html", ROOT / "404.html", ROOT / "privacy" / "index.html")
 NOTICE_SNIPPETS = (
     "E&OE",
-    "Findings are subject to the source data",
+    "subject to the source data",
     "privacy@grokforum.site",
     "confirmed errors will be retracted",
 )
@@ -201,7 +201,7 @@ class SitePages(unittest.TestCase):
         for path, raw in self.pages.items():
             with self.subTest(page=str(path.relative_to(ROOT))):
                 self.assertIn(meta, raw)
-                self.assertIn('<a href="/privacy/">Privacy notice</a>', raw)
+                self.assertIn('<a href="/privacy/">Privacy</a>', raw)
         vis = visible_text(self.pages[ROOT / "privacy" / "index.html"])
         for snippet in (
             "A traffic counter is used on the home page only",
@@ -213,7 +213,7 @@ class SitePages(unittest.TestCase):
             "path counts",
             "not stored in GoatCounter's database",
             "8 hours",
-            "Individual pageviews stay off",
+            "Recording each page view separately is an option that is off by default.",
             "Finland and Germany",
             "Ireland",
             "public counter setting is used to display the badge",
@@ -247,10 +247,10 @@ class TopicPickerAndCounterNote(unittest.TestCase):
 
     def test_picker_is_labelled_radio_group_with_all_sites_default(self) -> None:
         self.assertIn(
-            '<div class="picker" role="group" aria-labelledby="picker-label">', self.index
+            '<fieldset class="picker">', self.index
         )
         self.assertIn(
-            '<p class="picker-label" id="picker-label">What do you want to watch?</p>',
+            '<legend class="picker-label">What do you want to watch?</legend>',
             self.index,
         )
         self.assertIn('<input type="radio" name="topic" id="topic-all" checked>', self.index)
@@ -355,16 +355,27 @@ class LinkCollector(HTMLParser):
 
 class SharedFooterAndLinks(unittest.TestCase):
     def test_shared_footer_on_every_page(self) -> None:
+        methods = " \u00b7 ".join(
+            f'<a href="{url}" target="_blank" rel="noopener noreferrer">{name}</a>'
+            for name, url in (
+                ("CrimeWatch SA", "https://crimewatch.grokforum.site/method/"),
+                ("DIRCO Watch SA", "https://dircowatch.grokforum.site/method/"),
+                ("LawWatch SA", "https://lawwatch.grokforum.site/method/"),
+                ("PublicFunds SA", "https://publicfunds.grokforum.site/method/"),
+                ("MediaWatch SA", "https://mediawatch.grokforum.site/method/"),
+                ("PoliticianWatch SA", "https://politicianwatch.grokforum.site/method/"),
+                ("TenderWatch SA", "https://tenderwatch.grokforum.site/method/"),
+            )
+        )
         expected = [
-            '<p>GrokForum watch directory: a list of the Watch sites. '
-            '<a href="/privacy/">Privacy notice</a>.</p>',
-            '<p><a href="https://watch.grokforum.site/" rel="noopener noreferrer">'
-            "Part of the Watch network — watch.grokforum.site</a></p>",
+            '<p>GrokForum watch directory (draft) \u00b7 <a href="/">Home</a> \u00b7 '
+            '<a href="/privacy/">Privacy</a> \u00b7 Part of grokforum.site</p>',
             "<p>Software: AGPL-3.0. Data and text: CC BY-SA 4.0.</p>",
-            '<p><abbr title="Errors and omissions excepted">E&amp;OE</abbr>. '
-            "Findings are subject to the source data. Report errors to "
+            '<p class="eoe-notice"><abbr title="Errors and omissions excepted">E&amp;OE</abbr>. '
+            "Findings on the Watch sites are subject to the source data, "
+            "and each site publishes its methodology. Report errors to "
             '<a href="mailto:privacy@grokforum.site">privacy@grokforum.site</a>; '
-            "confirmed errors will be retracted.</p>",
+            f"confirmed errors will be retracted. Published methodology: {methods}.</p>",
         ]
         for path in PAGES:
             raw = path.read_text(encoding="utf-8")
@@ -372,15 +383,17 @@ class SharedFooterAndLinks(unittest.TestCase):
                 self.assertEqual(raw.count("<footer>"), 1)
                 foot = raw.split("<footer>", 1)[1].split("</footer>", 1)[0]
                 paragraphs = re.findall(r"<p(?: [^>]*)?>[\s\S]*?</p>", foot)
-                self.assertEqual(paragraphs[:4], expected)
-                rest = paragraphs[4:]
+                self.assertEqual(paragraphs[:3], expected)
+                rest = paragraphs[3:]
                 if path == ROOT / "index.html":
                     self.assertEqual(len(rest), 1)
                     self.assertTrue(rest[0].startswith('<p class="gc-note">'))
                 else:
                     self.assertEqual(rest, [])
+                # The directory has no /method/ page of its own.
                 self.assertNotIn('href="/method/', raw)
                 self.assertNotIn("https://watch.grokforum.site/method", raw)
+                self.assertNotIn("Part of the Watch network", foot)
 
     def test_external_links_open_in_new_tab_and_internal_links_do_not(self) -> None:
         for path in PAGES:
@@ -404,11 +417,7 @@ class SharedFooterAndLinks(unittest.TestCase):
                     else:
                         internal += 1
                         self.assertNotIn("target", link)
-                        if href == "https://watch.grokforum.site/" and "rel" in link:
-                            # Standard network line in the shared footer.
-                            self.assertEqual(link["rel"], "noopener noreferrer")
-                        else:
-                            self.assertNotIn("rel", link)
+                        self.assertNotIn("rel", link)
             if path != ROOT / "404.html":
                 self.assertGreater(external, 0)
             self.assertGreater(internal, 0)
@@ -487,12 +496,155 @@ class NoTransientData(unittest.TestCase):
 
     def test_index_cards_have_no_dates_or_counts(self) -> None:
         raw = (ROOT / "index.html").read_text(encoding="utf-8")
-        cards = re.search(r'<ul class="sites">([\s\S]*?)</ul>', raw)
+        cards = re.search(r'<ul class="sites tiles">([\s\S]*?)</ul>', raw)
         self.assertIsNotNone(cards)
         vis = visible_text(cards.group(1))
         for pattern in TRANSIENT_PATTERNS:
             with self.subTest(pattern=pattern):
                 self.assertIsNone(re.search(pattern, vis))
+
+
+EVENT_HANDLER = re.compile(r"<[a-zA-Z][^>]*\son[a-z]+\s*=", re.I)
+
+
+def css_rules(css: str) -> list[tuple[str, str]]:
+    css = re.sub(r"/\*[\s\S]*?\*/", "", css)
+    return [(m.group(1).strip(), m.group(2)) for m in re.finditer(r"([^{}]+)\{([^{}]*)\}", css)]
+
+
+class TileGridAndGuards(unittest.TestCase):
+    """Home-page tiles, and guards for the topic picker and the visitor counter."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.index = (ROOT / "index.html").read_text(encoding="utf-8")
+        cls.css = (ROOT / "assets" / "site.css").read_text(encoding="utf-8")
+        cls.pages = {
+            rel: (ROOT / rel).read_text(encoding="utf-8")
+            for rel in ("index.html", "privacy/index.html", "404.html")
+        }
+        cls.build = load_builder()
+
+    def tiles(self) -> list[tuple[str, str]]:
+        block = re.search(r'<ul class="sites tiles">\n([\s\S]*?)\n</ul>', self.index)
+        self.assertIsNotNone(block, "tile list missing")
+        return re.findall(r"^  <li([^>]*)>\n([\s\S]*?)\n  </li>", block.group(1), flags=re.M)
+
+    def test_tiles_are_a_responsive_grid(self) -> None:
+        self.assertIn('<ul class="sites tiles">', self.index)
+        rules = dict()
+        for sel, body in css_rules(self.css):
+            rules.setdefault(sel, "")
+            rules[sel] += body
+        grid = rules.get(".sites.tiles", "")
+        self.assertIn("display:grid", grid)
+        self.assertRegex(grid, r"grid-template-columns:repeat\(auto-fill,minmax\(min\(100%,\s*2[0-9]{2}px\),\s*1fr\)\)")
+        self.assertEqual(len(self.tiles()), 8)
+
+    def test_each_tile_shows_name_badge_short_line_and_more(self) -> None:
+        sites = json.loads((ROOT / "sites.json").read_text(encoding="utf-8"))["sites"]
+        tiles = self.tiles()
+        self.assertEqual(len(tiles), len(sites))
+        for site, (_, body) in zip(sites, tiles):
+            with self.subTest(site=site["id"]):
+                front, _, more = body.partition('<details class="more">')
+                self.assertTrue(more, "tile has no More disclosure")
+                self.assertIn(f'>{htmlmod.escape(site["name"], quote=True)}</a></h2>', front)
+                self.assertIn(f'<span class="badge">{htmlmod.escape(site["status"], quote=True)}</span>', front)
+                summary = re.search(r'<p class="tile-summary">([\s\S]*?)</p>', front)
+                self.assertIsNotNone(summary)
+                # The front of the tile carries nothing else: no URL, repos or methodology.
+                self.assertNotIn("site-url", front)
+                self.assertNotIn('class="repos"', front)
+                self.assertNotIn("Methodology", front)
+                self.assertIn("<summary>More", more)
+                self.assertIn(htmlmod.escape(site["description"], quote=True), more)
+                for repo in site.get("repos") or []:
+                    self.assertIn(f'href="{repo["url"]}"', more)
+                if (site.get("methodology_url") or "").strip():
+                    self.assertIn(f'href="{site["methodology_url"]}"', more)
+
+    def test_tile_summaries_stay_within_the_length_limit(self) -> None:
+        self.assertLessEqual(self.build.SUMMARY_MAX_WORDS, 12)
+        summaries = re.findall(r'<p class="tile-summary">([\s\S]*?)</p>', self.index)
+        self.assertEqual(len(summaries), 8)
+        for text in summaries:
+            words = htmlmod.unescape(text).split()
+            with self.subTest(summary=text):
+                self.assertGreater(len(words), 0)
+                self.assertLessEqual(len(words), 12)
+        sites = json.loads((ROOT / "sites.json").read_text(encoding="utf-8"))["sites"]
+        self.assertEqual(set(self.build.SITE_SUMMARIES), {s["id"] for s in sites})
+
+    def test_build_refuses_a_missing_or_overlong_tile_summary(self) -> None:
+        original = dict(self.build.SITE_SUMMARIES)
+        try:
+            self.build.SITE_SUMMARIES["crimewatch"] = " ".join(["word"] * 13)
+            with self.assertRaises(ValueError):
+                self.build.tile_summary({"id": "crimewatch"})
+            del self.build.SITE_SUMMARIES["crimewatch"]
+            with self.assertRaises(ValueError):
+                self.build.tile_summary({"id": "crimewatch"})
+        finally:
+            self.build.SITE_SUMMARIES.clear()
+            self.build.SITE_SUMMARIES.update(original)
+
+    def test_no_tile_is_hidden_unless_a_topic_is_chosen(self) -> None:
+        for sel, body in css_rules(self.css):
+            if "display" in body and re.search(r"display\s*:\s*none", body):
+                for part in sel.split(","):
+                    if ".sites" in part and "li" in part:
+                        self.assertIn(":has(", part, f"tiles hidden by rule: {part.strip()}")
+            if re.search(r"(visibility\s*:\s*hidden|content-visibility\s*:\s*hidden)", body) and ".sites" in sel:
+                self.fail(f"tiles hidden by rule: {sel}")
+
+    def test_all_sites_label_is_present_and_default(self) -> None:
+        self.assertIn('<input type="radio" name="topic" id="topic-all" checked>', self.index)
+        self.assertIn('<label for="topic-all">All sites</label>', self.index)
+
+    def test_no_inline_event_handlers_or_scripts(self) -> None:
+        for rel, raw in self.pages.items():
+            with self.subTest(page=rel):
+                self.assertIsNone(EVENT_HANDLER.search(raw))
+                self.assertNotIn("<script", raw.lower())
+                self.assertNotIn("javascript:", raw.lower())
+
+    def test_picker_is_a_fieldset_with_legend(self) -> None:
+        self.assertRegex(self.index, r'<fieldset class="picker">\s*<legend class="picker-label">What do you want to watch\?</legend>')
+        self.assertNotIn('role="group"', self.index)
+
+    def test_directory_tile_shows_only_under_all_sites(self) -> None:
+        tiles = self.tiles()
+        attrs, body = tiles[-1]
+        self.assertIn(">Watch directory</a>", body)
+        self.assertEqual(attrs, "")
+        for key, _ in self.build.TOPICS:
+            self.assertIn(f".picker:has(#topic-{key}:checked)~.sites>li:not(.t-{key})", self.css)
+
+    def test_view_count_badge_does_not_return(self) -> None:
+        for rel, raw in self.pages.items():
+            with self.subTest(page=rel):
+                self.assertNotIn("gc-views", raw)
+                self.assertNotIn("goatcounter.com/counter/", raw)
+        self.assertNotIn("gc-views", self.css)
+
+    def test_dark_mode_focus_outline_is_set(self) -> None:
+        dark = self.css.split("@media (prefers-color-scheme:dark)")
+        joined = "".join(dark[1:])
+        self.assertRegex(joined, r"a:focus-visible[^{]*\{outline-color:#ffd166\}")
+        self.assertIn("@media (prefers-reduced-motion:reduce)", self.css)
+
+    def test_served_geo_schemas_carry_no_change_identifier(self) -> None:
+        for name in ("sa_geo_municipalities.schema.json", "sa_geo_saps_crosswalk.schema.json"):
+            text = (ROOT / "data" / "v1" / "geo" / name).read_text(encoding="utf-8")
+            with self.subTest(schema=name):
+                self.assertNotRegex(text, r"RFC-[A-Z]+-\d+")
+        for path in (ROOT / "index.html", ROOT / "404.html", ROOT / "privacy" / "index.html", ROOT / "llms.txt"):
+            with self.subTest(page=path.name):
+                self.assertNotRegex(path.read_text(encoding="utf-8"), r"RFC-[A-Z]+-\d+")
+
+    def test_index_does_not_say_pilot(self) -> None:
+        self.assertNotRegex(visible_text(self.index), r"(?i)\bpilot\b")
 
 
 if __name__ == "__main__":

@@ -40,13 +40,13 @@
     },
     {
       "name": "sa_geo_municipalities.schema.json",
-      "bytes": 2399,
-      "sha256": "d953fa73e294db4835eff70d429668dec53f3616c6d78e848465e391c0a1d371"
+      "bytes": 2386,
+      "sha256": "df317b02c5f6a410e3ff3a487a79478fd13d82f6ae7fcfca20a548cf8479ef24"
     },
     {
       "name": "sa_geo_saps_crosswalk.schema.json",
-      "bytes": 2049,
-      "sha256": "10fdc2b6c708bfc0b8d2add74124cefe0700852b0e4776edeffda5e06742f78c"
+      "bytes": 2036,
+      "sha256": "c8c6b9dae538b1d24093515f8552033ed796fd1c803dced199e74372f12cba7f"
     },
     {
       "name": "datapackage.json",
