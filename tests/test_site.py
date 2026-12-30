@@ -230,6 +230,92 @@ class SitePages(unittest.TestCase):
         self.assertNotIn("Allow: /", robots)
 
 
+class TopicPickerAndCounterNote(unittest.TestCase):
+    """Topic picker on the home page and the visitor-counter note in the footer."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.index = (ROOT / "index.html").read_text(encoding="utf-8")
+        cls.css = (ROOT / "assets" / "site.css").read_text(encoding="utf-8")
+        cls.pages = {
+            rel: (ROOT / rel).read_text(encoding="utf-8")
+            for rel in ("index.html", "privacy/index.html", "404.html")
+        }
+
+    def test_picker_is_labelled_radio_group_with_all_sites_default(self) -> None:
+        self.assertIn(
+            '<div class="picker" role="group" aria-labelledby="picker-label">', self.index
+        )
+        self.assertIn(
+            '<p class="picker-label" id="picker-label">What do you want to watch?</p>',
+            self.index,
+        )
+        self.assertIn('<input type="radio" name="topic" id="topic-all" checked>', self.index)
+        self.assertEqual(self.index.count('name="topic"'), 7)
+        self.assertEqual(self.index.count(" checked>"), 1)
+        for key, label in load_builder().TOPICS:
+            with self.subTest(topic=key):
+                self.assertIn(f'<input type="radio" name="topic" id="topic-{key}">', self.index)
+                self.assertIn(f'<label for="topic-{key}">{label}</label>', self.index)
+
+    def test_every_listed_site_card_has_its_topic_and_no_site_is_added(self) -> None:
+        build = load_builder()
+        sites = json.loads((ROOT / "sites.json").read_text(encoding="utf-8"))["sites"]
+        listed = {s["id"] for s in sites} - {"watch-directory"}
+        self.assertEqual(set(build.SITE_TOPICS), listed)
+        cards = re.findall(
+            r'^  <li([^>]*)>\n    <h2><a href="([^"]+)"', self.index, flags=re.M
+        )
+        self.assertEqual(len(cards), len(sites))
+        by_url = {s["url"]: s["id"] for s in sites}
+        for attrs, url in cards:
+            site_id = by_url[htmlmod.unescape(url)]
+            expected = "".join(" t-" + t for t in build.SITE_TOPICS.get(site_id, ()))
+            with self.subTest(site=site_id):
+                self.assertEqual(attrs, f' class="{expected.strip()}"' if expected else "")
+
+    def test_picker_filters_with_css_only_and_no_script(self) -> None:
+        for rel, raw in self.pages.items():
+            with self.subTest(page=rel):
+                self.assertNotIn("<script", raw.lower())
+                self.assertNotIn("onclick", raw.lower())
+                self.assertNotIn("<form", raw.lower())
+        for key, _ in load_builder().TOPICS:
+            with self.subTest(topic=key):
+                self.assertIn(f".picker:has(#topic-{key}:checked)~.sites>li:not(.t-{key})", self.css)
+        # Radios stay keyboard reachable: clipped, not display:none.
+        rule = re.search(r"\.topics input\{([^}]*)\}", self.css)
+        self.assertIsNotNone(rule)
+        self.assertNotIn("display:none", rule.group(1))
+        self.assertIn(".topics input:focus-visible+label{outline", self.css)
+
+    def test_counter_note_only_where_counter_loads_and_links_privacy_anchor(self) -> None:
+        note = (
+            '<p class="gc-note">No cookies. We count visits with '
+            '<a href="/privacy/#visitor-counter">GoatCounter</a>.</p>'
+        )
+        self.assertEqual(self.pages["index.html"].count(note), 1)
+        self.assertIn("goatcounter.com/count?p=/watch/", self.pages["index.html"])
+        for rel in ("privacy/index.html", "404.html"):
+            with self.subTest(page=rel):
+                self.assertNotIn("gc-note", self.pages[rel])
+        privacy = self.pages["privacy/index.html"]
+        self.assertEqual(privacy.count('<h2 id="visitor-counter">Traffic counter</h2>'), 1)
+        vis = visible_text(privacy)
+        for snippet in (
+            "In plain words",
+            "This site doesn't use cookies, but it uses GoatCounter to count visits.",
+            "in memory for up to 8 hours",
+            "Your IP address and full browser details are not saved.",
+            "doesn't record the site you came from or your screen size",
+            "shares no information with third parties",
+            "Finland and Germany",
+            "needs a setting in the GoatCounter account, which is off unless it is turned on",
+        ):
+            with self.subTest(snippet=snippet):
+                self.assertIn(snippet, vis)
+
+
 TRANSIENT_PATTERNS = (
     # Calendar dates: "7 December 2026", "December 2026", "Dec 2026", "2026-12-07".
     r"(?i)\b(jan(uary)?|feb(ruary)?|mar(ch)?|apr(il)?|may|june?|july?|aug(ust)?|"
