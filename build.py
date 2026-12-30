@@ -7,7 +7,9 @@ from __future__ import annotations
 
 import html
 import json
+import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
 SITE = "https://watch.grokforum.site"
@@ -36,6 +38,27 @@ def gc_pixel(path: str) -> str:
     )
 
 
+# Topic picker on the home page. Topics follow each listed site's description.
+# A topic is offered only when at least one listed site has it.
+TOPICS = (
+    ("money", "Money and tenders"),
+    ("crime", "Crime and police"),
+    ("politics", "Politics and government"),
+    ("media", "Media"),
+    ("foreign", "Foreign affairs"),
+    ("law", "Law"),
+)
+SITE_TOPICS = {
+    "crimewatch": ("crime",),
+    "dircowatch": ("foreign",),
+    "lawwatch": ("law",),
+    "publicfunds": ("money",),
+    "mediawatch": ("media",),
+    "politicianwatch": ("politics",),
+    "tenderwatch": ("money",),
+}
+
+
 def esc(s: str) -> str:
     return html.escape(s, quote=True)
 
@@ -43,10 +66,10 @@ def esc(s: str) -> str:
 def methodology_entries(sites: list[dict]) -> list[tuple[str, str]]:
     """Return (name, url) for sites that have a checked methodology page."""
     out: list[tuple[str, str]] = []
-    for s in sites:
-        url = (s.get("methodology_url") or "").strip()
+    for site in sites:
+        url = (site.get("methodology_url") or "").strip()
         if url:
-            out.append((s["name"], url))
+            out.append((site["name"], url))
     return out
 
 
@@ -57,7 +80,7 @@ def footer(sites: list[dict], path: str = "/") -> str:
         links = " · ".join(
             f'<a href="{esc(url)}">{esc(name)}</a>' for name, url in methods
         )
-        method_html = f' Published methodology: {links}.'
+        method_html = f" Published methodology: {links}."
     notice = (
         '<p class="eoe-notice">'
         '<abbr title="Errors and omissions excepted">E&amp;OE</abbr>. '
@@ -68,15 +91,46 @@ def footer(sites: list[dict], path: str = "/") -> str:
         f"{method_html}</p>"
     )
     counter_html = f"{gc_pixel(path)}\n"
+    # The note goes on every page, because every page loads the counter image.
+    gc_note = (
+        '<p class="gc-note">No cookies. We count visits with '
+        '<a href="/privacy/#visitor-counter">GoatCounter</a>.</p>\n'
+    )
     return (
-        "<footer><p>GrokForum watch directory (draft) · "
+        "<footer>\n"
+        '<p>GrokForum watch directory (draft) · '
         '<a href="/">Home</a> · '
         '<a href="/privacy/">Privacy</a> · '
-        "Part of grokforum.site</p>"
-        "<p>Software: AGPL-3.0. Data and text: CC BY-SA 4.0.</p>"
-        f"{notice}"
+        "Part of grokforum.site</p>\n"
+        "<p>Software: AGPL-3.0. Data and text: CC BY-SA 4.0.</p>\n"
+        f"{notice}\n"
+        f"{gc_note}"
         f"{counter_html}</footer>"
     )
+
+
+ANCHOR = re.compile(r"<a\b(?:[^>\"']|\"[^\"]*\"|'[^']*')*>", re.I)
+HREF = re.compile(r"""\shref\s*=\s*(?:"([^"]*)"|'([^']*)')""", re.I)
+
+
+def link_external_new_tab(document: str) -> str:
+    """Open links to other websites in a new tab; leave other links unchanged."""
+    def replace(match: re.Match) -> str:
+        tag = match.group(0)
+        href = HREF.search(tag)
+        if not href:
+            return tag
+        url = html.unescape(href.group(1) if href.group(1) is not None else href.group(2))
+        parts = urlsplit(url.strip())
+        scheme = parts.scheme.lower()
+        if not (scheme in ("http", "https") or (not scheme and url.strip().startswith("//"))):
+            return tag
+        if (parts.hostname or "").lower() == "watch.grokforum.site":
+            return re.sub(r"""\s(?:target|rel)\s*=\s*(?:"[^"]*"|'[^']*')""", "", tag, flags=re.I)
+        tag = re.sub(r"""\s(?:target|rel)\s*=\s*(?:"[^"]*"|'[^']*')""", "", tag, flags=re.I)
+        return tag[:-1] + ' target="_blank" rel="noopener noreferrer">'
+
+    return ANCHOR.sub(replace, document)
 
 
 def head(title: str, path: str, description: str) -> str:
@@ -108,7 +162,7 @@ def page(
     body: str,
     sites: list[dict],
 ) -> str:
-    return (
+    return link_external_new_tab(
         head(title, path, description)
         + f'<main id="main">\n{body}\n</main>\n'
         + footer(sites, path=path)
@@ -142,25 +196,87 @@ def method_link(site: dict) -> str:
     return f'<p class="method"><a href="{esc(url)}">Methodology</a></p>\n'
 
 
+# One short line per tile, taken from each site's description. At most
+# SUMMARY_MAX_WORDS words. The full description stays inside the tile's "More".
+SUMMARY_MAX_WORDS = 12
+SITE_SUMMARIES = {
+    "crimewatch": "Daily crime-news editions and official SAPS crime statistics for South Africa.",
+    "dircowatch": "South Africa's Department of International Relations and Cooperation (DIRCO) as an institution.",
+    "lawwatch": "South African statutes and the state powers they grant.",
+    "publicfunds": "Official open data on South African public money.",
+    "mediawatch": "Media bias for or against named public actors in South African publications.",
+    "politicianwatch": "Elected municipal councillors in Johannesburg and Cape Town, and metropolitan coalitions.",
+    "tenderwatch": "Public tender awards from National Treasury eTenders and municipal registers.",
+    "watch-directory": "A directory of the seven watch sites and their public repositories.",
+}
+
+
+def tile_summary(site: dict) -> str:
+    summary = SITE_SUMMARIES.get(site["id"], "").strip()
+    if not summary:
+        raise ValueError(f"no tile summary for {site['id']}")
+    if len(summary.split()) > SUMMARY_MAX_WORDS:
+        raise ValueError(f"tile summary for {site['id']} is longer than {SUMMARY_MAX_WORDS} words")
+    return summary
+
+
+def render_picker(sites: list[dict]) -> str:
+    """Topic picker built from radio buttons and CSS only (no JavaScript).
+
+    Without CSS support for :has(), or with styles off, every card stays visible.
+    """
+    listed = {s["id"] for s in sites}
+    offered = [
+        (key, label)
+        for key, label in TOPICS
+        if any(key in SITE_TOPICS.get(i, ()) for i in listed)
+    ]
+    if not offered:
+        return ""
+    lines = [
+        '<fieldset class="picker">',
+        '<legend class="picker-label">What do you want to watch?</legend>',
+        '<div class="topics">',
+        '<input type="radio" name="topic" id="topic-all" checked>',
+        '<label for="topic-all">All sites</label>',
+    ]
+    for key, label in offered:
+        lines.append(f'<input type="radio" name="topic" id="topic-{key}">')
+        lines.append(f'<label for="topic-{key}">{esc(label)}</label>')
+    lines += ["</div>", "</fieldset>"]
+    return "\n".join(lines) + "\n"
+
+
 def render_index(sites: list[dict], intro: str) -> str:
     items = []
     for s in sites:
         method = method_link(s)
-        items.append(
-            "  <li>\n"
-            f'    <h2><a href="{esc(s["url"])}">{esc(s["name"])}</a> '
-            f'<span class="badge">{esc(s["status"])}</span></h2>\n'
+        topics = SITE_TOPICS.get(s["id"], ())
+        li_attr = f' class="{" ".join("t-" + t for t in topics)}"' if topics else ""
+        more = (
             f'    <p class="site-url">{esc(s["url"])}</p>\n'
             f'    <p>{esc(s["description"])}</p>\n'
             f'    {repo_links(s.get("repos") or [])}'
             + (f'    {related_links(s.get("related_pages") or [])}' if s.get("related_pages") else "")
             + (f"    {method}" if method else "")
-            + "  </li>"
         )
+        items.append(
+            f"  <li{li_attr}>\n"
+            f'    <h2><a href="{esc(s["url"])}">{esc(s["name"])}</a></h2>\n'
+            f'    <p class="tile-status"><span class="badge">{esc(s["status"])}</span></p>\n'
+            f'    <p class="tile-summary">{esc(tile_summary(s))}</p>\n'
+            '    <details class="more">\n'
+            f'    <summary>More<span class="vh"> about {esc(s["name"])}</span></summary>\n'
+            f"{more}"
+            "    </details>\n"
+            "  </li>"
+        )
+    picker = render_picker(sites)
     body = f"""<!-- generated by build.py from sites.json; do not edit the list by hand -->
 <h1>GrokForum watch directory</h1>
 <p class="lede">{esc(intro)}</p>
-<ul class="sites">
+{picker}
+<ul class="sites tiles">
 {chr(10).join(items)}
 </ul>
 """
@@ -214,6 +330,11 @@ def render_privacy(sites: list[dict]) -> str:
 
 <h3>Visitor counter on this site</h3>
 <p>This site uses the GoatCounter visitor counter on every page. No view count is shown on the pages.</p>
+<h4 id="visitor-counter">In plain words</h4>
+
+<p>This site doesn't use cookies, but it uses GoatCounter to count visits. When you open a page, your browser loads a tiny image from GoatCounter, and GoatCounter counts that visit. To tell a new visit from a repeat visit, GoatCounter keeps your IP address and browser details in memory for up to 8 hours and links them to a random UUID. Your IP address and full browser details are not saved. What is kept are daily or hourly totals: which pages were visited, which sites visitors came from, and which browsers, systems, countries, languages and screen widths were used. These totals are stored separately, so they can't be joined to follow one person, unless individual pageview collection is switched on, which is off by default. The image used on this site doesn't record the site you came from or your screen size. GoatCounter says it shares no information with third parties, and its data is stored on servers in Finland and Germany.</p>
+
+<p>Showing a page's view count on the page itself needs a setting in the GoatCounter account, which is off unless it is turned on.</p>
 
 <h3>How long information stays</h3>
 <p>Each build replaces the published pages. Earlier versions stay in the site's public repository history. E-mail sent to <a href="mailto:privacy@grokforum.site">privacy@grokforum.site</a> is kept in that mailbox while the request is handled.</p>
@@ -294,7 +415,7 @@ SITE_DATASETS = {
         "datasets": [
             {
                 "id": "mediawatch_manifest_v1",
-                "title": "MediaWatch SA Pilot Manifest (v1)",
+                "title": "MediaWatch SA Manifest (v1)",
                 "json_url": "https://mediawatch.grokforum.site/manifest.json",
                 "csv_url": None,
                 "schema_url": None,

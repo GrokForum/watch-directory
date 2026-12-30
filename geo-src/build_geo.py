@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build and validate the shared South African geography key tables (RFC-WD-004).
+"""Build and validate the shared South African geography key tables.
 
 Stdlib-only Python. Fetches National Treasury Municipal Money municipalities cube
 (or reads a local JSON snapshot passed with --input) and writes deterministic
@@ -135,7 +135,7 @@ def validate_municipalities(rows: list[dict]) -> None:
         if r["area_km2"] is not None and r["area_km2"] <= 0:
             raise ValueError(f"area_km2 must be null or > 0 for {r['mdb_code']}")
 
-        # Hierarchy consistency (RFC-WD-004).
+        # Hierarchy consistency.
         cat = r["category"]
         if cat == "A":
             if r["cat_a_code"] != r["mdb_code"] or r["cat_b_code"] is not None or r["cat_c_code"] is not None:
@@ -155,7 +155,7 @@ def build_municipalities_schema() -> dict:
     return {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "$id": "https://watch.grokforum.site/data/v1/geo/sa_geo_municipalities.schema.json",
-        "title": "South Africa Municipalities Reference Table (RFC-WD-004)",
+        "title": "South Africa Municipalities Reference Table",
         "type": "array",
         "minItems": 1,
         "items": {
@@ -186,7 +186,7 @@ def build_saps_crosswalk_schema() -> dict:
     return {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "$id": "https://watch.grokforum.site/data/v1/geo/sa_geo_saps_crosswalk.schema.json",
-        "title": "SAPS Police Station to MDB Municipality Crosswalk Schema (RFC-WD-004)",
+        "title": "SAPS Police Station to MDB Municipality Crosswalk Schema",
         "description": "Canonical schema contract for mapping SAPS police stations to (mdb_code, mdb_vintage). Unmapped stations stay in the table with primary_mdb_code = null.",
         "type": "array",
         "items": {

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://watch.grokforum.site/data/v1/geo/sa_geo_municipalities.schema.json",
-  "title": "South Africa Municipalities Reference Table (RFC-WD-004)",
+  "title": "South Africa Municipalities Reference Table",
   "type": "array",
   "minItems": 1,
   "items": {
