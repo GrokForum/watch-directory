@@ -32,14 +32,14 @@ body{color:#e6edf3;background:#0f161d}main{background:#16202a}a{color:#8cc4ff}fo
 .picker-label{font-size:1.15rem;font-weight:650;margin:0 0 .5rem}
 .topics{display:flex;flex-wrap:wrap;gap:.45rem}
 .topics input{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.topics label{display:inline-block;padding:.32rem .85rem;border:1px solid #b9c4d0;border-radius:1.2rem;background:#f4f7fa;color:#1d2b3a;cursor:pointer;font-size:.95rem;line-height:1.4}
+.topics label{display:inline-block;padding:.32rem .85rem;border:1px solid #566370;border-radius:1.2rem;background:#f4f7fa;color:#1d2b3a;cursor:pointer;font-size:.95rem;line-height:1.4}
 .topics label:hover{border-color:#0b4f8a}
 .topics input:checked+label{background:#0b4f8a;border-color:#0b4f8a;color:#fff;font-weight:650}
 .topics input:focus-visible+label{outline:3px solid #1b5fd1;outline-offset:2px}
 .picker:has(#topic-money:checked)~.sites>li:not(.t-money),.picker:has(#topic-crime:checked)~.sites>li:not(.t-crime),.picker:has(#topic-politics:checked)~.sites>li:not(.t-politics),.picker:has(#topic-media:checked)~.sites>li:not(.t-media),.picker:has(#topic-foreign:checked)~.sites>li:not(.t-foreign),.picker:has(#topic-law:checked)~.sites>li:not(.t-law){display:none}
 .gc-note{margin:.55rem 0 0}
 @media (prefers-color-scheme:dark){
-.topics label{background:#1d2a36;border-color:#3a4a5a;color:#e6edf3}
+.topics label{background:#1d2a36;border-color:#9aa7b4;color:#e6edf3}
 .topics label:hover{border-color:#8cc4ff}
 .topics input:checked+label{background:#8cc4ff;border-color:#8cc4ff;color:#0f161d}
 }

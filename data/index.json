@@ -145,7 +145,7 @@
       "datasets": [
         {
           "id": "mediawatch_manifest_v1",
-          "title": "MediaWatch SA Pilot Manifest (v1)",
+          "title": "MediaWatch SA Manifest (v1)",
           "json_url": "https://mediawatch.grokforum.site/manifest.json",
           "csv_url": null,
           "schema_url": null,

@@ -130,14 +130,6 @@ def link_external_new_tab(document: str) -> str:
         tag = re.sub(r"""\s(?:target|rel)\s*=\s*(?:"[^"]*"|'[^']*')""", "", tag, flags=re.I)
         return tag[:-1] + ' target="_blank" rel="noopener noreferrer">'
 
-    shared = (
-        SHARED_PRIVACY_PATH.read_text(encoding="utf-8")
-        if SHARED_PRIVACY_PATH.exists()
-        else ""
-    )
-    if shared and shared in document:
-        before, _, after = document.partition(shared)
-        return ANCHOR.sub(replace, before) + shared + ANCHOR.sub(replace, after)
     return ANCHOR.sub(replace, document)
 
 
@@ -340,7 +332,7 @@ def render_privacy(sites: list[dict]) -> str:
 <p>This site uses the GoatCounter visitor counter on every page. No view count is shown on the pages.</p>
 <h4 id="visitor-counter">In plain words</h4>
 
-<p>This site doesn't use cookies, but it uses GoatCounter to count visits. When you open a page, your browser loads a tiny image from GoatCounter, and GoatCounter counts that visit. To tell a new visit from a repeat visit, GoatCounter keeps your IP address and browser details in memory for up to 8 hours and links them to a random code. Your IP address and full browser details are not saved. What is kept are daily or hourly totals: which pages were visited, which sites visitors came from, and which browsers, systems, countries, languages and screen widths were used. These totals are stored separately, so they can't be joined to follow one person, unless individual pageview collection is switched on, which is off by default. The image used on this site doesn't record the site you came from or your screen size. GoatCounter says it shares no information with third parties, and its data is stored on servers in Finland and Germany.</p>
+<p>This site doesn't use cookies, but it uses GoatCounter to count visits. When you open a page, your browser loads a tiny image from GoatCounter, and GoatCounter counts that visit. To tell a new visit from a repeat visit, GoatCounter keeps your IP address and browser details in memory for up to 8 hours and links them to a random UUID. Your IP address and full browser details are not saved. What is kept are daily or hourly totals: which pages were visited, which sites visitors came from, and which browsers, systems, countries, languages and screen widths were used. These totals are stored separately, so they can't be joined to follow one person, unless individual pageview collection is switched on, which is off by default. The image used on this site doesn't record the site you came from or your screen size. GoatCounter says it shares no information with third parties, and its data is stored on servers in Finland and Germany.</p>
 
 <p>Showing a page's view count on the page itself needs a setting in the GoatCounter account, which is off unless it is turned on.</p>
 
@@ -423,7 +415,7 @@ SITE_DATASETS = {
         "datasets": [
             {
                 "id": "mediawatch_manifest_v1",
-                "title": "MediaWatch SA Pilot Manifest (v1)",
+                "title": "MediaWatch SA Manifest (v1)",
                 "json_url": "https://mediawatch.grokforum.site/manifest.json",
                 "csv_url": None,
                 "schema_url": None,

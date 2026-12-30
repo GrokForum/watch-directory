@@ -205,6 +205,18 @@ class SitePages(unittest.TestCase):
             "53ed3da8555d18ea0f6153fb1f8546fcf74399561517f2995045c2c502a0896b",
         )
         shared_text = shared_bytes.decode("utf-8")
+        # Rendering adds only new-tab attributes to the four external links.
+        for href in (
+            "https://inforegulator.org.za/",
+            "https://www.goatcounter.com/",
+            "https://www.goatcounter.com/help/privacy",
+            "https://www.goatcounter.com/help/pixel",
+        ):
+            original = f'<a href="{href}" rel="noopener noreferrer">'
+            self.assertEqual(shared_text.count(original), 1)
+            shared_text = shared_text.replace(
+                original, f'<a href="{href}" target="_blank" rel="noopener noreferrer">'
+            )
         privacy = self.pages[ROOT / "privacy" / "index.html"]
         self.assertEqual(privacy.count(shared_text), 1)
         self.assertIn('<section id="about-this-site">', privacy)
@@ -323,7 +335,7 @@ class TopicPickerAndCounterNote(unittest.TestCase):
             "Your IP address and full browser details are not saved.",
             "doesn't record the site you came from or your screen size",
             "When you open a page, your browser loads a tiny image",
-            "links them to a random code",
+            "links them to a random UUID",
             "unless individual pageview collection is switched on, which is off by default",
             "shares no information with third parties",
             "Finland and Germany",
@@ -390,16 +402,8 @@ class SharedFooterAndLinks(unittest.TestCase):
             self.assertTrue(links)
             external = 0
             internal = 0
-            shared = (ROOT / "shared" / "watch-privacy-shared-section.html").read_text(encoding="utf-8")
-            shared_hrefs = {
-                htmlmod.unescape(h) for h in re.findall(r'<a href="([^"]+)"', shared)
-            }
             for link in links:
                 href = link.get("href") or ""
-                if path == ROOT / "privacy" / "index.html" and href in shared_hrefs and "target" not in link:
-                    # Links inside the shared privacy section stay exactly as pinned.
-                    self.assertIn(f'<a href="{href}"', shared)
-                    continue
                 parts = urlsplit(href)
                 is_external = (
                     parts.scheme.lower() in ("http", "https")
@@ -641,6 +645,87 @@ class TileGridAndGuards(unittest.TestCase):
 
     def test_index_does_not_say_pilot(self) -> None:
         self.assertNotRegex(visible_text(self.index), r"(?i)\bpilot\b")
+        for path in sorted((ROOT / "data").rglob("*")):
+            if path.is_file() and path.suffix in (".json", ".csv"):
+                text = path.read_text(encoding="utf-8")
+                with self.subTest(data=str(path.relative_to(ROOT))):
+                    self.assertNotRegex(text, r"(?i)\bpilot\b")
+                    self.assertNotIn("RFC-WD-004", text)
+
+    def test_every_tile_shows_when_no_topic_is_selected(self) -> None:
+        tiles = self.tiles()
+        self.assertGreater(len(tiles), 0)
+        for attrs, _ in tiles:
+            self.assertNotIn("hidden", attrs)
+            self.assertNotIn("style", attrs)
+        hiding = [
+            part.strip()
+            for sel, body in css_rules(self.css)
+            if re.search(r"(display\s*:\s*none|visibility\s*:\s*hidden|content-visibility\s*:\s*hidden)", body)
+            for part in sel.split(",")
+            if ".sites" in part
+        ]
+        expected = [
+            f".picker:has(#topic-{key}:checked)~.sites>li:not(.t-{key})"
+            for key, _ in self.build.TOPICS
+        ]
+        # With no topic selected, or with "All sites", none of these rules applies.
+        self.assertEqual(hiding, expected)
+
+    def test_topic_buttons_have_accessible_contrast(self) -> None:
+        def contrast(a: str, b: str) -> float:
+            def luminance(colour: str) -> float:
+                colour = colour.lstrip("#")
+                if len(colour) == 3:
+                    colour = "".join(c * 2 for c in colour)
+                channels = [int(colour[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+                linear = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+                return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+            high, low = sorted((luminance(a), luminance(b)), reverse=True)
+            return (high + 0.05) / (low + 0.05)
+
+        def rule(css: str, selector: str) -> str:
+            found = [body for sel, body in css_rules(css) if sel == selector]
+            self.assertTrue(found, f"missing style: {selector}")
+            return found[0]
+
+        def prop(body: str, name: str) -> str:
+            m = re.search(r"(?:^|;)" + re.escape(name) + r":(?:1px solid )?(#[0-9a-fA-F]{3,6})(?:;|$)", body)
+            self.assertIsNotNone(m, f"missing colour: {name} in {body}")
+            return m.group(1)
+
+        light = self.css
+
+        def dark_rule(selector: str) -> str:
+            found = [body for sel, body in css_rules(self.css) if sel == selector]
+            self.assertGreaterEqual(len(found), 2, f"missing dark style: {selector}")
+            return found[-1]
+
+        base = rule(light, ".topics label")
+        cases = {
+            "light": (
+                prop(rule(light, "main"), "background"),
+                prop(base, "border"),
+                prop(base, "background"),
+                prop(base, "color"),
+                rule(light, ".topics input:checked+label"),
+            ),
+        }
+        db = dark_rule(".topics label")
+        cases["dark"] = (
+            prop(dark_rule("main"), "background"),
+            prop(db, "border-color"),
+            prop(db, "background"),
+            prop(db, "color"),
+            dark_rule(".topics input:checked+label"),
+        )
+        for mode, (page, border, background, text, selected) in cases.items():
+            with self.subTest(mode=mode):
+                self.assertGreaterEqual(contrast(border, page), 3)
+                self.assertGreaterEqual(contrast(border, background), 3)
+                self.assertGreaterEqual(contrast(text, background), 4.5)
+                self.assertGreaterEqual(contrast(prop(selected, "border-color"), page), 3)
+                self.assertGreaterEqual(contrast(prop(selected, "color"), prop(selected, "background")), 4.5)
 
 
 if __name__ == "__main__":

@@ -12,11 +12,12 @@ The directory lists every watch site in one long list, and each entry shows a fu
 
 ## Files changed
 
-- `build.py`: adds the topic list, the site-to-topic map and the tile summaries; renders the picker and the tiles on the home page; restores the directory footer; adds the footer note on every page, because every page loads the counter image; adds the plain-words explanation, with the anchor `visitor-counter`, to the "About this site" section of `/privacy/`; opens links to other websites in a new tab, except inside the shared privacy section, which stays byte for byte.
+- `build.py`: adds the topic list, the site-to-topic map and the tile summaries; renders the picker and the tiles on the home page; restores the directory footer; adds the footer note on every page, because every page loads the counter image; adds the plain-words explanation, with the anchor `visitor-counter`, to the "About this site" section of `/privacy/`; opens links to other websites in a new tab, including the four external links in the shared privacy section; names the MediaWatch dataset catalogue entry "MediaWatch SA Manifest (v1)".
 - `index.html`, `privacy/index.html`, `404.html`: rebuilt with `python3 build.py`. All three change: the home page gains the picker and tiles, and all three get the directory footer, the footer note and new-tab links.
-- `assets/site.css`: styles the picker and the tiles, sets a dark-mode focus outline, and drops the unused style for the removed view-count badge.
+- `assets/site.css`: styles the picker and the tiles, sets a dark-mode focus outline and topic-button borders with at least 3:1 contrast in light and dark modes, and drops the unused style for the removed view-count badge.
 - `data/v1/geo/sa_geo_municipalities.schema.json`, `data/v1/geo/sa_geo_saps_crosswalk.schema.json`: drop a change identifier from the schema titles. `data/v1/geo/manifest.json` and `data/v1/geo/checksums.sha256` record the new sizes and checksums. `geo-src/build_geo.py`, which writes these files, matches.
 - `tests/test_site.py`: checks for the picker, the topic classes, the CSS-only filter, the tiles, the footer, the footer note, the privacy anchor and text, and guards listed below.
+- `data/index.json`: rebuilt catalogue with the MediaWatch dataset title "MediaWatch SA Manifest (v1)".
 - `README.md`, `changes/RFC-WD-021.md`, `STATUS.md`: description and change record.
 
 ## Topic picker
@@ -50,21 +51,22 @@ The directory lists every watch site in one long list, and each entry shows a fu
 - Every page uses the directory footer: "GrokForum watch directory (draft) · Home · Privacy · Part of grokforum.site", the licence line, and the E&OE notice "Findings on the Watch sites are subject to the source data, and each site publishes its methodology", followed by the methodology link of each listed site. Compared with the shared footer, the only omission is the directory's own `/method/` page, because the directory has none.
 - The visitor-counter note follows the footer lines on every page.
 - Links to other websites open in a new tab with `target="_blank" rel="noopener noreferrer"`. Links within the directory, including absolute links to `watch.grokforum.site`, carry no `target` and no `rel`. E-mail links are unchanged.
-- The shared privacy section on `/privacy/` is kept byte for byte, so its links keep the attributes in the pinned text.
+- The stored shared privacy file is kept byte for byte. When `/privacy/` is rendered, its four external links gain `target="_blank"` and keep `rel="noopener noreferrer"`; no other part of that section changes.
 
 ## Plain-words visitor counter text
 
 - The plain-words text is placed in "About this site", under "Visitor counter on this site". It says "When you open a page", because every page loads the counter.
-- It says GoatCounter links the in-memory details to a random code, and that the stored totals can't be joined to follow one person unless individual pageview collection is switched on, which is off by default. It makes no statement about the current account setting.
+- It says GoatCounter links the in-memory details to a random UUID, and that the stored totals can't be joined to follow one person unless individual pageview collection is switched on, which is off by default. It makes no statement about the current account setting.
 
 ## Checks
 
 - The tests fail if the view-count badge returns, if tiles are hidden by default, if the "All sites" label is removed, if an inline event handler or script is added, if the tile grid is missing, or if a tile's short line is longer than 12 words.
+- Further tests check that every tile is shown when no topic is selected, that topic buttons have sufficient contrast in light and dark modes, and that published data contains no change identifier or the former wording.
 - Other checks cover the shared privacy section hash and single appearance, one counter pixel per page, the footer, internal and external links, draft and noindex settings, and the schema titles.
 
 ## What stays
 
-`sites.json`, `llms.txt`, `sitemap.xml`, `CNAME`, `robots.txt`, `_config.yml`, the Content-Security-Policy, `noindex, nofollow`, the DRAFT banner, the shared privacy section, the counter pixel on every page, and `privacy@grokforum.site` are unchanged.
+`sites.json`, `llms.txt`, `sitemap.xml`, `CNAME`, `robots.txt`, `_config.yml`, the Content-Security-Policy, `noindex, nofollow`, the DRAFT banner, the stored shared privacy file and its text, the counter pixel on every page, and `privacy@grokforum.site` are unchanged.
 
 ## Rollback
 
