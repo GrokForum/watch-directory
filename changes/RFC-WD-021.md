@@ -12,7 +12,7 @@ The directory lists every watch site in one long list. This change adds a "What 
 ## Files changed
 
 - `build.py`: adds the topic list and the site-to-topic map, renders the picker and topic classes on the home page, adds the footer note on pages that load the counter image, gives the privacy "Traffic counter" heading the anchor `visitor-counter`, and adds an "In plain words" explanation under it.
-- `assets/site.css`: styles the picker as soft chips, shows a focus outline on the chosen chip, and hides cards that do not match the chosen topic.
+- `index.html`, `privacy/index.html`, `404.html`: rebuilt with `python3 build.py`.
 - `index.html`, `privacy/index.html`: rebuilt with `python3 build.py`. `404.html` is unchanged.
 - `tests/test_site.py`: adds checks for the picker, the topic classes, the CSS-only filter, the footer note and the privacy anchor and text.
 - `changes/RFC-WD-021.md`, `STATUS.md`: change record.
@@ -24,6 +24,13 @@ The directory lists every watch site in one long list. This change adds a "What 
 - The radio buttons are visually clipped, not removed, so they stay in the tab order. Arrow keys move between topics, and the focused chip shows a 3px outline. The group is exposed to assistive technology with the name "What do you want to watch?".
 - Topics follow each listed site's description: Money and tenders: PublicFunds SA, TenderWatch SA. Crime and police: CrimeWatch SA. Politics and government: PoliticianWatch SA. Media: MediaWatch SA. Foreign affairs: DIRCO Watch SA. Law: LawWatch SA. No site is added or removed. The Watch directory card has no topic and shows only under "All sites".
 - The footer note appears only on the home page, because on `main` only the home page loads the counter image.
+
+## Shared footer and links to other websites
+
+- Every generated page uses the shared Watch network footer: site context with a link to the privacy notice, the Watch network link, both software and content licences, and the E&OE notice with the contact address. The directory omits only the references to `/method/`, because it has no such page. Each listed site's methodology remains linked from its card on the home page.
+- The visitor-counter note follows these four lines on pages that load the counter image.
+- Every link to another website opens in a new tab with `target="_blank" rel="noopener noreferrer"`. Links within the directory and e-mail links are unchanged.
+- `README.md` now describes the methodology link as appearing on the site's card.
 
 ## What stays
 

@@ -7,7 +7,9 @@ from __future__ import annotations
 
 import html
 import json
+import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
 SITE = "https://watch.grokforum.site"
@@ -56,32 +58,14 @@ def esc(s: str) -> str:
     return html.escape(s, quote=True)
 
 
-def methodology_entries(sites: list[dict]) -> list[tuple[str, str]]:
-    """Return (name, url) for sites that have a checked methodology page."""
-    out: list[tuple[str, str]] = []
-    for s in sites:
-        url = (s.get("methodology_url") or "").strip()
-        if url:
-            out.append((s["name"], url))
-    return out
-
-
 def footer(sites: list[dict], *, counter: bool = False) -> str:
-    methods = methodology_entries(sites)
-    method_html = ""
-    if methods:
-        links = " · ".join(
-            f'<a href="{esc(url)}">{esc(name)}</a>' for name, url in methods
-        )
-        method_html = f' Published methodology: {links}.'
+    # Shared Watch network footer. The directory has no /method/ page,
+    # so only the references to that page are omitted.
     notice = (
-        '<p class="eoe-notice">'
-        '<abbr title="Errors and omissions excepted">E&amp;OE</abbr>. '
-        "Findings on the Watch sites are subject to the source data, "
-        "and each site publishes its methodology. Report errors to "
+        '<p><abbr title="Errors and omissions excepted">E&amp;OE</abbr>. '
+        "Findings are subject to the source data. Report errors to "
         f'<a href="mailto:{esc(CONTACT_EMAIL)}">{esc(CONTACT_EMAIL)}</a>'
-        "; confirmed errors will be retracted."
-        f"{method_html}</p>"
+        "; confirmed errors will be retracted.</p>"
     )
     counter_html = f"{GC_PIXEL}\n{GC_BADGE}\n" if counter else ""
     # The note goes only on pages that load the counter image.
@@ -92,15 +76,40 @@ def footer(sites: list[dict], *, counter: bool = False) -> str:
         else ""
     )
     return (
-        "<footer><p>GrokForum watch directory (draft) · "
-        '<a href="/">Home</a> · '
-        '<a href="/privacy/">Privacy</a> · '
-        "Part of grokforum.site</p>"
-        "<p>Software: AGPL-3.0. Data and text: CC BY-SA 4.0.</p>"
-        f"{notice}"
+        "<footer>\n"
+        '<p>GrokForum watch directory: a list of the Watch sites. '
+        '<a href="/privacy/">Privacy notice</a>.</p>\n'
+        f'<p><a href="{SITE}/" rel="noopener noreferrer">'
+        "Part of the Watch network — watch.grokforum.site</a></p>\n"
+        "<p>Software: AGPL-3.0. Data and text: CC BY-SA 4.0.</p>\n"
+        f"{notice}\n"
         f"{gc_note}"
         f"{counter_html}</footer>"
     )
+
+
+ANCHOR = re.compile(r"<a\b(?:[^>\"']|\"[^\"]*\"|'[^']*')*>", re.I)
+HREF = re.compile(r"""\shref\s*=\s*(?:"([^"]*)"|'([^']*)')""", re.I)
+
+
+def link_external_new_tab(document: str) -> str:
+    """Open links to other websites in a new tab; leave other links unchanged."""
+    def replace(match: re.Match) -> str:
+        tag = match.group(0)
+        href = HREF.search(tag)
+        if not href:
+            return tag
+        url = html.unescape(href.group(1) if href.group(1) is not None else href.group(2))
+        parts = urlsplit(url.strip())
+        scheme = parts.scheme.lower()
+        if not (scheme in ("http", "https") or (not scheme and url.strip().startswith("//"))):
+            return tag
+        if (parts.hostname or "").lower() == "watch.grokforum.site":
+            return tag
+        tag = re.sub(r"""\s(?:target|rel)\s*=\s*(?:"[^"]*"|'[^']*')""", "", tag, flags=re.I)
+        return tag[:-1] + ' target="_blank" rel="noopener noreferrer">'
+
+    return ANCHOR.sub(replace, document)
 
 
 def head(title: str, path: str, description: str) -> str:
@@ -134,7 +143,7 @@ def page(
     *,
     counter: bool = False,
 ) -> str:
-    return (
+    return link_external_new_tab(
         head(title, path, description)
         + f'<main id="main">\n{body}\n</main>\n'
         + footer(sites, counter=counter)

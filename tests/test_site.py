@@ -8,13 +8,14 @@ import tempfile
 import unittest
 from pathlib import Path
 import importlib.util
+from html.parser import HTMLParser
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = (ROOT / "index.html", ROOT / "404.html", ROOT / "privacy" / "index.html")
 NOTICE_SNIPPETS = (
     "E&OE",
-    "Findings on the Watch sites are subject to the source data",
-    "each site publishes its methodology",
+    "Findings are subject to the source data",
     "privacy@grokforum.site",
     "confirmed errors will be retracted",
 )
@@ -90,10 +91,12 @@ class SitePages(unittest.TestCase):
             self.assertIn('<abbr title="Errors and omissions excepted">E&amp;OE</abbr>', raw)
 
     def test_every_page_has_checked_methodology_links(self) -> None:
+        # Methodology links appear on the home-page cards.
+        raw = self.pages[ROOT / "index.html"]
+        for site_id, url in CHECKED_METHOD_URLS.items():
+            with self.subTest(page="index.html", site=site_id):
+                self.assertIn(f'href="{url}"', raw)
         for path, raw in self.pages.items():
-            for site_id, url in CHECKED_METHOD_URLS.items():
-                with self.subTest(page=path.name, site=site_id):
-                    self.assertIn(f'href="{url}"', raw)
             # This directory has no methodology page of its own. Match the
             # full host, so "crimewatch.grokforum.site/method" is not a
             # false hit for the directory host.
@@ -104,7 +107,7 @@ class SitePages(unittest.TestCase):
         for site in self.sites:
             url = (site.get("methodology_url") or "").strip()
             if url:
-                self.assertIn(f'<a href="{url}">Methodology</a>', raw)
+                self.assertIn(f'<a href="{url}" target="_blank" rel="noopener noreferrer">Methodology</a>', raw)
             else:
                 # The site card should not grow a methodology href of its own.
                 # Footer links for other sites are fine; this asserts the data file
@@ -198,7 +201,7 @@ class SitePages(unittest.TestCase):
         for path, raw in self.pages.items():
             with self.subTest(page=str(path.relative_to(ROOT))):
                 self.assertIn(meta, raw)
-                self.assertIn('<a href="/privacy/">Privacy</a>', raw)
+                self.assertIn('<a href="/privacy/">Privacy notice</a>', raw)
         vis = visible_text(self.pages[ROOT / "privacy" / "index.html"])
         for snippet in (
             "A traffic counter is used on the home page only",
@@ -338,6 +341,109 @@ class TopicPickerAndCounterNote(unittest.TestCase):
         ):
             with self.subTest(snippet=snippet):
                 self.assertIn(snippet, vis)
+
+class LinkCollector(HTMLParser):
+    def __init__(self, raw: str) -> None:
+        super().__init__()
+        self.links: list[dict] = []
+        self.feed(raw)
+
+    def handle_starttag(self, tag: str, attrs: list) -> None:
+        if tag == "a":
+            self.links.append(dict(attrs))
+
+
+class SharedFooterAndLinks(unittest.TestCase):
+    def test_shared_footer_on_every_page(self) -> None:
+        expected = [
+            '<p>GrokForum watch directory: a list of the Watch sites. '
+            '<a href="/privacy/">Privacy notice</a>.</p>',
+            '<p><a href="https://watch.grokforum.site/" rel="noopener noreferrer">'
+            "Part of the Watch network — watch.grokforum.site</a></p>",
+            "<p>Software: AGPL-3.0. Data and text: CC BY-SA 4.0.</p>",
+            '<p><abbr title="Errors and omissions excepted">E&amp;OE</abbr>. '
+            "Findings are subject to the source data. Report errors to "
+            '<a href="mailto:privacy@grokforum.site">privacy@grokforum.site</a>; '
+            "confirmed errors will be retracted.</p>",
+        ]
+        for path in PAGES:
+            raw = path.read_text(encoding="utf-8")
+            with self.subTest(page=str(path.relative_to(ROOT))):
+                self.assertEqual(raw.count("<footer>"), 1)
+                foot = raw.split("<footer>", 1)[1].split("</footer>", 1)[0]
+                paragraphs = re.findall(r"<p(?: [^>]*)?>[\s\S]*?</p>", foot)
+                self.assertEqual(paragraphs[:4], expected)
+                rest = paragraphs[4:]
+                if path == ROOT / "index.html":
+                    self.assertEqual(len(rest), 1)
+                    self.assertTrue(rest[0].startswith('<p class="gc-note">'))
+                else:
+                    self.assertEqual(rest, [])
+                self.assertNotIn('href="/method/', raw)
+                self.assertNotIn("https://watch.grokforum.site/method", raw)
+
+    def test_external_links_open_in_new_tab_and_internal_links_do_not(self) -> None:
+        for path in PAGES:
+            raw = path.read_text(encoding="utf-8")
+            links = LinkCollector(raw).links
+            self.assertTrue(links)
+            external = 0
+            internal = 0
+            for link in links:
+                href = link.get("href") or ""
+                parts = urlsplit(href)
+                is_external = (
+                    parts.scheme.lower() in ("http", "https")
+                    or (not parts.scheme and href.startswith("//"))
+                ) and parts.hostname != "watch.grokforum.site"
+                with self.subTest(page=str(path.relative_to(ROOT)), href=href):
+                    if is_external:
+                        external += 1
+                        self.assertEqual(link.get("target"), "_blank")
+                        self.assertEqual(link.get("rel"), "noopener noreferrer")
+                    else:
+                        internal += 1
+                        self.assertNotIn("target", link)
+                        if href == "https://watch.grokforum.site/" and "rel" in link:
+                            # Standard network line in the shared footer.
+                            self.assertEqual(link["rel"], "noopener noreferrer")
+                        else:
+                            self.assertNotIn("rel", link)
+            if path != ROOT / "404.html":
+                self.assertGreater(external, 0)
+            self.assertGreater(internal, 0)
+
+    def test_link_builder_distinguishes_external_and_internal_urls(self) -> None:
+        build = load_builder()
+        new_tab = ' target="_blank" rel="noopener noreferrer"'
+        for url in (
+            "https://example.org/?a=1&amp;b=2",
+            "http://example.org/",
+            "//example.org/page",
+            "https://watch.grokforum.site.example.org/",
+            "https://crimewatch.grokforum.site/",
+        ):
+            with self.subTest(url=url):
+                out = build.link_external_new_tab(f'<a href="{url}">x</a>')
+                self.assertEqual(out, f'<a href="{url}"{new_tab}>x</a>')
+                self.assertEqual(build.link_external_new_tab(out), out)
+        for url in (
+            "/",
+            "/privacy/",
+            "/privacy/#visitor-counter",
+            "#main",
+            "assets/site.css",
+            "https://watch.grokforum.site/",
+            "https://WATCH.grokforum.site/privacy/",
+            "mailto:privacy@grokforum.site",
+        ):
+            with self.subTest(url=url):
+                tag = f'<a class="x" href="{url}">x</a>'
+                self.assertEqual(build.link_external_new_tab(tag), tag)
+        duplicate = build.link_external_new_tab(
+            '<a href="https://example.org/" target="_self" rel="opener">x</a>'
+        )
+        self.assertEqual(duplicate, f'<a href="https://example.org/"{new_tab}>x</a>')
 
 
 TRANSIENT_PATTERNS = (
