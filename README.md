@@ -26,8 +26,8 @@ top of the main area marks that file as built from `sites.json`.
 
 Every page carries a DRAFT banner, in the same style as the other draft watch
 sites, and a short E&OE notice with the role contact privacy@grokforum.site.
-A `methodology_url` in `sites.json` is shown on that site's card;
-add one only after a live page has been checked, and never invent a
+A `methodology_url` in `sites.json` is shown under "More" on that site's tile
+and in the footer notice; add one only after a live page has been checked, and never invent a
 path. PublicFunds and PoliticianWatch are a recorded exception: their
 `/method/` pages were linked before those URLs were live, so merge or
 publish only after https://publicfunds.grokforum.site/method/ and

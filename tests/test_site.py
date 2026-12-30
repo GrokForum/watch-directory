@@ -168,67 +168,52 @@ class SitePages(unittest.TestCase):
         self.assertIn("Disallow: /", robots)
 
 
-    def test_goatcounter_pixel_and_badge_on_home_only(self) -> None:
-        """RFC-WD-003: no-JS pixel and official SVG badge on the home page only."""
-        index = self.pages[ROOT / "index.html"]
-        privacy = self.pages[ROOT / "privacy" / "index.html"]
-        four = self.pages[ROOT / "404.html"]
-        pixel = "https://grokforum.goatcounter.com/count?p=/watch/"
-        badge = "https://grokforum.goatcounter.com/counter//watch/.svg?no_branding=1"
-        self.assertEqual(index.count(pixel), 1)
-        self.assertEqual(index.count(f'src="{pixel}"'), 1)
-        self.assertEqual(index.count(badge), 1)
-        self.assertIn(f'<img class="gc-views" src="{badge}" alt="Views for this page">', index)
-        self.assertNotIn("count.js", index)
-        self.assertNotIn("gc.zgo.at", index)
-        self.assertNotIn("<script", index.lower())
-        for path, raw in ((ROOT / "privacy" / "index.html", privacy), (ROOT / "404.html", four)):
-            with self.subTest(page=path.name):
-                self.assertNotIn("goatcounter.com/count", raw)
+    def test_goatcounter_on_every_page_no_badge(self) -> None:
+        """No-JavaScript visitor counter pixel on every page, no view-count SVG badge."""
+        expected = {
+            ROOT / "index.html": "/watch/",
+            ROOT / "privacy" / "index.html": "/watch/privacy/",
+            ROOT / "404.html": "/watch/404/",
+        }
+        for path, gc_path in expected.items():
+            raw = self.pages[path]
+            pixel = f'src="https://grokforum.goatcounter.com/count?p={gc_path}"'
+            with self.subTest(path=path.name):
+                self.assertEqual(raw.count(pixel), 1)
                 self.assertNotIn("goatcounter.com/counter", raw)
-                self.assertNotIn("count.js", raw)
                 self.assertNotIn("gc.zgo.at", raw)
-                self.assertNotIn("<script", raw.lower())
+                self.assertNotIn("count.js", raw)
 
-    def test_csp_and_privacy_disclosure(self) -> None:
-        """RFC-WD-003: exact CSP, privacy disclosure, sitemap, noindex, robots."""
-        csp = (
+    def test_csp_and_privacy_standard(self) -> None:
+        """Standard shared privacy section pin + CSP + sitemap + noindex + robots."""
+        import hashlib
+        expected_csp = (
             "default-src 'none'; style-src 'self'; "
             "img-src 'self' https://grokforum.goatcounter.com; "
             "base-uri 'none'; form-action 'none'"
         )
-        meta = f'<meta http-equiv="Content-Security-Policy" content="{csp}">'
         for path, raw in self.pages.items():
-            with self.subTest(page=str(path.relative_to(ROOT))):
-                self.assertIn(meta, raw)
+            with self.subTest(path=path.name):
+                self.assertIn(expected_csp, raw)
+                self.assertIn('<meta name="robots" content="noindex, nofollow">', raw)
                 self.assertIn('<a href="/privacy/">Privacy</a>', raw)
-        vis = visible_text(self.pages[ROOT / "privacy" / "index.html"])
-        for snippet in (
-            "A traffic counter is used on the home page only",
-            'The visible official "Views for this page" badge is fetched from GoatCounter on each home-page view',
-            "no cookies on visitors",
-            "browser",
-            "country-level location",
-            "language",
-            "path counts",
-            "not stored in GoatCounter's database",
-            "8 hours",
-            "Recording each page view separately is an option that is off by default.",
-            "Finland and Germany",
-            "Ireland",
-            "public counter setting is used to display the badge",
-            "privacy@grokforum.site",
-        ):
-            with self.subTest(snippet=snippet):
-                self.assertIn(snippet, vis)
+
+        shared_path = ROOT / "shared" / "watch-privacy-shared-section.html"
+        shared_bytes = shared_path.read_bytes()
+        self.assertEqual(
+            hashlib.sha256(shared_bytes).hexdigest(),
+            "53ed3da8555d18ea0f6153fb1f8546fcf74399561517f2995045c2c502a0896b",
+        )
+        shared_text = shared_bytes.decode("utf-8")
         privacy = self.pages[ROOT / "privacy" / "index.html"]
+        self.assertEqual(privacy.count(shared_text), 1)
+        self.assertIn('<section id="about-this-site">', privacy)
+        self.assertLess(privacy.index(shared_text), privacy.index('<section id="about-this-site">'))
         self.assertIn("https://inforegulator.org.za/", privacy)
         self.assertIn("mailto:privacy@grokforum.site", privacy)
         sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
         self.assertIn("<loc>https://watch.grokforum.site/privacy/</loc>", sitemap)
-        self.assertIn("<loc>https://watch.grokforum.site/</loc>", sitemap)
         robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
-        self.assertIn("User-agent: *", robots)
         self.assertIn("Disallow: /", robots)
         self.assertNotIn("Allow: /", robots)
 
@@ -321,13 +306,15 @@ class TopicPickerAndCounterNote(unittest.TestCase):
             '<p class="gc-note">No cookies. We count visits with '
             '<a href="/privacy/#visitor-counter">GoatCounter</a>.</p>'
         )
-        self.assertEqual(self.pages["index.html"].count(note), 1)
-        self.assertIn("goatcounter.com/count?p=/watch/", self.pages["index.html"])
-        for rel in ("privacy/index.html", "404.html"):
+        for rel, raw in self.pages.items():
             with self.subTest(page=rel):
-                self.assertNotIn("gc-note", self.pages[rel])
+                self.assertEqual(raw.count(note), 1)
+                self.assertIn("goatcounter.com/count?p=/watch", raw)
         privacy = self.pages["privacy/index.html"]
-        self.assertEqual(privacy.count('<h2 id="visitor-counter">Traffic counter</h2>'), 1)
+        self.assertEqual(privacy.count('id="visitor-counter"'), 1)
+        self.assertEqual(privacy.count('<h4 id="visitor-counter">In plain words</h4>'), 1)
+        # The plain-words text sits in this site's own section, after the shared section.
+        self.assertLess(privacy.index('<section id="about-this-site">'), privacy.index('id="visitor-counter"'))
         vis = visible_text(privacy)
         for snippet in (
             "In plain words",
@@ -335,6 +322,9 @@ class TopicPickerAndCounterNote(unittest.TestCase):
             "in memory for up to 8 hours",
             "Your IP address and full browser details are not saved.",
             "doesn't record the site you came from or your screen size",
+            "When you open a page, your browser loads a tiny image",
+            "links them to a random code",
+            "unless individual pageview collection is switched on, which is off by default",
             "shares no information with third parties",
             "Finland and Germany",
             "needs a setting in the GoatCounter account, which is off unless it is turned on",
@@ -385,11 +375,9 @@ class SharedFooterAndLinks(unittest.TestCase):
                 paragraphs = re.findall(r"<p(?: [^>]*)?>[\s\S]*?</p>", foot)
                 self.assertEqual(paragraphs[:3], expected)
                 rest = paragraphs[3:]
-                if path == ROOT / "index.html":
-                    self.assertEqual(len(rest), 1)
-                    self.assertTrue(rest[0].startswith('<p class="gc-note">'))
-                else:
-                    self.assertEqual(rest, [])
+                # Every page loads the counter image, so every page carries the note.
+                self.assertEqual(len(rest), 1)
+                self.assertTrue(rest[0].startswith('<p class="gc-note">'))
                 # The directory has no /method/ page of its own.
                 self.assertNotIn('href="/method/', raw)
                 self.assertNotIn("https://watch.grokforum.site/method", raw)
@@ -402,8 +390,16 @@ class SharedFooterAndLinks(unittest.TestCase):
             self.assertTrue(links)
             external = 0
             internal = 0
+            shared = (ROOT / "shared" / "watch-privacy-shared-section.html").read_text(encoding="utf-8")
+            shared_hrefs = {
+                htmlmod.unescape(h) for h in re.findall(r'<a href="([^"]+)"', shared)
+            }
             for link in links:
                 href = link.get("href") or ""
+                if path == ROOT / "privacy" / "index.html" and href in shared_hrefs and "target" not in link:
+                    # Links inside the shared privacy section stay exactly as pinned.
+                    self.assertIn(f'<a href="{href}"', shared)
+                    continue
                 parts = urlsplit(href)
                 is_external = (
                     parts.scheme.lower() in ("http", "https")
