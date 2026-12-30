@@ -85,8 +85,8 @@
       "name": "MediaWatch SA",
       "url": "https://mediawatch.grokforum.site/",
       "methodology_url": "https://mediawatch.grokforum.site/method/",
-      "description": "Pilot register of media bias for or against named public actors in South African publications, with the exact quoted line, the source link and strongest case on both sides for every finding. See the last-updated line on the site for freshness. E&OE.",
-      "status": "Draft (pilot), not indexed",
+      "description": "Register of media bias for or against named public actors in South African publications, with the exact quoted line, the source link and strongest case on both sides for every finding. See the last-updated line on the site for freshness. E&OE.",
+      "status": "Draft, not indexed",
       "repos": [
         {
           "name": "mediawatch-sa",

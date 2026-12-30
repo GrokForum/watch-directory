@@ -127,7 +127,7 @@
       "site_id": "mediawatch",
       "name": "MediaWatch SA",
       "url": "https://mediawatch.grokforum.site/",
-      "status": "Draft (pilot), not indexed",
+      "status": "Draft, not indexed",
       "indexable": false,
       "methodology_url": "https://mediawatch.grokforum.site/method/",
       "manifest_url": "https://mediawatch.grokforum.site/manifest.json",

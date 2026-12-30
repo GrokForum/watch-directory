@@ -3,6 +3,7 @@ exclude:
   - README.md
   - build.py
   - sites.json
+  - shared
   - docs
   - changes
   - tests
