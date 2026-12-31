@@ -6,6 +6,7 @@ import csv
 import hashlib
 import importlib.util
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -120,10 +121,11 @@ class GroundworkArtifacts(unittest.TestCase):
 
 
 class DirectoryListsEveryLiveWatchSite(unittest.TestCase):
-    """RFC-WD-016: the listed watch sites, and catalogue endpoints matching the live sites."""
+    """The listed watch sites, and catalogue endpoints matching the live sites."""
 
     WATCH_SITES = (
         "crimewatch",
+        "policewatch",
         "dircowatch",
         "lawwatch",
         "publicfunds",
@@ -137,25 +139,42 @@ class DirectoryListsEveryLiveWatchSite(unittest.TestCase):
         cls.data = json.loads((ROOT / "sites.json").read_text(encoding="utf-8"))
         cls.catalogue = json.loads((ROOT / "data" / "index.json").read_text(encoding="utf-8"))
 
-    def test_removed_site_is_absent_from_published_files(self) -> None:
-        """RFC-WD-016: the removed watch site is not named in any published file."""
-        removed = "police" + "watch"
+    def test_policewatch_is_listed_beside_crimewatch(self) -> None:
+        """PoliceWatch SA is listed next to CrimeWatch SA with its public links."""
         ids = [s["id"] for s in self.data["sites"]]
-        self.assertNotIn(removed, ids)
-        published = [
-            ROOT / "index.html",
-            ROOT / "404.html",
-            ROOT / "privacy" / "index.html",
-            ROOT / "data" / "index.json",
-            ROOT / "llms.txt",
-            ROOT / "sitemap.xml",
-            ROOT / "robots.txt",
-            *sorted((ROOT / "data" / "v1").rglob("*")),
+        self.assertEqual(ids.index("policewatch"), ids.index("crimewatch") + 1)
+        site = next(s for s in self.data["sites"] if s["id"] == "policewatch")
+        entry = next(e for e in self.catalogue["sites"] if e["site_id"] == "policewatch")
+        self.assertEqual(entry["name"], "PoliceWatch SA")
+        self.assertEqual(entry["url"], "https://policewatch.grokforum.site/")
+        self.assertEqual(entry["methodology_url"], "https://policewatch.grokforum.site/method/")
+        self.assertEqual(
+            [(r["name"], r["url"], r["kind"]) for r in entry["repos"]],
+            [
+                ("policewatch-sa", "https://github.com/GrokForum/policewatch-sa", "code"),
+                ("policewatch-site", "https://github.com/GrokForum/policewatch-site", "site"),
+            ],
+        )
+        self.assertEqual(entry["repos"], site["repos"])
+        self.assertIs(entry["indexable"], False)
+        index = (ROOT / "index.html").read_text(encoding="utf-8")
+        tiles = [
+            tile for tile in re.findall(r'^  <li([^>]*)>\n([\s\S]*?)\n  </li>$', index, flags=re.M)
+            if "<h2><a href="+'"https://policewatch.grokforum.site/"' in tile[1]
         ]
-        for path in published:
-            if path.is_file():
-                with self.subTest(file=str(path.relative_to(ROOT))):
-                    self.assertNotIn(removed, path.read_text(encoding="utf-8").lower())
+        self.assertEqual(len(tiles), 1)
+        attrs, tile = tiles[0]
+        self.assertEqual(attrs, ' class="t-crime"')
+        for url in (
+            entry["url"],
+            entry["methodology_url"],
+            *(r["url"] for r in entry["repos"]),
+        ):
+            with self.subTest(url=url):
+                self.assertIn(
+                    '<a href="' + url + '" target="_blank" rel="noopener noreferrer">',
+                    tile,
+                )
 
     def test_every_watch_site_is_on_index_llms_and_catalogue(self) -> None:
         index = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -171,6 +190,7 @@ class DirectoryListsEveryLiveWatchSite(unittest.TestCase):
     def test_catalogue_manifest_urls_and_geo_status(self) -> None:
         expected = {
             "crimewatch": ("https://crimewatch.grokforum.site/manifest.json", "adopted"),
+            "policewatch": ("https://policewatch.grokforum.site/manifest.json", "adopted"),
             "dircowatch": ("https://dircowatch.grokforum.site/manifest.json", "exempt_optional"),
             "lawwatch": ("https://lawwatch.grokforum.site/manifest.json", "exempt_optional"),
             "publicfunds": ("https://publicfunds.grokforum.site/public-data/v1/manifest.json", "planned"),
@@ -184,18 +204,20 @@ class DirectoryListsEveryLiveWatchSite(unittest.TestCase):
                 self.assertEqual(by_id[site_id]["manifest_url"], manifest)
                 self.assertEqual(by_id[site_id]["geo_key_status"], geo)
 
-    def test_directory_card_says_seven_watch_sites(self) -> None:
+    def test_directory_card_says_eight_watch_sites(self) -> None:
         card = next(s for s in self.data["sites"] if s["id"] == "watch-directory")
-        self.assertIn("seven watch sites", card["description"])
+        self.assertIn("eight watch sites", card["description"])
         self.assertNotIn("five watch sites", card["description"])
         self.assertNotIn("six watch sites", card["description"])
-        self.assertIn("seven watch sites", (ROOT / "index.html").read_text(encoding="utf-8"))
+        self.assertIn("eight watch sites", (ROOT / "index.html").read_text(encoding="utf-8"))
+        self.assertNotIn("seven watch sites", card["description"])
+        self.assertEqual(len([s for s in self.data["sites"] if s["id"] != "watch-directory"]), 8)
 
-    def test_dircowatch_is_listed_and_card_says_seven_watch_sites(self) -> None:
+    def test_dircowatch_is_listed_and_card_says_eight_watch_sites(self) -> None:
         ids = [s["id"] for s in self.data["sites"]]
         self.assertIn("dircowatch", ids)
         card = next(s for s in self.data["sites"] if s["id"] == "watch-directory")
-        self.assertIn("seven watch sites", card["description"])
+        self.assertIn("eight watch sites", card["description"])
         self.assertNotIn("six watch sites", card["description"])
 
     def test_lawwatch_is_listed_with_optional_geography_key(self) -> None:

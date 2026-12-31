@@ -25,6 +25,7 @@ CHECKED_METHOD_URLS = {
     "mediawatch": "https://mediawatch.grokforum.site/method/",
     "politicianwatch": "https://politicianwatch.grokforum.site/method/",
     "tenderwatch": "https://tenderwatch.grokforum.site/method/",
+    "policewatch": "https://policewatch.grokforum.site/method/",
     "dircowatch": "https://dircowatch.grokforum.site/method/",
     "lawwatch": "https://lawwatch.grokforum.site/method/",
 }
@@ -268,6 +269,7 @@ class TopicPickerAndCounterNote(unittest.TestCase):
             {k: tuple(v) for k, v in build.SITE_TOPICS.items()},
             {
                 "crimewatch": ("crime",),
+                "policewatch": ("crime",),
                 "dircowatch": ("foreign",),
                 "lawwatch": ("law",),
                 "publicfunds": ("money",),
@@ -361,6 +363,7 @@ class SharedFooterAndLinks(unittest.TestCase):
             f'<a href="{url}" target="_blank" rel="noopener noreferrer">{name}</a>'
             for name, url in (
                 ("CrimeWatch SA", "https://crimewatch.grokforum.site/method/"),
+                ("PoliceWatch SA", "https://policewatch.grokforum.site/method/"),
                 ("DIRCO Watch SA", "https://dircowatch.grokforum.site/method/"),
                 ("LawWatch SA", "https://lawwatch.grokforum.site/method/"),
                 ("PublicFunds SA", "https://publicfunds.grokforum.site/method/"),
@@ -372,7 +375,7 @@ class SharedFooterAndLinks(unittest.TestCase):
         expected = [
             '<p>GrokForum watch directory (draft) \u00b7 <a href="/">Home</a> \u00b7 '
             '<a href="/privacy/">Privacy</a> \u00b7 Part of grokforum.site</p>',
-            "<p>Software: AGPL-3.0. Data and text: CC BY-SA 4.0.</p>",
+            '<p>Software: AGPL-3.0. Data and text: CC BY-SA 4.0. Closed or proprietary use requires a written agreement (see <a href="/COMMERCIAL.md">COMMERCIAL.md</a>).</p>',
             '<p class="eoe-notice"><abbr title="Errors and omissions excepted">E&amp;OE</abbr>. '
             "Findings on the Watch sites are subject to the source data, "
             "and each site publishes its methodology. Report errors to "
@@ -539,7 +542,7 @@ class TileGridAndGuards(unittest.TestCase):
         grid = rules.get(".sites.tiles", "")
         self.assertIn("display:grid", grid)
         self.assertRegex(grid, r"grid-template-columns:repeat\(auto-fill,minmax\(min\(100%,\s*2[0-9]{2}px\),\s*1fr\)\)")
-        self.assertEqual(len(self.tiles()), 8)
+        self.assertEqual(len(self.tiles()), 9)
 
     def test_each_tile_shows_name_badge_short_line_and_more(self) -> None:
         sites = json.loads((ROOT / "sites.json").read_text(encoding="utf-8"))["sites"]
@@ -567,7 +570,7 @@ class TileGridAndGuards(unittest.TestCase):
     def test_tile_summaries_stay_within_the_length_limit(self) -> None:
         self.assertLessEqual(self.build.SUMMARY_MAX_WORDS, 12)
         summaries = re.findall(r'<p class="tile-summary">([\s\S]*?)</p>', self.index)
-        self.assertEqual(len(summaries), 8)
+        self.assertEqual(len(summaries), 9)
         for text in summaries:
             words = htmlmod.unescape(text).split()
             with self.subTest(summary=text):
@@ -633,6 +636,54 @@ class TileGridAndGuards(unittest.TestCase):
         joined = "".join(dark[1:])
         self.assertRegex(joined, r"a:focus-visible[^{]*\{outline-color:#ffd166\}")
         self.assertIn("@media (prefers-reduced-motion:reduce)", self.css)
+
+    def test_light_mode_focus_outline_is_set_and_has_accessible_contrast(self) -> None:
+        dark = self.css.split("@media (prefers-color-scheme:dark)")
+        light_parts = [dark[0]]
+        for part in dark[1:]:
+            # Each dark-mode block ends with a closing brace at the start of a line,
+            # or is written on a single line.
+            first = part.split("\n", 1)[0]
+            if first.rstrip().endswith("}}"):
+                light_parts.append(part[len(first):])
+            else:
+                light_parts.append(part.split("\n}", 1)[1])
+        light = "".join(light_parts)
+
+        def rule(selector: str) -> str:
+            found = [body for sel, body in css_rules(light) if sel == selector]
+            self.assertTrue(found, "missing light style: " + selector)
+            return found[-1]
+
+        def contrast(a: str, b: str) -> float:
+            def luminance(colour: str) -> float:
+                colour = colour.lstrip("#")
+                if len(colour) == 3:
+                    colour = "".join(c * 2 for c in colour)
+                channels = [int(colour[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+                linear = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+                return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+            high, low = sorted((luminance(a), luminance(b)), reverse=True)
+            return (high + 0.05) / (low + 0.05)
+
+        backgrounds = {
+            "page": re.search(r"(?:^|;)background:(#[0-9a-fA-F]{3,6})", rule("body")).group(1),
+            "content": re.search(r"(?:^|;)background:(#[0-9a-fA-F]{3,6})", rule("main")).group(1),
+            "tile": re.search(r"(?:^|;)background:(#[0-9a-fA-F]{3,6})", rule(".sites.tiles>li")).group(1),
+        }
+        for selector in (
+            "a:focus-visible",
+            ".more summary:focus-visible",
+            ".topics input:focus-visible+label",
+        ):
+            with self.subTest(selector=selector):
+                body = rule(selector)
+                m = re.search(r"(?:^|;)outline:3px solid (#[0-9a-fA-F]{3,6})(?:;|$)", body)
+                self.assertIsNotNone(m, "missing light focus outline: " + selector)
+                self.assertIn("outline-offset:2px", body)
+                for name, background in backgrounds.items():
+                    with self.subTest(background=name):
+                        self.assertGreaterEqual(contrast(m.group(1), background), 3)
 
     def test_served_geo_schemas_carry_no_change_identifier(self) -> None:
         for name in ("sa_geo_municipalities.schema.json", "sa_geo_saps_crosswalk.schema.json"):
@@ -735,3 +786,6 @@ def test_footer_licence_line():
     for rel in ("index.html", "privacy/index.html", "404.html"):
         text = (ROOT / rel).read_text(encoding="utf-8")
         assert "Software: AGPL-3.0. Data and text: CC BY-SA 4.0." in text
+        footer = text.split("<footer>", 1)[1].split("</footer>", 1)[0]
+        assert '<p>Software: AGPL-3.0. Data and text: CC BY-SA 4.0. Closed or proprietary use requires a written agreement (see <a href="/COMMERCIAL.md">COMMERCIAL.md</a>).</p>' in footer
+        assert (ROOT / "COMMERCIAL.md").is_file()
