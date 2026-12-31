@@ -50,6 +50,7 @@ TOPICS = (
 )
 SITE_TOPICS = {
     "crimewatch": ("crime",),
+    "policewatch": ("crime",),
     "dircowatch": ("foreign",),
     "lawwatch": ("law",),
     "publicfunds": ("money",),
@@ -102,7 +103,7 @@ def footer(sites: list[dict], path: str = "/") -> str:
         '<a href="/">Home</a> · '
         '<a href="/privacy/">Privacy</a> · '
         "Part of grokforum.site</p>\n"
-        "<p>Software: AGPL-3.0. Data and text: CC BY-SA 4.0.</p>\n"
+        '<p>Software: AGPL-3.0. Data and text: CC BY-SA 4.0. Closed or proprietary use requires a written agreement (see <a href="/COMMERCIAL.md">COMMERCIAL.md</a>).</p>\n'
         f"{notice}\n"
         f"{gc_note}"
         f"{counter_html}</footer>"
@@ -201,13 +202,14 @@ def method_link(site: dict) -> str:
 SUMMARY_MAX_WORDS = 12
 SITE_SUMMARIES = {
     "crimewatch": "Daily crime-news editions and official SAPS crime statistics for South Africa.",
+    "policewatch": "South African Police Service oversight, stations, resources and performance.",
     "dircowatch": "South Africa's Department of International Relations and Cooperation (DIRCO) as an institution.",
     "lawwatch": "South African statutes and the state powers they grant.",
     "publicfunds": "Official open data on South African public money.",
     "mediawatch": "Media bias for or against named public actors in South African publications.",
     "politicianwatch": "Elected municipal councillors in Johannesburg and Cape Town, and metropolitan coalitions.",
     "tenderwatch": "Public tender awards from National Treasury eTenders and municipal registers.",
-    "watch-directory": "A directory of the seven watch sites and their public repositories.",
+    "watch-directory": "A directory of the eight watch sites and their public repositories.",
 }
 
 
@@ -314,7 +316,7 @@ def render_privacy(sites: list[dict]) -> str:
 <p>This is the directory of the Watch network. It lists each Watch site with a short description, its status and a link to its methodology. Each register is sourced, and drafts are labelled.</p>
 
 <h3>Methodology links</h3>
-<p>The directory does not have a methodology page of its own. Each site publishes its methodology: <a href="https://crimewatch.grokforum.site/method/">CrimeWatch SA</a>, <a href="https://dircowatch.grokforum.site/method/">DIRCO Watch SA</a>, <a href="https://lawwatch.grokforum.site/method/">LawWatch SA</a>, <a href="https://publicfunds.grokforum.site/method/">PublicFunds SA</a>, <a href="https://mediawatch.grokforum.site/method/">MediaWatch SA</a>, <a href="https://politicianwatch.grokforum.site/method/">PoliticianWatch SA</a>, and <a href="https://tenderwatch.grokforum.site/method/">TenderWatch SA</a>.</p>
+<p>The directory does not have a methodology page of its own. Each site publishes its methodology: <a href="https://crimewatch.grokforum.site/method/">CrimeWatch SA</a>, <a href="https://policewatch.grokforum.site/method/">PoliceWatch SA</a>, <a href="https://dircowatch.grokforum.site/method/">DIRCO Watch SA</a>, <a href="https://lawwatch.grokforum.site/method/">LawWatch SA</a>, <a href="https://publicfunds.grokforum.site/method/">PublicFunds SA</a>, <a href="https://mediawatch.grokforum.site/method/">MediaWatch SA</a>, <a href="https://politicianwatch.grokforum.site/method/">PoliticianWatch SA</a>, and <a href="https://tenderwatch.grokforum.site/method/">TenderWatch SA</a>.</p>
 
 <h3>Sources</h3>
 <p>The directory describes the Watch sites and links to them. It does not publish records of its own.</p>
@@ -357,8 +359,8 @@ def render_privacy(sites: list[dict]) -> str:
 
 LICENCE_LINE = "Software: AGPL-3.0. Data and text: CC BY-SA 4.0."
 SITEMAP_PAGES = (
-    ("/", "2026-12-28"),
-    ("/privacy/", "2026-12-02"),
+    ("/", "2026-12-31"),
+    ("/privacy/", "2026-12-31"),
 )
 
 # Verified dataset / manifest endpoints per site (no transient counts or dates).
@@ -387,6 +389,11 @@ SITE_DATASETS = {
     },
     "crimewatch": {
         "manifest_url": "https://crimewatch.grokforum.site/manifest.json",
+        "geo_key_status": "adopted",
+        "datasets": [],
+    },
+    "policewatch": {
+        "manifest_url": "https://policewatch.grokforum.site/manifest.json",
         "geo_key_status": "adopted",
         "datasets": [],
     },
